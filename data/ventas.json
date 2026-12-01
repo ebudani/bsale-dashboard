@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-11-30T17:23:14.606261Z",
+  "updated_at": "2026-12-01T09:44:20.146915Z",
   "users": {
     "7": "Cindy Monsalves",
     "9": "Daisy Ponce",
@@ -49049,6 +49049,41 @@
           }
         }
       }
+    },
+    {
+      "year": 2026,
+      "month": 12,
+      "count_facturas": 0,
+      "count_nc": 0,
+      "neto_facturas": 0,
+      "neto_nc": 0,
+      "total_neto": 0,
+      "by_day": [],
+      "by_vendor": {},
+      "by_vendor_day": {},
+      "by_day_brand": {},
+      "by_vendor_day_brand": {},
+      "by_brand": {
+        "Teoxane": 0,
+        "RRS HA Long Lasting": 0,
+        "FINE": 0
+      },
+      "by_vendor_brand": {},
+      "by_sku": {},
+      "by_vendor_sku": {},
+      "top_clients": [],
+      "top_clients_by_vendor": {},
+      "brand_productivity": {
+        "Teoxane": {
+          "clients": 0,
+          "units": 0
+        },
+        "RRS HA Long Lasting": {
+          "clients": 0,
+          "units": 0
+        }
+      },
+      "brand_productivity_by_vendor": {}
     }
   ],
   "client_activity": {

@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-11-30T17:23:15.141103Z",
+  "updated_at": "2026-12-01T09:44:20.789288Z",
   "items": [
     {
       "sku": "Long Lasting",
@@ -16,8 +16,8 @@
       "office_id": 1,
       "office_name": "Casa Matriz",
       "quantity": 141.0,
-      "quantity_available": 136.0,
-      "quantity_reserved": 5.0
+      "quantity_available": 137.0,
+      "quantity_reserved": 4.0
     },
     {
       "sku": "TEOSYAL RHA 1 (2X1ml)",
@@ -34,8 +34,8 @@
       "office_id": 1,
       "office_name": "Casa Matriz",
       "quantity": 35.0,
-      "quantity_available": 35.0,
-      "quantity_reserved": 0.0
+      "quantity_available": 33.0,
+      "quantity_reserved": 2.0
     },
     {
       "sku": "TEOSYAL RHA 3 (2X1ml)",
@@ -43,8 +43,8 @@
       "office_id": 1,
       "office_name": "Casa Matriz",
       "quantity": 88.0,
-      "quantity_available": 88.0,
-      "quantity_reserved": 0.0
+      "quantity_available": 87.0,
+      "quantity_reserved": 1.0
     },
     {
       "sku": "TEOSYAL RHA 4 (2X1.2ml)",
@@ -52,8 +52,8 @@
       "office_id": 1,
       "office_name": "Casa Matriz",
       "quantity": 99.0,
-      "quantity_available": 99.0,
-      "quantity_reserved": 0.0
+      "quantity_available": 96.0,
+      "quantity_reserved": 3.0
     },
     {
       "sku": "Redensity 1 (1x3ml)",
@@ -79,8 +79,8 @@
       "office_id": 1,
       "office_name": "Casa Matriz",
       "quantity": 123.0,
-      "quantity_available": 123.0,
-      "quantity_reserved": 0.0
+      "quantity_available": 122.0,
+      "quantity_reserved": 1.0
     },
     {
       "sku": "RHA 3 (2X1.2ml)",
