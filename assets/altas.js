@@ -227,7 +227,7 @@ async function cargar() {
   }
 
   estado.anio = aniosDisponibles[0] || 'todo';
-  $('actualizado').textContent = 'Actualizado: ' + DATA.actualizado.slice(0, 16).replace('T', ' ') + ' UTC';
+  $('actualizado').textContent = textoActualizado(DATA.actualizado);
   $('f-anio').innerHTML = aniosDisponibles.map(a => `<option value="${a}">${a}</option>`).join('') + '<option value="todo">Todo</option>';
   $('f-anio').value = estado.anio;
   $('f-anio').onchange = e => { estado.anio = e.target.value; estado.mes = 'todos'; pintar(); };

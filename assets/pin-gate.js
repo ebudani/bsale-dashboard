@@ -19,6 +19,17 @@ async function sha256Hex(text) {
   return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
 }
 
+// Compartida por todas las paginas: texto de "Actualizado". Los archivos de datos guardan la
+// hora en UTC; se muestra en hora de Chile (el cambio de horario se ajusta solo).
+function textoActualizado(iso) {
+  const d = new Date(String(iso || '').slice(0, 19) + 'Z');
+  if (isNaN(d)) return 'Actualizado: —';
+  const formato = new Intl.DateTimeFormat('en-GB', { timeZone: 'America/Santiago', hourCycle: 'h23',
+    year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' });
+  const p = Object.fromEntries(formato.formatToParts(d).map(x => [x.type, x.value]));
+  return `Actualizado: ${p.year}-${p.month}-${p.day} ${p.hour}:${p.minute}`;
+}
+
 function unlockGate() {
   document.getElementById('pin-gate').style.display = 'none';
 }

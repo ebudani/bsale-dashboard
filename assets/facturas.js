@@ -207,7 +207,7 @@ async function cargar() {
   $('f-hasta').onchange = e => { estado.hasta = e.target.value; pintar(); };
   $('f-texto').oninput = e => { estado.texto = e.target.value; pintar(); };
   $('excel').onclick = bajarExcel;
-  $('actualizado').textContent = 'Actualizado: ' + ACTUALIZADO.slice(0, 16).replace('T', ' ') + ' UTC';
+  $('actualizado').textContent = textoActualizado(ACTUALIZADO);
   pintar();
 }
 cargar().catch(err => mensaje(`No se pudieron cargar los datos (${err.message}).`));

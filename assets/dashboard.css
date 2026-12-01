@@ -310,6 +310,31 @@
   @media (max-width: 900px) {
     .conc-row { grid-template-columns: 1fr; }
   }
+  /* Los dos cuadros compactos (en escritorio): un renglon por cliente, con las unidades al lado
+     del importe, y el grafico acompaña el alto del Top 10 */
+  @media (min-width: 901px) {
+    #topclientes-cartera-row > .card { padding: 10px 14px; }
+    #topclientes-cartera-row h2 { margin-bottom: 6px; font-size: 12px; }
+    #topclientes-cartera-row .risk-export-btn { font-size: 11px; padding: 5px 10px; }
+    #topclientes-cartera-row .pareto-headline { font-size: 14px; margin: 0; }
+    #topclientes-cartera-row #pareto-sub { font-size: 10.5px; margin: 0; }
+    #topclientes-cartera-row .pareto-chart { min-height: 230px; margin-top: 6px; }
+    #topclientes-cartera-row #table-clients { font-size: 11.5px; min-width: 0; }
+    #topclientes-cartera-row #table-clients th { padding: 5px 5px; font-size: 10px; }
+    #topclientes-cartera-row #table-clients td { padding: 4.5px 5px; line-height: 1.3; }
+    #topclientes-cartera-row #table-clients td:nth-child(2) { max-width: none !important; line-height: 1.2 !important; }
+    #topclientes-cartera-row #table-clients td:nth-child(n+3) { white-space: nowrap; }
+    #topclientes-cartera-row #table-clients td br { display: none; }
+    #topclientes-cartera-row #table-clients td small { margin-left: 4px; font-size: 9.5px; opacity: .75; }
+  }
+  @media (min-width: 901px) and (max-width: 1500px) {
+    /* pantallas mas angostas: letra y margenes menores para que la tabla no se salga */
+    #topclientes-cartera-row > .card { padding: 10px 10px; }
+    #topclientes-cartera-row #table-clients { font-size: 10.5px; }
+    #topclientes-cartera-row #table-clients th { padding: 4px 3px; font-size: 9px; letter-spacing: 0; white-space: normal; }
+    #topclientes-cartera-row #table-clients td { padding: 4.5px 3px; }
+    #topclientes-cartera-row #table-clients td small { margin-left: 2px; font-size: 9px; }
+  }
 
   /* Talleres (talleres.html) */
   .tl-stack > .card, .tl-stack > .tl-row { margin-bottom: 22px; }

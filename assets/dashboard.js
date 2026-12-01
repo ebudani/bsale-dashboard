@@ -234,8 +234,7 @@ async function loadData() {
     } catch (e) { tallerPorCuenta = {}; }
   }
 
-  document.getElementById('updated-at').textContent =
-    'Actualizado: ' + (ventas.updated_at || '').slice(0, 16).replace('T', ' ') + ' UTC';
+  document.getElementById('updated-at').textContent = textoActualizado(ventas.updated_at);
 
   initBrandFilter();
   buildSkuColorMap();
@@ -2227,7 +2226,7 @@ async function renderInfoBsale() {
   updateArrows();
   draw();
   document.getElementById('info-bsale-updated').textContent =
-    'Actualizado: ' + (data.updated_at || '').slice(0, 16).replace('T', ' ') + ' UTC';
+    textoActualizado(data.updated_at);
 }
 
 // Arma el libro de Excel con las filas que se estan viendo.

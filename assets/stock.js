@@ -57,7 +57,7 @@ async function loadStock() {
   const allMonths = ventas.months || [];
 
   document.getElementById('updated-at').textContent =
-    'Actualizado: ' + (stock.updated_at || '').slice(0, 16).replace('T', ' ') + ' UTC';
+    textoActualizado(stock.updated_at);
 
   const rows = (stock.items || []).map(it => {
     const demand = monthlyDemand(allMonths, it.sku);
