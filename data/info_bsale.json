@@ -1,8 +1,26 @@
 {
-  "updated_at": "2026-12-01T09:46:33.663583+00:00",
-  "accounts_with_sales": 567,
-  "accounts_without_address": 411,
+  "updated_at": "2026-12-02T16:38:22.313519+00:00",
+  "accounts_with_sales": 571,
+  "accounts_without_address": 407,
   "accounts": [
+    {
+      "id": "898",
+      "name": "SKIN BY CATALINA SPA",
+      "rut": "77925325-2",
+      "contact": "Catalina Escarate",
+      "phone": "976176531",
+      "billing_address": "5 ponientes 1258, Talca, Talca",
+      "last_sale": "2026-12-02"
+    },
+    {
+      "id": "981",
+      "name": "CLINICA DENTAL C & K ODONTOESTETICA LIMITADA",
+      "rut": "77192285-6",
+      "contact": "Katherine Chacano",
+      "phone": "",
+      "billing_address": "Chacabuco 470, Arauco, Arauco",
+      "last_sale": "2026-12-01"
+    },
     {
       "id": "651",
       "name": "OSVAL LIMITADA",
@@ -400,15 +418,6 @@
       "last_sale": "2026-10-08"
     },
     {
-      "id": "912",
-      "name": "ODONTOLOGIA Y ESTETICA PALERMO SPA",
-      "rut": "77942432-4",
-      "contact": "Ricardo Mihovilovic Croxatto",
-      "phone": "",
-      "billing_address": "Luis Thayer Ojeda 0130 of 312, Providencia, Santiago",
-      "last_sale": "2026-10-08"
-    },
-    {
       "id": "918",
       "name": "BARROS Y VASQUEZ BIO FACE LIMITADA",
       "rut": "78062159-1",
@@ -424,15 +433,6 @@
       "contact": "Sandra Mena",
       "phone": "",
       "billing_address": "Antonio Bellet 77, Providencia, Santiago",
-      "last_sale": "2026-10-08"
-    },
-    {
-      "id": "967",
-      "name": "DRA CONSTANZA RODRIGUEZ SPA",
-      "rut": "77706135-6",
-      "contact": "Constanza Rodriguez",
-      "phone": "",
-      "billing_address": "Berlin 1000, San miguel, Santiago",
       "last_sale": "2026-10-08"
     },
     {
@@ -577,15 +577,6 @@
       "contact": "Tamara Rivera",
       "phone": "982511179",
       "billing_address": "Av. bosque mar N°30, Viña del mar, Viña del mar",
-      "last_sale": "2026-09-14"
-    },
-    {
-      "id": "1272",
-      "name": "Yenabeth Martinez Muñoz SPA",
-      "rut": "77939694-0",
-      "contact": "Yenabeth Martinez muñoz",
-      "phone": "995435925",
-      "billing_address": "Avenida Cerro Paranal 515, Antofagasta, Antofagasta",
       "last_sale": "2026-09-14"
     },
     {
@@ -1534,15 +1525,6 @@
       "last_sale": "2026-05-28"
     },
     {
-      "id": "1090",
-      "name": "CLINICA ESTETICA MDD SPA",
-      "rut": "77912382-0",
-      "contact": "Dolores Jara",
-      "phone": "",
-      "billing_address": "Av. La dehesa 1201, La Dehesa, Santiago",
-      "last_sale": "2026-05-28"
-    },
-    {
       "id": "1072",
       "name": "ODONTOLOGIA Y ESTETICA CLAUDIA TAMARA CORDERO CHAU E.I.R.L.",
       "rut": "76381144-1",
@@ -2321,7 +2303,7 @@
       "name": "LVER ARMONIZACION OROFACIAL SPA",
       "rut": "77853756-7",
       "contact": "Gabriela Ibañez",
-      "phone": "",
+      "phone": "957645203",
       "billing_address": "Schroeder N°264, Viña del mar, Viña del mar",
       "last_sale": "2025-11-24"
     },
@@ -2351,15 +2333,6 @@
       "phone": "",
       "billing_address": "Santo domingo 498, Santiago Centro, Santiago",
       "last_sale": "2025-11-19"
-    },
-    {
-      "id": "981",
-      "name": "CLINICA DENTAL C & K ODONTOESTETICA LIMITADA",
-      "rut": "77192285-6",
-      "contact": "Katherine Chacano",
-      "phone": "",
-      "billing_address": "Chacabuco 470, Arauco, Arauco",
-      "last_sale": "2025-11-17"
     },
     {
       "id": "1023",
@@ -2747,15 +2720,6 @@
       "phone": "999538590",
       "billing_address": "calle 48 medio oriente C, Talca, Talca",
       "last_sale": "2025-09-02"
-    },
-    {
-      "id": "898",
-      "name": "SKIN BY CATALINA SPA",
-      "rut": "77925325-2",
-      "contact": "Catalina Escarate",
-      "phone": "976176531",
-      "billing_address": "5 ponientes 1258, Talca, Talca",
-      "last_sale": "2025-08-27"
     },
     {
       "id": "1014",

@@ -1,13 +1,13 @@
 {
-  "updated_at": "2026-12-01T09:44:20.789288Z",
+  "updated_at": "2026-12-02T16:35:35.480104Z",
   "items": [
     {
       "sku": "Long Lasting",
       "code": "LL24A",
       "office_id": 1,
       "office_name": "Casa Matriz",
-      "quantity": 645.0,
-      "quantity_available": 645.0,
+      "quantity": 604.0,
+      "quantity_available": 604.0,
       "quantity_reserved": 0.0
     },
     {
@@ -15,17 +15,17 @@
       "code": "910049/02",
       "office_id": 1,
       "office_name": "Casa Matriz",
-      "quantity": 141.0,
-      "quantity_available": 137.0,
-      "quantity_reserved": 4.0
+      "quantity": 91.0,
+      "quantity_available": 91.0,
+      "quantity_reserved": 0.0
     },
     {
       "sku": "TEOSYAL RHA 1 (2X1ml)",
       "code": "940001/01",
       "office_id": 1,
       "office_name": "Casa Matriz",
-      "quantity": 18.0,
-      "quantity_available": 18.0,
+      "quantity": 11.0,
+      "quantity_available": 11.0,
       "quantity_reserved": 0.0
     },
     {
@@ -33,35 +33,35 @@
       "code": "940012/01",
       "office_id": 1,
       "office_name": "Casa Matriz",
-      "quantity": 35.0,
-      "quantity_available": 33.0,
-      "quantity_reserved": 2.0
+      "quantity": 22.0,
+      "quantity_available": 22.0,
+      "quantity_reserved": 0.0
     },
     {
       "sku": "TEOSYAL RHA 3 (2X1ml)",
       "code": "940013/01",
       "office_id": 1,
       "office_name": "Casa Matriz",
-      "quantity": 88.0,
-      "quantity_available": 87.0,
-      "quantity_reserved": 1.0
+      "quantity": 78.0,
+      "quantity_available": 78.0,
+      "quantity_reserved": 0.0
     },
     {
       "sku": "TEOSYAL RHA 4 (2X1.2ml)",
       "code": "940011/01",
       "office_id": 1,
       "office_name": "Casa Matriz",
-      "quantity": 99.0,
-      "quantity_available": 96.0,
-      "quantity_reserved": 3.0
+      "quantity": 89.0,
+      "quantity_available": 89.0,
+      "quantity_reserved": 0.0
     },
     {
       "sku": "Redensity 1 (1x3ml)",
       "code": "25221/2",
       "office_id": 1,
       "office_name": "Casa Matriz",
-      "quantity": 405.0,
-      "quantity_available": 405.0,
+      "quantity": 404.0,
+      "quantity_available": 404.0,
       "quantity_reserved": 0.0
     },
     {
@@ -69,8 +69,8 @@
       "code": "910070/02",
       "office_id": 1,
       "office_name": "Casa Matriz",
-      "quantity": 165.0,
-      "quantity_available": 165.0,
+      "quantity": 161.0,
+      "quantity_available": 161.0,
       "quantity_reserved": 0.0
     },
     {
@@ -78,9 +78,9 @@
       "code": "910043/01",
       "office_id": 1,
       "office_name": "Casa Matriz",
-      "quantity": 123.0,
-      "quantity_available": 122.0,
-      "quantity_reserved": 1.0
+      "quantity": 110.0,
+      "quantity_available": 110.0,
+      "quantity_reserved": 0.0
     },
     {
       "sku": "RHA 3 (2X1.2ml)",
@@ -96,8 +96,8 @@
       "code": "78819789403573",
       "office_id": 1,
       "office_name": "Casa Matriz",
-      "quantity": 27.0,
-      "quantity_available": 27.0,
+      "quantity": 25.0,
+      "quantity_available": 25.0,
       "quantity_reserved": 0.0
     },
     {
@@ -105,17 +105,17 @@
       "code": "HY75K",
       "office_id": 1,
       "office_name": "Casa Matriz",
-      "quantity": 54.0,
-      "quantity_available": 54.0,
-      "quantity_reserved": 0.0
+      "quantity": 53.0,
+      "quantity_available": 52.0,
+      "quantity_reserved": 1.0
     },
     {
       "sku": "HYALIFT 75 PROACTIVE (jeringa 3ml)",
       "code": "HY75J",
       "office_id": 1,
       "office_name": "Casa Matriz",
-      "quantity": 122.0,
-      "quantity_available": 122.0,
+      "quantity": 121.0,
+      "quantity_available": 121.0,
       "quantity_reserved": 0.0
     },
     {
@@ -123,8 +123,8 @@
       "code": "EYES",
       "office_id": 1,
       "office_name": "Casa Matriz",
-      "quantity": 54.0,
-      "quantity_available": 54.0,
+      "quantity": 53.0,
+      "quantity_available": 53.0,
       "quantity_reserved": 0.0
     },
     {
@@ -132,8 +132,8 @@
       "code": "CELL",
       "office_id": 1,
       "office_name": "Casa Matriz",
-      "quantity": 112.0,
-      "quantity_available": 112.0,
+      "quantity": 111.0,
+      "quantity_available": 111.0,
       "quantity_reserved": 0.0
     },
     {
@@ -141,8 +141,8 @@
       "code": "XLH",
       "office_id": 1,
       "office_name": "Casa Matriz",
-      "quantity": 54.0,
-      "quantity_available": 54.0,
+      "quantity": 53.0,
+      "quantity_available": 53.0,
       "quantity_reserved": 0.0
     }
   ]
