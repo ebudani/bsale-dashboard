@@ -45,6 +45,15 @@
         "Francisca Salinas":  { "RRS HA Long Lasting": 2800000 },
         "Monica Urrutia":     { "Teoxane": 54000000, "RRS HA Long Lasting": 11000000 }
       }
+    },
+    "2026-12": {
+      "total": 135700000,
+      "by_vendor": {
+        "Cindy Monsalves":    { "Teoxane": 39000000, "RRS HA Long Lasting": 5500000 },
+        "Daisy Ponce":        { "Teoxane": 18000000, "RRS HA Long Lasting": 7500000 },
+        "Francisca Salinas":  { "RRS HA Long Lasting": 2200000 },
+        "Monica Urrutia":     { "Teoxane": 52000000, "RRS HA Long Lasting": 11500000 }
+      }
     }
   }
 }
