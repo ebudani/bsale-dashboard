@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-02T16:38:22.313519+00:00",
+  "updated_at": "2026-12-03T20:54:52.169177+00:00",
   "accounts_with_sales": 571,
-  "accounts_without_address": 407,
+  "accounts_without_address": 406,
   "accounts": [
     {
       "id": "898",
@@ -2296,15 +2296,6 @@
       "contact": "Paula Fernandez",
       "phone": "968058540",
       "billing_address": "Av. Iquique 3857, Antofagasta, Antofagasta",
-      "last_sale": "2025-11-24"
-    },
-    {
-      "id": "1074",
-      "name": "LVER ARMONIZACION OROFACIAL SPA",
-      "rut": "77853756-7",
-      "contact": "Gabriela Ibañez",
-      "phone": "957645203",
-      "billing_address": "Schroeder N°264, Viña del mar, Viña del mar",
       "last_sale": "2025-11-24"
     },
     {
