@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-03T20:52:38.337416Z",
+  "updated_at": "2026-12-04T10:32:04.615930Z",
   "users": {
     "7": "Cindy Monsalves",
     "9": "Daisy Ponce",
@@ -8039,6 +8039,15 @@
       "phone": "928242064",
       "region": "V",
       "comuna": "Quilpué"
+    },
+    "1337": {
+      "name": "DENTAL DE LA PARRA SPA",
+      "rut": "77601965-8",
+      "firstName": "FRANCISCA",
+      "lastName": "CATALAN",
+      "phone": "9325775537",
+      "region": "V",
+      "comuna": "San Antonio"
     },
     "2": {
       "name": "Sociedad Clínica Ginestetica SPA",
@@ -53534,6 +53543,7 @@
     "1334": "Monica Urrutia",
     "1335": "Cindy Monsalves",
     "1336": "Daisy Ponce",
+    "1337": "Daisy Ponce",
     "679": "Monica Urrutia",
     "1018": "Cindy Monsalves",
     "1217": "Cindy Monsalves",
