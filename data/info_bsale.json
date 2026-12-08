@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-07T02:19:54.118737+00:00",
+  "updated_at": "2026-12-08T07:02:03.440540+00:00",
   "accounts_with_sales": 574,
-  "accounts_without_address": 403,
+  "accounts_without_address": 402,
   "accounts": [
     {
       "id": "1019",
@@ -1055,15 +1055,6 @@
       "phone": "989063335",
       "billing_address": "AV. LAS CONDES 12587 DP 206A, Las Condes, Santiago",
       "last_sale": "2026-08-18"
-    },
-    {
-      "id": "488",
-      "name": "ODONTOLOGÌA Y ESTÈTICA DANIELLA LILLO VIDAURRE E.I.R.L.",
-      "rut": "77573876-6",
-      "contact": "Daniela Lillo",
-      "phone": "",
-      "billing_address": "GUARDIA VIEJA 255 OF 710, Providencia, Santiago",
-      "last_sale": "2026-08-12"
     },
     {
       "id": "598",
