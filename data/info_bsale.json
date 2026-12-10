@@ -1,8 +1,17 @@
 {
-  "updated_at": "2026-12-09T05:22:33.737153+00:00",
+  "updated_at": "2026-12-10T09:15:40.395127+00:00",
   "accounts_with_sales": 574,
   "accounts_without_address": 402,
   "accounts": [
+    {
+      "id": "1124",
+      "name": "JL servicios médicos limitada",
+      "rut": "78218408-3",
+      "contact": "Maria Jimena Llorente",
+      "phone": "933098595",
+      "billing_address": "Av. Presidente Kennedy 5600, Vitacura, Santiago",
+      "last_sale": "2026-12-09"
+    },
     {
       "id": "1019",
       "name": "CLÍNICA DRA. JAVIERA GUEVARA LIZANA LIMITADA",
@@ -182,15 +191,6 @@
       "phone": "956117435",
       "billing_address": "Avenida Presidente Kennedy 6800, Vitacura, Santiago",
       "last_sale": "2026-11-05"
-    },
-    {
-      "id": "1124",
-      "name": "JL servicios médicos limitada",
-      "rut": "78218408-3",
-      "contact": "Maria Jimena Llorente",
-      "phone": "933098595",
-      "billing_address": "Av. Presidente Kennedy 5600, Vitacura, Santiago",
-      "last_sale": "2026-11-03"
     },
     {
       "id": "893",
