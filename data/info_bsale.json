@@ -1,8 +1,26 @@
 {
-  "updated_at": "2026-12-10T09:15:40.395127+00:00",
+  "updated_at": "2026-12-11T10:51:38.020347+00:00",
   "accounts_with_sales": 574,
-  "accounts_without_address": 402,
+  "accounts_without_address": 401,
   "accounts": [
+    {
+      "id": "619",
+      "name": "DERMATOLOGIA Y ACUPUNTURA LIMITADA",
+      "rut": "76783175-7",
+      "contact": "Stephanie Tosso",
+      "phone": "99433135",
+      "billing_address": "AV QUINCHAMALI 14210, Las Condes, Las Condes",
+      "last_sale": "2026-12-10"
+    },
+    {
+      "id": "952",
+      "name": "ALEJANDRA BARBARA CARRILLO PUGA CIRUJANO DENTISTA EMPRESA INDIVIDUAL D",
+      "rut": "76874188-3",
+      "contact": "Barbara Carrillo",
+      "phone": "966816886",
+      "billing_address": "Av. Nueva Providencia 2214, Providencia, Santiago",
+      "last_sale": "2026-12-10"
+    },
     {
       "id": "1124",
       "name": "JL servicios médicos limitada",
@@ -433,15 +451,6 @@
       "contact": "catalina Leighton",
       "phone": "",
       "billing_address": "Bombero Villalobos 1049, Rancagua, Rancagua",
-      "last_sale": "2026-10-08"
-    },
-    {
-      "id": "1172",
-      "name": "CONSULTORA Y SERVICIOS MEDICOS NATALY ROJO ROMERO",
-      "rut": "77006717-0",
-      "contact": "NATALY ROJO ROMERO",
-      "phone": "934510344",
-      "billing_address": "BLANCA ESTELA 15660 b15, CON CON, CON CON",
       "last_sale": "2026-10-08"
     },
     {
@@ -920,15 +929,6 @@
       "phone": "54177808",
       "billing_address": "Paulina 8095, La Cisterna, Santiago",
       "last_sale": "2026-09-01"
-    },
-    {
-      "id": "619",
-      "name": "DERMATOLOGIA Y ACUPUNTURA LIMITADA",
-      "rut": "76783175-7",
-      "contact": "Stephanie Tosso",
-      "phone": "99433135",
-      "billing_address": "AV QUINCHAMALI 14210, Las Condes, Las Condes",
-      "last_sale": "2026-08-28"
     },
     {
       "id": "1232",
@@ -1694,15 +1694,6 @@
       "phone": "935826588",
       "billing_address": "La Concepcion 81, Providencia, Santiago",
       "last_sale": "2026-04-15"
-    },
-    {
-      "id": "952",
-      "name": "ALEJANDRA BARBARA CARRILLO PUGA CIRUJANO DENTISTA EMPRESA INDIVIDUAL D",
-      "rut": "76874188-3",
-      "contact": "Barbara Carrillo",
-      "phone": "966816886",
-      "billing_address": "Av. Nueva Providencia 2214, Providencia, Santiago",
-      "last_sale": "2026-04-14"
     },
     {
       "id": "1142",
