@@ -1,8 +1,17 @@
 {
-  "updated_at": "2026-12-11T10:51:38.020347+00:00",
+  "updated_at": "2026-12-12T10:57:31.682846+00:00",
   "accounts_with_sales": 574,
-  "accounts_without_address": 401,
+  "accounts_without_address": 399,
   "accounts": [
+    {
+      "id": "995",
+      "name": "SERVICIOS PROFESIONALES BEAUTY & SOUL LIMITADA",
+      "rut": "77190631-1",
+      "contact": "Sofia Levrini",
+      "phone": "956001235",
+      "billing_address": "Av. Vitacura 5093, oficina 406, Vitacura, Santiago",
+      "last_sale": "2026-12-11"
+    },
     {
       "id": "619",
       "name": "DERMATOLOGIA Y ACUPUNTURA LIMITADA",
@@ -154,15 +163,6 @@
       "contact": "Javiera Mercado",
       "phone": "998106781",
       "billing_address": "Montenegro 2042, Ñuñoa, Santiago",
-      "last_sale": "2026-11-20"
-    },
-    {
-      "id": "995",
-      "name": "SERVICIOS PROFESIONALES BEAUTY & SOUL LIMITADA",
-      "rut": "77190631-1",
-      "contact": "Sofia Levrini",
-      "phone": "956001235",
-      "billing_address": "Av. Vitacura 5093, oficina 406, Vitacura, Santiago",
       "last_sale": "2026-11-20"
     },
     {
@@ -760,15 +760,6 @@
       "last_sale": "2026-09-07"
     },
     {
-      "id": "1248",
-      "name": "SOCIEDAD DE PROFESIONALES DE SALUD SKIN LAB CAVANCHA LIMITADA",
-      "rut": "78481627-3",
-      "contact": "Catalina Alfaro",
-      "phone": "999899086",
-      "billing_address": "CESPEDES Y GONZALEZ 700 1502, Iquique, Iquique",
-      "last_sale": "2026-09-07"
-    },
-    {
       "id": "1256",
       "name": "DANIELA ANDRADES SPA",
       "rut": "78396309-4",
@@ -1037,15 +1028,6 @@
       "phone": "956218834",
       "billing_address": "Calle 3, casa 697, Maule, Maule",
       "last_sale": "2026-08-20"
-    },
-    {
-      "id": "985",
-      "name": "REHABILITACION MAXILOFACIAL DIEGO ARAYA BRUNA E.I.R.L.",
-      "rut": "77257813-k",
-      "contact": "Diego Araya",
-      "phone": "994192833",
-      "billing_address": "13 norte 853, Viña del Mar, Viña del mar",
-      "last_sale": "2026-08-19"
     },
     {
       "id": "1223",
