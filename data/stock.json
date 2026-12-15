@@ -1,13 +1,13 @@
 {
-  "updated_at": "2026-12-15T14:27:28.616891Z",
+  "updated_at": "2026-12-15T15:17:23.797321Z",
   "items": [
     {
       "sku": "Long Lasting",
       "code": "LL24A",
       "office_id": 1,
       "office_name": "Casa Matriz",
-      "quantity": 514.0,
-      "quantity_available": 514.0,
+      "quantity": 499.0,
+      "quantity_available": 499.0,
       "quantity_reserved": 0.0
     },
     {
@@ -15,8 +15,8 @@
       "code": "910049/02",
       "office_id": 1,
       "office_name": "Casa Matriz",
-      "quantity": 1034.0,
-      "quantity_available": 1034.0,
+      "quantity": 1026.0,
+      "quantity_available": 1026.0,
       "quantity_reserved": 0.0
     },
     {
@@ -33,8 +33,8 @@
       "code": "940012/01",
       "office_id": 1,
       "office_name": "Casa Matriz",
-      "quantity": 93.0,
-      "quantity_available": 93.0,
+      "quantity": 87.0,
+      "quantity_available": 87.0,
       "quantity_reserved": 0.0
     },
     {
@@ -42,8 +42,8 @@
       "code": "940013/01",
       "office_id": 1,
       "office_name": "Casa Matriz",
-      "quantity": 63.0,
-      "quantity_available": 63.0,
+      "quantity": 62.0,
+      "quantity_available": 62.0,
       "quantity_reserved": 0.0
     },
     {
@@ -51,8 +51,8 @@
       "code": "940011/01",
       "office_id": 1,
       "office_name": "Casa Matriz",
-      "quantity": 152.0,
-      "quantity_available": 152.0,
+      "quantity": 146.0,
+      "quantity_available": 146.0,
       "quantity_reserved": 0.0
     },
     {
@@ -96,8 +96,8 @@
       "code": "78819789403573",
       "office_id": 1,
       "office_name": "Casa Matriz",
-      "quantity": 38.0,
-      "quantity_available": 38.0,
+      "quantity": 34.0,
+      "quantity_available": 34.0,
       "quantity_reserved": 0.0
     },
     {

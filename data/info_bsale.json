@@ -1,8 +1,17 @@
 {
-  "updated_at": "2026-12-15T14:30:23.337828+00:00",
+  "updated_at": "2026-12-15T15:20:03.219959+00:00",
   "accounts_with_sales": 574,
   "accounts_without_address": 396,
   "accounts": [
+    {
+      "id": "570",
+      "name": "DERMADENT LIMITADA",
+      "rut": "76441185-4",
+      "contact": "Maria Jose Orellana",
+      "phone": "975581346",
+      "billing_address": "AGUSTINAS 814, Santiago Centro, Santiago",
+      "last_sale": "2026-12-15"
+    },
     {
       "id": "698",
       "name": "KATHERINE ANTONELLA SCALIA MOLINA ESTETICA FACIAL EMPRESA INDIVIDUAL D",
@@ -227,15 +236,6 @@
       "phone": "942156418",
       "billing_address": "AV. BOSQUES DE MONTEMAR 30, Viña del Mar, Viña del Mar",
       "last_sale": "2026-10-23"
-    },
-    {
-      "id": "570",
-      "name": "DERMADENT LIMITADA",
-      "rut": "76441185-4",
-      "contact": "Maria Jose Orellana",
-      "phone": "975581346",
-      "billing_address": "AGUSTINAS 814, Santiago Centro, Santiago",
-      "last_sale": "2026-10-19"
     },
     {
       "id": "864",
