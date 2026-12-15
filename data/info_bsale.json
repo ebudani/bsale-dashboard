@@ -1,8 +1,26 @@
 {
-  "updated_at": "2026-12-14T09:25:19.944082+00:00",
+  "updated_at": "2026-12-15T14:30:23.337828+00:00",
   "accounts_with_sales": 574,
-  "accounts_without_address": 399,
+  "accounts_without_address": 396,
   "accounts": [
+    {
+      "id": "698",
+      "name": "KATHERINE ANTONELLA SCALIA MOLINA ESTETICA FACIAL EMPRESA INDIVIDUAL D",
+      "rut": "77670733-3",
+      "contact": "Katherine Scalia",
+      "phone": "945690879",
+      "billing_address": "RAMON FREIRE 366, Quillota, Quillota",
+      "last_sale": "2026-12-14"
+    },
+    {
+      "id": "921",
+      "name": "SOCIEDAD ODONTOLOGICA DEL MAULE SPA",
+      "rut": "76960027-2",
+      "contact": "Rodrigo Villalobos",
+      "phone": "998208443",
+      "billing_address": "Independencia 85 Edificio Subercaseaux, Linares, Linares",
+      "last_sale": "2026-12-14"
+    },
     {
       "id": "995",
       "name": "SERVICIOS PROFESIONALES BEAUTY & SOUL LIMITADA",
@@ -182,15 +200,6 @@
       "phone": "998956643",
       "billing_address": "Av. Pucara 020,, Machali, Machali",
       "last_sale": "2026-11-16"
-    },
-    {
-      "id": "921",
-      "name": "SOCIEDAD ODONTOLOGICA DEL MAULE SPA",
-      "rut": "76960027-2",
-      "contact": "Rodrigo Villalobos",
-      "phone": "998208443",
-      "billing_address": "Independencia 85 Edificio Subercaseaux, Linares, Linares",
-      "last_sale": "2026-11-13"
     },
     {
       "id": "1308",
@@ -445,15 +454,6 @@
       "last_sale": "2026-10-08"
     },
     {
-      "id": "972",
-      "name": "CLINICA PRISMA DENTAL LIMITADA",
-      "rut": "77642812-4",
-      "contact": "catalina Leighton",
-      "phone": "",
-      "billing_address": "Bombero Villalobos 1049, Rancagua, Rancagua",
-      "last_sale": "2026-10-08"
-    },
-    {
       "id": "1227",
       "name": "Ricardo Fernandez",
       "rut": "13861976-1",
@@ -580,15 +580,6 @@
       "last_sale": "2026-09-14"
     },
     {
-      "id": "458",
-      "name": "SERVICIOS ODONTOLOGICOS ANTÜ SPA",
-      "rut": "76820069-6",
-      "contact": "",
-      "phone": "",
-      "billing_address": "CONQUISTADORES 2251 DP 21 21, Santiago, Santiago",
-      "last_sale": "2026-09-10"
-    },
-    {
       "id": "590",
       "name": "PIAL ODONTOLOGÍA INTEGRAL Y ESTÉTICA FACIAL SPA",
       "rut": "76999679-6",
@@ -704,15 +695,6 @@
       "phone": "997042588",
       "billing_address": "Bilbao 865, La Union, La Unión",
       "last_sale": "2026-09-08"
-    },
-    {
-      "id": "698",
-      "name": "KATHERINE ANTONELLA SCALIA MOLINA ESTETICA FACIAL EMPRESA INDIVIDUAL D",
-      "rut": "77670733-3",
-      "contact": "Katherine Scalia",
-      "phone": "945690879",
-      "billing_address": "RAMON FREIRE 366, Quillota, Quillota",
-      "last_sale": "2026-09-07"
     },
     {
       "id": "847",
@@ -1370,15 +1352,6 @@
       "phone": "",
       "billing_address": "Av. Manuel Alberto Labra Lillo 350, Curico, Curico",
       "last_sale": "2026-06-22"
-    },
-    {
-      "id": "1042",
-      "name": "SERENITY MEDICINA ESTÉTICA SPA",
-      "rut": "78124367-1",
-      "contact": "Daniela Lipiante",
-      "phone": "988819793",
-      "billing_address": "Padre Hurtado 2257, Iquique, Iquique",
-      "last_sale": "2026-06-18"
     },
     {
       "id": "1093",
