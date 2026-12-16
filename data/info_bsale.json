@@ -1,8 +1,17 @@
 {
-  "updated_at": "2026-12-16T09:31:20.153285+00:00",
-  "accounts_with_sales": 576,
+  "updated_at": "2026-12-16T15:40:44.515326+00:00",
+  "accounts_with_sales": 577,
   "accounts_without_address": 397,
   "accounts": [
+    {
+      "id": "901",
+      "name": "Universidad Mayor",
+      "rut": "71500500-K",
+      "contact": "Cesar Zapata",
+      "phone": "",
+      "billing_address": "Av. Manuel Montt 367, Providencia, Santiago",
+      "last_sale": "2026-12-16"
+    },
     {
       "id": "570",
       "name": "DERMADENT LIMITADA",
@@ -1414,15 +1423,6 @@
       "contact": "",
       "phone": "977985900",
       "billing_address": "LAS PELARGONIAS 842 OF 414, Concon, Concón",
-      "last_sale": "2026-06-08"
-    },
-    {
-      "id": "901",
-      "name": "Universidad Mayor",
-      "rut": "71500500-K",
-      "contact": "Cesar Zapata",
-      "phone": "",
-      "billing_address": "Av. Manuel Montt 367, Providencia, Santiago",
       "last_sale": "2026-06-08"
     },
     {

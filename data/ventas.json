@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-16T09:27:59.506590Z",
+  "updated_at": "2026-12-16T15:38:01.861453Z",
   "users": {
     "7": "Cindy Monsalves",
     "9": "Daisy Ponce",
@@ -49125,11 +49125,11 @@
     {
       "year": 2026,
       "month": 12,
-      "count_facturas": 76,
-      "count_nc": 4,
-      "neto_facturas": 83319109,
-      "neto_nc": 8079136,
-      "total_neto": 75239973,
+      "count_facturas": 79,
+      "count_nc": 5,
+      "neto_facturas": 88402061,
+      "neto_nc": 8759536,
+      "total_neto": 79642525,
       "by_day": [
         {
           "date": "2026-12-01",
@@ -49180,20 +49180,25 @@
           "date": "2026-12-15",
           "count": 9,
           "neto": 10103994
+        },
+        {
+          "date": "2026-12-16",
+          "count": 3,
+          "neto": 5082952
         }
       ],
       "by_vendor": {
         "Cindy Monsalves": {
-          "count": 26,
-          "neto": 24911109
+          "count": 27,
+          "neto": 25587275
         },
         "Daisy Ponce": {
-          "count": 24,
-          "neto": 18812585
+          "count": 25,
+          "neto": 20110872
         },
         "Monica Urrutia": {
-          "count": 25,
-          "neto": 30777213
+          "count": 26,
+          "neto": 33205312
         },
         "Sin asignar": {
           "count": 1,
@@ -49241,6 +49246,11 @@
             "date": "2026-12-15",
             "count": 3,
             "neto": 2591666
+          },
+          {
+            "date": "2026-12-16",
+            "count": 1,
+            "neto": 676166
           }
         ],
         "Daisy Ponce": [
@@ -49293,6 +49303,11 @@
             "date": "2026-12-15",
             "count": 1,
             "neto": 680400
+          },
+          {
+            "date": "2026-12-16",
+            "count": 1,
+            "neto": 1978687
           }
         ],
         "Monica Urrutia": [
@@ -49340,6 +49355,11 @@
             "date": "2026-12-15",
             "count": 4,
             "neto": 6092862
+          },
+          {
+            "date": "2026-12-16",
+            "count": 1,
+            "neto": 2428099
           }
         ],
         "Sin asignar": [
@@ -49391,6 +49411,10 @@
           {
             "date": "2026-12-15",
             "neto": 8537534
+          },
+          {
+            "date": "2026-12-16",
+            "neto": 3104265
           }
         ],
         "RRS HA Long Lasting": [
@@ -49433,6 +49457,10 @@
           {
             "date": "2026-12-15",
             "neto": 1566460
+          },
+          {
+            "date": "2026-12-16",
+            "neto": 1978687
           }
         ]
       },
@@ -49470,6 +49498,10 @@
             {
               "date": "2026-12-15",
               "neto": 2591666
+            },
+            {
+              "date": "2026-12-16",
+              "neto": 676166
             }
           ],
           "RRS HA Long Lasting": [
@@ -49546,6 +49578,10 @@
             {
               "date": "2026-12-14",
               "neto": 1566460
+            },
+            {
+              "date": "2026-12-16",
+              "neto": 1978687
             }
           ]
         },
@@ -49586,6 +49622,10 @@
             {
               "date": "2026-12-15",
               "neto": 4526402
+            },
+            {
+              "date": "2026-12-16",
+              "neto": 2428099
             }
           ],
           "RRS HA Long Lasting": [
@@ -49621,23 +49661,23 @@
         }
       },
       "by_brand": {
-        "Teoxane": 62268581,
-        "RRS HA Long Lasting": 12971392,
+        "Teoxane": 64692446,
+        "RRS HA Long Lasting": 14950079,
         "FINE": 0
       },
       "by_vendor_brand": {
         "Cindy Monsalves": {
-          "Teoxane": 23406482,
+          "Teoxane": 24082648,
           "RRS HA Long Lasting": 1504627,
           "FINE": 0
         },
         "Daisy Ponce": {
-          "Teoxane": 12003979,
-          "RRS HA Long Lasting": 6808606,
+          "Teoxane": 11323579,
+          "RRS HA Long Lasting": 8787293,
           "FINE": 0
         },
         "Monica Urrutia": {
-          "Teoxane": 26119054,
+          "Teoxane": 28547153,
           "RRS HA Long Lasting": 4658159,
           "FINE": 0
         },
@@ -49653,28 +49693,28 @@
           "qty": 30.0
         },
         "TEOSYAL RHA 2 (2X1ml)": {
-          "neto": 6504325,
-          "qty": 55.0
+          "neto": 7104229,
+          "qty": 62.0
         },
         "RHA Kiss Volume (2X1ml)": {
-          "neto": 2327400,
-          "qty": 16.0
+          "neto": 1647000,
+          "qty": 12.0
         },
         "PureSense Ultra Deep (2X1.2ml)": {
-          "neto": 30737200,
-          "qty": 243.0
+          "neto": 32565395,
+          "qty": 254.0
         },
         "Redensity 2 (2X1ml)": {
-          "neto": 6571156,
-          "qty": 45.0
+          "neto": 7247322,
+          "qty": 50.0
         },
         "Long Lasting": {
-          "neto": 12971392,
-          "qty": 126.0
+          "neto": 14950079,
+          "qty": 146.0
         },
         "TEOSYAL RHA 1 (2X1ml)": {
           "neto": 2000960,
-          "qty": 25.0
+          "qty": 26.0
         },
         "TEOSYAL RHA 4 (2X1.2ml)": {
           "neto": 8176376,
@@ -49712,8 +49752,8 @@
             "qty": 94.0
           },
           "Redensity 2 (2X1ml)": {
-            "neto": 3257403,
-            "qty": 21.0
+            "neto": 3933569,
+            "qty": 26.0
           },
           "Redensity 1 (2X1ml)": {
             "neto": 266448,
@@ -49739,11 +49779,11 @@
         "Daisy Ponce": {
           "PureSense Ultra Deep (2X1.2ml)": {
             "neto": 4893897,
-            "qty": 39.0
+            "qty": 38.0
           },
           "Long Lasting": {
-            "neto": 6808606,
-            "qty": 66.0
+            "neto": 8787293,
+            "qty": 86.0
           },
           "TEOSYAL RHA 1 (2X1ml)": {
             "neto": 1624480,
@@ -49766,8 +49806,8 @@
             "qty": 5.0
           },
           "RHA Kiss Volume (2X1ml)": {
-            "neto": 1509300,
-            "qty": 10.0
+            "neto": 828900,
+            "qty": 6.0
           },
           "RHA 3 (2X1.2ml)": {
             "neto": 330600,
@@ -49781,19 +49821,19 @@
         "Monica Urrutia": {
           "TEOSYAL RHA 1 (2X1ml)": {
             "neto": 249600,
-            "qty": 5.0
+            "qty": 6.0
           },
           "TEOSYAL RHA 4 (2X1.2ml)": {
             "neto": 4644640,
             "qty": 30.0
           },
           "TEOSYAL RHA 2 (2X1ml)": {
-            "neto": 2618043,
-            "qty": 21.0
+            "neto": 3217947,
+            "qty": 28.0
           },
           "PureSense Ultra Deep (2X1.2ml)": {
-            "neto": 13262434,
-            "qty": 109.0
+            "neto": 15090629,
+            "qty": 121.0
           },
           "Long Lasting": {
             "neto": 4658159,
@@ -49877,6 +49917,16 @@
           "name": "THE FACE PROJECT SPA"
         },
         {
+          "id": "1289",
+          "count": 2,
+          "neto": 2502847,
+          "teox_neto": 524160,
+          "teox_units": 5.0,
+          "rrs_neto": 1978687,
+          "rrs_units": 20.0,
+          "name": "CATALINA IGNACIA FERNANDEZ GODOY ODONTOLOGIA EIRL"
+        },
+        {
           "id": "1074",
           "count": 1,
           "neto": 2458752,
@@ -49885,6 +49935,16 @@
           "rrs_neto": 0,
           "rrs_units": 0,
           "name": "LVER ARMONIZACION OROFACIAL SPA"
+        },
+        {
+          "id": "901",
+          "count": 1,
+          "neto": 2428099,
+          "teox_neto": 2428099,
+          "teox_units": 20.0,
+          "rrs_neto": 0,
+          "rrs_units": 0,
+          "name": "Universidad Mayor"
         },
         {
           "id": "488",
@@ -49965,26 +50025,6 @@
           "rrs_neto": 0,
           "rrs_units": 0,
           "name": "SERVICIOS ODONTOLÓGICOS ALEXANDRA MAC-KAY MARTINI SPA"
-        },
-        {
-          "id": "1202",
-          "count": 1,
-          "neto": 1884979,
-          "teox_neto": 1884979,
-          "teox_units": 15.0,
-          "rrs_neto": 0,
-          "rrs_units": 0,
-          "name": "Clinica San Pedro"
-        },
-        {
-          "id": "1172",
-          "count": 1,
-          "neto": 1566460,
-          "teox_neto": 0,
-          "teox_units": 0,
-          "rrs_neto": 1566460,
-          "rrs_units": 15.0,
-          "name": "CONSULTORA Y SERVICIOS MEDICOS NATALY ROJO ROMERO"
         }
       ],
       "top_clients_by_vendor": {
@@ -50110,6 +50150,16 @@
             "name": "SOCIEDAD DE PROFESIONALES ARASAL SPA"
           },
           {
+            "id": "1340",
+            "count": 1,
+            "neto": 676166,
+            "teox_neto": 676166,
+            "teox_units": 5.0,
+            "rrs_neto": 0,
+            "rrs_units": 0,
+            "name": "Bellavista spa"
+          },
+          {
             "id": "1335",
             "count": 1,
             "neto": 673546,
@@ -50128,19 +50178,19 @@
             "rrs_neto": 0,
             "rrs_units": 0,
             "name": "SOCIEDAD DE PROFESIONALES DE SALUD SKIN LAB CAVANCHA LIMITADA"
-          },
-          {
-            "id": "1224",
-            "count": 1,
-            "neto": 673546,
-            "teox_neto": 673546,
-            "teox_units": 5.0,
-            "rrs_neto": 0,
-            "rrs_units": 0,
-            "name": "Sociedad Silva Vidal limitada"
           }
         ],
         "Daisy Ponce": [
+          {
+            "id": "1289",
+            "count": 2,
+            "neto": 2502847,
+            "teox_neto": 524160,
+            "teox_units": 5.0,
+            "rrs_neto": 1978687,
+            "rrs_units": 20.0,
+            "name": "CATALINA IGNACIA FERNANDEZ GODOY ODONTOLOGIA EIRL"
+          },
           {
             "id": "1074",
             "count": 1,
@@ -50182,16 +50232,6 @@
             "name": "CONSULTORA Y SERVICIOS MEDICOS NATALY ROJO ROMERO"
           },
           {
-            "id": "593",
-            "count": 2,
-            "neto": 1360800,
-            "teox_neto": 1360800,
-            "teox_units": 10.0,
-            "rrs_neto": 0,
-            "rrs_units": 0,
-            "name": "ODONTOLOGÍA Y ESTÉTICA INTEGRAL AVANZADA PILAR ROJO CASTRO E.I.R.L."
-          },
-          {
             "id": "1210",
             "count": 1,
             "neto": 1294176,
@@ -50220,6 +50260,16 @@
             "rrs_neto": 989343,
             "rrs_units": 10.0,
             "name": "CLINICA CHLOE SPA"
+          },
+          {
+            "id": "593",
+            "count": 2,
+            "neto": 680400,
+            "teox_neto": 680400,
+            "teox_units": 5.0,
+            "rrs_neto": 0,
+            "rrs_units": 0,
+            "name": "ODONTOLOGÍA Y ESTÉTICA INTEGRAL AVANZADA PILAR ROJO CASTRO E.I.R.L."
           },
           {
             "id": "1182",
@@ -50280,16 +50330,6 @@
             "rrs_neto": 247336,
             "rrs_units": 3.0,
             "name": "DENTAL DE LA PARRA SPA"
-          },
-          {
-            "id": "1289",
-            "count": 1,
-            "neto": 524160,
-            "teox_neto": 524160,
-            "teox_units": 5.0,
-            "rrs_neto": 0,
-            "rrs_units": 0,
-            "name": "CATALINA IGNACIA FERNANDEZ GODOY ODONTOLOGIA EIRL"
           }
         ],
         "Monica Urrutia": [
@@ -50322,6 +50362,16 @@
             "rrs_neto": 0,
             "rrs_units": 0,
             "name": "THE FACE PROJECT SPA"
+          },
+          {
+            "id": "901",
+            "count": 1,
+            "neto": 2428099,
+            "teox_neto": 2428099,
+            "teox_units": 20.0,
+            "rrs_neto": 0,
+            "rrs_units": 0,
+            "name": "Universidad Mayor"
           },
           {
             "id": "1019",
@@ -50432,16 +50482,6 @@
             "rrs_neto": 0,
             "rrs_units": 0,
             "name": "SERVICIOS PROFESIONALES BEAUTY & SOUL LIMITADA"
-          },
-          {
-            "id": "972",
-            "count": 1,
-            "neto": 695167,
-            "teox_neto": 695167,
-            "teox_units": 5.0,
-            "rrs_neto": 0,
-            "rrs_units": 0,
-            "name": "CLINICA PRISMA DENTAL LIMITADA"
           }
         ],
         "Sin asignar": [
@@ -50459,19 +50499,19 @@
       },
       "brand_productivity": {
         "Teoxane": {
-          "clients": 50,
-          "units": 497.0
+          "clients": 52,
+          "units": 517.0
         },
         "RRS HA Long Lasting": {
-          "clients": 17,
-          "units": 126.0
+          "clients": 18,
+          "units": 146.0
         }
       },
       "brand_productivity_by_vendor": {
         "Cindy Monsalves": {
           "Teoxane": {
-            "clients": 18,
-            "units": 182.0
+            "clients": 19,
+            "units": 187.0
           },
           "RRS HA Long Lasting": {
             "clients": 3,
@@ -50481,17 +50521,17 @@
         "Daisy Ponce": {
           "Teoxane": {
             "clients": 13,
-            "units": 97.0
+            "units": 92.0
           },
           "RRS HA Long Lasting": {
-            "clients": 9,
-            "units": 66.0
+            "clients": 10,
+            "units": 86.0
           }
         },
         "Monica Urrutia": {
           "Teoxane": {
-            "clients": 18,
-            "units": 213.0
+            "clients": 19,
+            "units": 233.0
           },
           "RRS HA Long Lasting": {
             "clients": 5,
@@ -50782,7 +50822,8 @@
       "2025-09": 0,
       "2025-04": 951293,
       "2025-08": 1769850,
-      "2026-06": 2773350
+      "2026-06": 2773350,
+      "2026-12": 2428099
     },
     "871": {
       "2025-07": 2330160,
@@ -51072,7 +51113,7 @@
       "2026-09": 1305758,
       "2026-10": 1905039,
       "2026-11": 1315868,
-      "2026-12": 1360800
+      "2026-12": 680400
     },
     "1080": {
       "2026-05": 1972101,
@@ -53584,7 +53625,7 @@
     },
     "1289": {
       "2026-11": 1978687,
-      "2026-12": 524160
+      "2026-12": 2502847
     },
     "515": {
       "2026-11": 1305107
@@ -53645,6 +53686,9 @@
     },
     "622": {
       "2026-12": 739066
+    },
+    "1340": {
+      "2026-12": 676166
     }
   },
   "client_vendor": {
@@ -54366,8 +54410,8 @@
       "RRS HA Long Lasting": 0
     },
     "901": {
-      "month": "2026-06",
-      "Teoxane": 2773350,
+      "month": "2026-12",
+      "Teoxane": 2428099,
       "RRS HA Long Lasting": 0
     },
     "569": {
@@ -54542,7 +54586,7 @@
     },
     "593": {
       "month": "2026-12",
-      "Teoxane": 1360800,
+      "Teoxane": 680400,
       "RRS HA Long Lasting": 0
     },
     "479": {
@@ -57033,7 +57077,7 @@
     "1289": {
       "month": "2026-12",
       "Teoxane": 524160,
-      "RRS HA Long Lasting": 0
+      "RRS HA Long Lasting": 1978687
     },
     "515": {
       "month": "2026-11",
@@ -57133,6 +57177,11 @@
     "622": {
       "month": "2026-12",
       "Teoxane": 739066,
+      "RRS HA Long Lasting": 0
+    },
+    "1340": {
+      "month": "2026-12",
+      "Teoxane": 676166,
       "RRS HA Long Lasting": 0
     }
   },
@@ -58279,6 +58328,11 @@
         "neto": 2773350,
         "Teoxane": 2773350,
         "RRS HA Long Lasting": 0
+      },
+      "2026-12": {
+        "neto": 2428099,
+        "Teoxane": 2428099,
+        "RRS HA Long Lasting": 0
       }
     },
     "777": {
@@ -59191,8 +59245,8 @@
         "RRS HA Long Lasting": 274818
       },
       "2026-12": {
-        "neto": 1360800,
-        "Teoxane": 1360800,
+        "neto": 680400,
+        "Teoxane": 680400,
         "RRS HA Long Lasting": 0
       }
     },
@@ -68046,9 +68100,9 @@
         "RRS HA Long Lasting": 1978687
       },
       "2026-12": {
-        "neto": 524160,
+        "neto": 2502847,
         "Teoxane": 524160,
-        "RRS HA Long Lasting": 0
+        "RRS HA Long Lasting": 1978687
       }
     },
     "515": {
@@ -68188,6 +68242,13 @@
       "2026-12": {
         "neto": 739066,
         "Teoxane": 739066,
+        "RRS HA Long Lasting": 0
+      }
+    },
+    "1340": {
+      "2026-12": {
+        "neto": 676166,
+        "Teoxane": 676166,
         "RRS HA Long Lasting": 0
       }
     }
