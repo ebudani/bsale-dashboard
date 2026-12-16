@@ -21,14 +21,16 @@
   .cero { color:#cbd5e1; }
 
   /* Anchos: cada columna tiene el suyo para que los espacios queden parejos; lo que sobra queda
-     en RUT, entre el RUT y $ Teoxane */
-  #t-fact th[data-k="mes"] { width:6%; }
-  #t-fact th[data-k="numero"] { width:9.5%; }
-  #t-fact th[data-k="cliente"] { width:44%; }
-  #t-fact th[data-k="teox"], #t-fact th[data-k="ll"], #t-fact th[data-k="total"] { width:10.5%; }
-  #t-fact th[data-k="otros"] { width:8%; }
+     repartido entre RUT y Vendedor */
+  #t-fact th[data-k="mes"] { width:5.5%; }
+  #t-fact th[data-k="numero"] { width:9%; }
+  #t-fact th[data-k="rut"] { width:8%; }
+  #t-fact th[data-k="cliente"] { width:40%; }
+  #t-fact th[data-k="teox"], #t-fact th[data-k="ll"], #t-fact th[data-k="total"] { width:10%; }
+  #t-fact th[data-k="otros"] { width:7%; }
   #t-fact th[data-k="numero"], #t-fact td.nro { padding-left:6px; padding-right:6px; }
   #t-fact th.num, #t-fact td.num { padding-right:16px; }
-  @media (max-width:1350px) { #t-fact th[data-k="cliente"] { width:38%; } }
+  /* pantallas mas angostas: el titulo "N° de factura" baja a dos lineas y deja mas lugar a Cliente */
+  @media (max-width:1350px) { #t-fact th[data-k="cliente"] { width:38%; } #t-fact th[data-k="numero"] { width:6%; white-space:normal; line-height:1.15; } #t-fact th[data-k="numero"] .flecha { width:0; } }
 
   @media (max-width:760px) { #t-fact { min-width:820px; } .barra input { width:100%; } .tabla-fact { max-height:70vh; } }

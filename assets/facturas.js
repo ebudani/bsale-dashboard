@@ -42,6 +42,7 @@ const ORDEN = {
   numero:  (a, b) => a.numero - b.numero,
   cliente: (a, b) => a.cliente.localeCompare(b.cliente, 'es') || a.fecha.localeCompare(b.fecha),
   rut:     (a, b) => a.rut.localeCompare(b.rut, 'es', { numeric:true }),
+  vendedor:(a, b) => a.vendedor.localeCompare(b.vendedor, 'es') || a.fecha.localeCompare(b.fecha),
   teox:    (a, b) => a.teox - b.teox,
   ll:      (a, b) => a.ll - b.ll,
   otros:   (a, b) => a.otros - b.otros,
@@ -54,7 +55,7 @@ function filasVisibles() {
   const sinPuntos = q.replace(/\./g, '');
   return FILAS.filter(r => meses.has(r.mes)
       && (estado.vend === 'todas' || r.vendedor === estado.vend)
-      && (!q || sinTildes(r.cliente).includes(q) || r.rut.toLowerCase().replace(/\./g, '').includes(sinPuntos) || String(r.numero) === q))
+      && (!q || sinTildes(r.cliente).includes(q) || sinTildes(r.vendedor).includes(q) || r.rut.toLowerCase().replace(/\./g, '').includes(sinPuntos) || String(r.numero) === q))
     .sort((a, b) => ORDEN[estado.orden](a, b) * estado.dir);
 }
 
@@ -74,7 +75,8 @@ const cuantas = t => `${t.facturas.toLocaleString('es-CL')} factura${t.facturas 
 const hayOtros = filas => filas.some(r => r.otros !== 0);
 
 function columnas(filas) {
-  return [['mes','Mes'],['numero','N° de factura'],['cliente','Cliente'],['rut','RUT'],
+  // En el link de una vendedora todas las filas serian de ella: no se muestra la columna Vendedor
+  return [['mes','Mes'],['numero','N° de factura'],['rut','RUT'],['cliente','Cliente'],...(window.LOCKED_VENDOR ? [] : [['vendedor','Vendedor']]),
     ['teox','$ Teoxane',1],['ll','$ LL',1],...(hayOtros(filas) ? [['otros','Otros',1]] : []),['total','Total',1]];
 }
 
@@ -82,7 +84,7 @@ const PILL = { N:'<span class="pill p-no">NC</span>', E:'<span class="pill p-gr"
 const celda = v => `<td class="num">${v ? plata(v) : '<span class="cero">—</span>'}</td>`;
 
 function pintar() {
-  const filas = filasVisibles(), cols = columnas(filas), otros = cols.some(c => c[0] === 'otros'), t = totales(filas);
+  const filas = filasVisibles(), cols = columnas(filas), otros = cols.some(c => c[0] === 'otros'), conVend = cols.some(c => c[0] === 'vendedor'), t = totales(filas);
   $('titulo').textContent = `Facturas emitidas — ${etiquetaPeriodo(mesesDelPeriodo())}` + (estado.vend !== 'todas' ? ` — ${estado.vend}` : '');
   const tabla = $('t-fact');
   tabla.tHead.innerHTML = '<tr>' + cols.map(([k, titulo, num]) =>
@@ -90,14 +92,14 @@ function pintar() {
   tabla.tHead.querySelectorAll('th').forEach(th => th.onclick = () => {
     const k = th.dataset.k;
     if (estado.orden === k) estado.dir = -estado.dir;
-    else { estado.orden = k; estado.dir = (k === 'cliente' || k === 'rut') ? 1 : -1; }
+    else { estado.orden = k; estado.dir = (k === 'cliente' || k === 'rut' || k === 'vendedor') ? 1 : -1; }
     pintar();
   });
   tabla.tBodies[0].innerHTML = filas.map(r =>
-    `<tr class="${r.tipo === 'N' ? 'nc' : ''}"><td class="corta">${mesNombre(r.mes)}</td><td class="corta nro">${r.numero}${PILL[r.tipo]}</td><td>${esc(r.cliente)}</td><td class="corta">${esc(r.rut)}</td>`
+    `<tr class="${r.tipo === 'N' ? 'nc' : ''}"><td class="corta">${mesNombre(r.mes)}</td><td class="corta nro">${r.numero}${PILL[r.tipo]}</td><td class="corta">${esc(r.rut)}</td><td>${esc(r.cliente)}</td>${conVend ? `<td class="corta">${esc(r.vendedor)}</td>` : ''}`
     + celda(r.teox) + celda(r.ll) + (otros ? celda(r.otros) : '') + `<td class="num"><b>${plata(r.total)}</b></td></tr>`
   ).join('') || `<tr><td colspan="${cols.length}" class="vacio">No hay facturas con estos filtros.</td></tr>`;
-  tabla.tFoot.innerHTML = `<tr><td>Total</td><td colspan="3">${cuantas(t)}</td><td class="num">${plata(t.teox)}</td><td class="num">${plata(t.ll)}</td>${otros ? `<td class="num">${plata(t.otros)}</td>` : ''}<td class="num">${plata(t.total)}</td></tr>`;
+  tabla.tFoot.innerHTML = `<tr><td>Total</td><td colspan="${cols.findIndex(c => c[0] === 'teox') - 1}">${cuantas(t)}</td><td class="num">${plata(t.teox)}</td><td class="num">${plata(t.ll)}</td>${otros ? `<td class="num">${plata(t.otros)}</td>` : ''}<td class="num">${plata(t.total)}</td></tr>`;
   guardarEnLink();
 }
 
@@ -114,18 +116,18 @@ function guardarEnLink() {
 
 async function bajarExcel() {
   if (!window.ExcelJS) { alert('Para descargar el Excel hace falta conexión a internet.'); return; }
-  const filas = filasVisibles(), otros = hayOtros(filas), t = totales(filas);
+  const filas = filasVisibles(), otros = hayOtros(filas), t = totales(filas), conVend = !window.LOCKED_VENDOR;
   const wb = new ExcelJS.Workbook();
   const ws = wb.addWorksheet('Facturas', { views:[{ state:'frozen', ySplit:1 }] });
   const pesos = '"$"#,##0;-"$"#,##0';
-  const cols = [['Mes',10],['N° de factura',14],['Tipo',16],['Cliente',50],['RUT',14],['$ Teoxane',16,pesos],['$ LL',15,pesos],
+  const cols = [['Mes',10],['N° de factura',14],['Tipo',16],['RUT',14],['Cliente',50],...(conVend ? [['Vendedor',18]] : []),['$ Teoxane',16,pesos],['$ LL',15,pesos],
     ...(otros ? [['Otros',12,pesos]] : []),['Total',16,pesos]];
   ws.columns = cols.map(([header, width, numFmt]) => ({ header, width, style: numFmt ? { numFmt } : {} }));
   const TIPOS = { F:'Factura', E:'Factura exenta', N:'Nota de crédito' };
-  filas.forEach(r => ws.addRow([mesNombre(r.mes), r.numero, TIPOS[r.tipo], r.cliente, r.rut, r.teox, r.ll, ...(otros ? [r.otros] : []), r.total]));
+  filas.forEach(r => ws.addRow([mesNombre(r.mes), r.numero, TIPOS[r.tipo], r.rut, r.cliente, ...(conVend ? [r.vendedor] : []), r.teox, r.ll, ...(otros ? [r.otros] : []), r.total]));
   const ultima = filas.length + 1;
   ws.autoFilter = { from:{ row:1, column:1 }, to:{ row:ultima, column:cols.length } };
-  const total = ws.addRow(['Total', cuantas(t), '', '', '', t.teox, t.ll, ...(otros ? [t.otros] : []), t.total]);
+  const total = ws.addRow(['Total', cuantas(t), '', '', '', ...(conVend ? [''] : []), t.teox, t.ll, ...(otros ? [t.otros] : []), t.total]);
   total.font = { bold:true };
   total.eachCell({ includeEmpty:true }, c => { c.fill = { type:'pattern', pattern:'solid', fgColor:{ argb:'FFE8EEF7' } }; c.border = { top:{ style:'medium' } }; });
   ws.getRow(1).eachCell(c => { c.font = { bold:true }; c.fill = { type:'pattern', pattern:'solid', fgColor:{ argb:'FFD9D9D9' } }; });
