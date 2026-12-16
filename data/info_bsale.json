@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-15T15:20:03.219959+00:00",
-  "accounts_with_sales": 574,
-  "accounts_without_address": 396,
+  "updated_at": "2026-12-16T09:31:20.153285+00:00",
+  "accounts_with_sales": 576,
+  "accounts_without_address": 397,
   "accounts": [
     {
       "id": "570",
@@ -10,6 +10,33 @@
       "contact": "Maria Jose Orellana",
       "phone": "975581346",
       "billing_address": "AGUSTINAS 814, Santiago Centro, Santiago",
+      "last_sale": "2026-12-15"
+    },
+    {
+      "id": "577",
+      "name": "NICOLE MOURGUES DE LA VEGA",
+      "rut": "10640107-1",
+      "contact": "Nicole Mourgues",
+      "phone": "",
+      "billing_address": "Carmen Sylva 2870, Providencia, Santiago",
+      "last_sale": "2026-12-15"
+    },
+    {
+      "id": "622",
+      "name": "B&F INVERSIONES SPA",
+      "rut": "77227681-8",
+      "contact": "",
+      "phone": "",
+      "billing_address": "EXPLOR FAWCETT 1660 OF 52, Vitacura, Santiago",
+      "last_sale": "2026-12-15"
+    },
+    {
+      "id": "1202",
+      "name": "Clinica San Pedro",
+      "rut": "78901400-0",
+      "contact": "Mirko Folch",
+      "phone": "981380984",
+      "billing_address": "J.J.PEREZ 629, San Bernardo, Santiago",
       "last_sale": "2026-12-15"
     },
     {
@@ -407,15 +434,6 @@
       "phone": "984291579",
       "billing_address": "AVENIDA ARTURO PRAT CHACON 3545, Iquique, Iquique",
       "last_sale": "2026-10-13"
-    },
-    {
-      "id": "577",
-      "name": "NICOLE MOURGUES DE LA VEGA",
-      "rut": "10640107-1",
-      "contact": "Nicole Mourgues",
-      "phone": "",
-      "billing_address": "Carmen Sylva 2870, Providencia, Santiago",
-      "last_sale": "2026-10-08"
     },
     {
       "id": "879",
@@ -1216,15 +1234,6 @@
       "contact": "Gabriela Carrillo",
       "phone": "976681795",
       "billing_address": "Antonia Bellet 193, Providencia, Santiago",
-      "last_sale": "2026-07-09"
-    },
-    {
-      "id": "1202",
-      "name": "Clinica San Pedro",
-      "rut": "78901400-0",
-      "contact": "Mirko Folch",
-      "phone": "981380984",
-      "billing_address": "J.J.PEREZ 629, San Bernardo, Santiago",
       "last_sale": "2026-07-09"
     },
     {
