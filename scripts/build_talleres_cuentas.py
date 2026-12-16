@@ -4,9 +4,13 @@ ultimo taller / evento al que asistio alguna persona vinculada a esa cuenta (col
 taller" de Cartera en riesgo).
 
 Fuentes (Drive: Eugenia Aestheticspro - 2026):
-  - 2026: Excel "Talleres y eventos - asistentes y gastos", hoja "Asistentes eventos 2026". Trae el RUT de la
-    empresa de cada asistente (puede haber varios, separados con ";") y la columna ASISTENCIA: solo cuentan
-    las filas que dicen "Asistio ..." (no "Inscrito ..." ni "Sin firma").
+  - 2026 (version del 15-12-2026): Google Sheet "Talleres consolidados Eugenia 2026 - asistentes", hoja
+    "Asistentes por evento". Columnas Fecha, RUT (de la cuenta, o personal si la persona factura a su nombre)
+    y Asistencia: solo cuentan las filas "Confirmada" (tambien "Confirmada (AM)" / "Confirmada (PM)"); no
+    cuentan "Sin registro de asistencia", "No asistio ..." ni "No figura en la lista".
+  - 2026 (version anterior, 19-11-2026): Excel "Talleres y eventos - asistentes y gastos", hoja "Asistentes
+    eventos 2026" (RUT de la empresa, puede haber varios separados con ";" y columna ASISTENCIA "Asistio ...").
+    El programa reconoce cual de los dos formatos recibe.
   - 2025 y anteriores: Excel "Talleres - Conversion eventos y talleres", hojas "Detalle por evento" (con fecha
     exacta), "Base personas" (vinculo persona-empresa y lista de eventos) y "Eventos historicos" (2020-2024,
     algunos con fecha aproximada). De este archivo NO se toma nada de 2026 (SOEMAF figuraba con fecha errada).
@@ -27,7 +31,7 @@ import openpyxl
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT_FILE = os.path.join(HERE, "..", "data", "talleres_cuentas.json")
 DEFAULT_VENTAS = os.path.join(HERE, "..", "data", "ventas.json")
-SOURCE = ("2026: Talleres y eventos - asistentes y gastos 19-11-2026.xlsx; 2025 y anteriores: "
+SOURCE = ("2026: Talleres consolidados Eugenia 2026 - asistentes (Drive, corte 15-12-2026); 2025 y anteriores: "
           "Talleres - Conversion eventos y talleres 27-10-2026.xlsx (Drive: Eugenia Aestheticspro - 2026)")
 DESDE_NUEVO = datetime.datetime(2026, 1, 1)   # de aca en adelante manda el archivo de asistentes y gastos
 HOY = datetime.datetime.now().replace(hour=0, minute=0, second=0, microsecond=0)
@@ -38,6 +42,32 @@ def norm_rut(s):
         return None
     m = re.search(r"(\d{1,2}\.?\d{3}\.?\d{3})\s*-\s*([\dkK])", str(s))
     return (m.group(1).replace(".", "") + "-" + m.group(2).upper()) if m else None
+
+
+def _fecha(v):
+    """datetime o texto dd-mm-aaaa -> datetime (o None)."""
+    if isinstance(v, datetime.datetime):
+        return v
+    m = re.match(r"\s*(\d{1,2})-(\d{1,2})-(\d{4})", str(v or ""))
+    return datetime.datetime(int(m.group(3)), int(m.group(2)), int(m.group(1))) if m else None
+
+
+def asistencia_2026_consolidado(path):
+    """rut -> (fecha, "día") del ultimo evento 2026 con asistencia CONFIRMADA (archivo del 15-12-2026)."""
+    ws = openpyxl.load_workbook(path, data_only=True, read_only=True)["Asistentes por evento"]
+    rows = ws.iter_rows(values_only=True)
+    ix = {str(h).strip(): i for i, h in enumerate(next(rows)) if h}
+    out = {}
+    for r in rows:
+        r = list(r) + [None] * (max(ix.values()) + 1 - len(r))
+        fecha, asis = _fecha(r[ix["Fecha"]]), str(r[ix["Asistencia"]] or "").strip().lower()
+        if not fecha or not DESDE_NUEVO <= fecha <= HOY or not asis.startswith("confirmada"):
+            continue
+        for parte in str(r[ix["RUT"]] or "").split(";"):
+            rut_e = norm_rut(parte)
+            if rut_e and (rut_e not in out or fecha > out[rut_e][0]):
+                out[rut_e] = (fecha, "día")
+    return out
 
 
 def asistencia_2026(path):
@@ -116,8 +146,10 @@ def main(conv_path, nuevo_path, ventas_path):
         if rut_e not in por_empresa or best[0] > por_empresa[rut_e][0]:
             por_empresa[rut_e] = best
 
-    # ---- 2026: archivo de asistentes y gastos (ya trae el RUT de la empresa)
-    for rut_e, best in asistencia_2026(nuevo_path).items():
+    # ---- 2026: archivo de asistentes (trae el RUT de la cuenta); se reconoce el formato por sus hojas
+    hojas = openpyxl.load_workbook(nuevo_path, read_only=True).sheetnames
+    lector = asistencia_2026_consolidado if "Asistentes por evento" in hojas else asistencia_2026
+    for rut_e, best in lector(nuevo_path).items():
         if rut_e not in por_empresa or best[0] > por_empresa[rut_e][0]:
             por_empresa[rut_e] = best
 
