@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-17T01:43:54.748134Z",
+  "updated_at": "2026-12-18T00:14:13.061123Z",
   "items": [
     {
       "sku": "Long Lasting",
@@ -15,8 +15,8 @@
       "code": "910049/02",
       "office_id": 1,
       "office_name": "Casa Matriz",
-      "quantity": 994.0,
-      "quantity_available": 994.0,
+      "quantity": 984.0,
+      "quantity_available": 984.0,
       "quantity_reserved": 0.0
     },
     {
@@ -24,17 +24,17 @@
       "code": "940001/01",
       "office_id": 1,
       "office_name": "Casa Matriz",
-      "quantity": 33.0,
-      "quantity_available": 33.0,
-      "quantity_reserved": 0.0
+      "quantity": 28.0,
+      "quantity_available": 27.0,
+      "quantity_reserved": 1.0
     },
     {
       "sku": "TEOSYAL RHA 2 (2X1ml)",
       "code": "940012/01",
       "office_id": 1,
       "office_name": "Casa Matriz",
-      "quantity": 67.0,
-      "quantity_available": 67.0,
+      "quantity": 65.0,
+      "quantity_available": 65.0,
       "quantity_reserved": 0.0
     },
     {
@@ -51,8 +51,8 @@
       "code": "940011/01",
       "office_id": 1,
       "office_name": "Casa Matriz",
-      "quantity": 142.0,
-      "quantity_available": 142.0,
+      "quantity": 139.0,
+      "quantity_available": 139.0,
       "quantity_reserved": 0.0
     },
     {
