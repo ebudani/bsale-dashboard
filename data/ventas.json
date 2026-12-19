@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-18T00:14:12.514354Z",
+  "updated_at": "2026-12-19T00:08:45.784517Z",
   "users": {
     "7": "Cindy Monsalves",
     "9": "Daisy Ponce",
@@ -4198,10 +4198,10 @@
       "comuna": "Viña del Mar"
     },
     "897": {
-      "name": "BARBARA ANDREA ARAYA TRONCOSO",
+      "name": "Dra Barbara Araya Troncoso",
       "rut": "14120523-4",
-      "firstName": "BARBARA ANDREA",
-      "lastName": "ARAYA TRONCOSO",
+      "firstName": "Dra Barbara",
+      "lastName": "Araya Troncoso",
       "phone": "982991897",
       "region": "RM",
       "comuna": "Las condes"
@@ -49161,11 +49161,11 @@
     {
       "year": 2026,
       "month": 12,
-      "count_facturas": 88,
+      "count_facturas": 90,
       "count_nc": 5,
-      "neto_facturas": 94037733,
+      "neto_facturas": 95384825,
       "neto_nc": 8759536,
-      "total_neto": 85278197,
+      "total_neto": 86625289,
       "by_day": [
         {
           "date": "2026-12-01",
@@ -49226,6 +49226,11 @@
           "date": "2026-12-17",
           "count": 3,
           "neto": 2422898
+        },
+        {
+          "date": "2026-12-18",
+          "count": 2,
+          "neto": 1347092
         }
       ],
       "by_vendor": {
@@ -49238,8 +49243,8 @@
           "neto": 21963101
         },
         "Monica Urrutia": {
-          "count": 29,
-          "neto": 35088170
+          "count": 31,
+          "neto": 36435262
         },
         "Sin asignar": {
           "count": 1,
@@ -49416,6 +49421,11 @@
             "date": "2026-12-17",
             "count": 1,
             "neto": 673546
+          },
+          {
+            "date": "2026-12-18",
+            "count": 2,
+            "neto": 1347092
           }
         ],
         "Sin asignar": [
@@ -49475,6 +49485,10 @@
           {
             "date": "2026-12-17",
             "neto": 2422898
+          },
+          {
+            "date": "2026-12-18",
+            "neto": 1347092
           }
         ],
         "RRS HA Long Lasting": [
@@ -49698,6 +49712,10 @@
             {
               "date": "2026-12-17",
               "neto": 673546
+            },
+            {
+              "date": "2026-12-18",
+              "neto": 1347092
             }
           ],
           "RRS HA Long Lasting": [
@@ -49733,7 +49751,7 @@
         }
       },
       "by_brand": {
-        "Teoxane": 69751001,
+        "Teoxane": 71098093,
         "RRS HA Long Lasting": 15527196,
         "FINE": 0
       },
@@ -49749,7 +49767,7 @@
           "FINE": 0
         },
         "Monica Urrutia": {
-          "Teoxane": 30430011,
+          "Teoxane": 31777103,
           "RRS HA Long Lasting": 4658159,
           "FINE": 0
         },
@@ -49773,8 +49791,8 @@
           "qty": 14.0
         },
         "PureSense Ultra Deep (2X1.2ml)": {
-          "neto": 35099209,
-          "qty": 274.0
+          "neto": 36446301,
+          "qty": 284.0
         },
         "Redensity 2 (2X1ml)": {
           "neto": 7247322,
@@ -49904,8 +49922,8 @@
             "qty": 33.0
           },
           "PureSense Ultra Deep (2X1.2ml)": {
-            "neto": 16373573,
-            "qty": 131.0
+            "neto": 17720665,
+            "qty": 141.0
           },
           "Long Lasting": {
             "neto": 4658159,
@@ -50571,8 +50589,8 @@
       },
       "brand_productivity": {
         "Teoxane": {
-          "clients": 58,
-          "units": 558.0
+          "clients": 60,
+          "units": 568.0
         },
         "RRS HA Long Lasting": {
           "clients": 19,
@@ -50602,8 +50620,8 @@
         },
         "Monica Urrutia": {
           "Teoxane": {
-            "clients": 21,
-            "units": 248.0
+            "clients": 23,
+            "units": 258.0
           },
           "RRS HA Long Lasting": {
             "clients": 5,
@@ -50759,7 +50777,8 @@
       "2026-08": 841932,
       "2026-09": 1678130,
       "2026-10": 673546,
-      "2026-11": 673546
+      "2026-11": 673546,
+      "2026-12": 673546
     },
     "914": {
       "2025-04": 646380
@@ -52470,7 +52489,8 @@
       "2026-08": 863554,
       "2026-09": 1958393,
       "2026-10": 1958393,
-      "2026-11": 1306864
+      "2026-11": 1306864,
+      "2026-12": 673546
     },
     "987": {
       "2025-08": 427140
@@ -54429,7 +54449,7 @@
       "RRS HA Long Lasting": 1566460
     },
     "903": {
-      "month": "2026-11",
+      "month": "2026-12",
       "Teoxane": 673546,
       "RRS HA Long Lasting": 0
     },
@@ -55619,8 +55639,8 @@
       "RRS HA Long Lasting": 0
     },
     "986": {
-      "month": "2026-11",
-      "Teoxane": 1306864,
+      "month": "2026-12",
+      "Teoxane": 673546,
       "RRS HA Long Lasting": 0
     },
     "987": {
@@ -57508,6 +57528,11 @@
         "RRS HA Long Lasting": 0
       },
       "2026-11": {
+        "neto": 673546,
+        "Teoxane": 673546,
+        "RRS HA Long Lasting": 0
+      },
+      "2026-12": {
         "neto": 673546,
         "Teoxane": 673546,
         "RRS HA Long Lasting": 0
@@ -60280,6 +60305,11 @@
       "2026-11": {
         "neto": 1306864,
         "Teoxane": 1306864,
+        "RRS HA Long Lasting": 0
+      },
+      "2026-12": {
+        "neto": 673546,
+        "Teoxane": 673546,
         "RRS HA Long Lasting": 0
       }
     },

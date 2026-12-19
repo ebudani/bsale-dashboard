@@ -1,8 +1,26 @@
 {
-  "updated_at": "2026-12-18T00:16:33.011435+00:00",
+  "updated_at": "2026-12-19T00:12:05.734978+00:00",
   "accounts_with_sales": 580,
-  "accounts_without_address": 397,
+  "accounts_without_address": 395,
   "accounts": [
+    {
+      "id": "903",
+      "name": "INVERSIONES Y SERVICIOS MEDICOS JUAN OPAZO SPA",
+      "rut": "76777522-9",
+      "contact": "Eduardo Opazo",
+      "phone": "964944568",
+      "billing_address": "Coimbra 110, Las Condes, Santiago",
+      "last_sale": "2026-12-18"
+    },
+    {
+      "id": "986",
+      "name": "CLINICA ODONTOLOGICA Y ESTETICA DRA. NATALIA DROGUETT SPA",
+      "rut": "77342598-1",
+      "contact": "Natalia Droguett",
+      "phone": "998956643",
+      "billing_address": "Av. Pucara 020,, Machali, Machali",
+      "last_sale": "2026-12-18"
+    },
     {
       "id": "901",
       "name": "Universidad Mayor",
@@ -193,15 +211,6 @@
       "last_sale": "2026-11-25"
     },
     {
-      "id": "903",
-      "name": "INVERSIONES Y SERVICIOS MEDICOS JUAN OPAZO SPA",
-      "rut": "76777522-9",
-      "contact": "Eduardo Opazo",
-      "phone": "964944568",
-      "billing_address": "Coimbra 110, Las Condes, Santiago",
-      "last_sale": "2026-11-24"
-    },
-    {
       "id": "491",
       "name": "PRESTACIONES MEDICAS HIGIA SPA",
       "rut": "76572238-1",
@@ -235,15 +244,6 @@
       "contact": "Carlos Montaño",
       "phone": "93469093",
       "billing_address": "Asturias 77, Las Condes, Santiago",
-      "last_sale": "2026-11-16"
-    },
-    {
-      "id": "986",
-      "name": "CLINICA ODONTOLOGICA Y ESTETICA DRA. NATALIA DROGUETT SPA",
-      "rut": "77342598-1",
-      "contact": "Natalia Droguett",
-      "phone": "998956643",
-      "billing_address": "Av. Pucara 020,, Machali, Machali",
       "last_sale": "2026-11-16"
     },
     {
@@ -3253,15 +3253,6 @@
       "last_sale": "2025-04-07"
     },
     {
-      "id": "897",
-      "name": "BARBARA ANDREA ARAYA TRONCOSO",
-      "rut": "14120523-4",
-      "contact": "",
-      "phone": "982991897",
-      "billing_address": "Martín Alonso Pinzón 5250, Las condes, Santiago",
-      "last_sale": "2025-04-04"
-    },
-    {
       "id": "534",
       "name": "ARTE VASCULAR S.A",
       "rut": "76306090-k",
@@ -3484,15 +3475,6 @@
       "contact": "Rodrigo Sierra",
       "phone": "56999190651",
       "billing_address": "Av Kennedy 5735, LAS CONDES, SANTIAGO",
-      "last_sale": "2024-12-19"
-    },
-    {
-      "id": "854",
-      "name": "NARAH CLINIC SPA",
-      "rut": "77900507-0",
-      "contact": "Catalina Morales",
-      "phone": "975680937",
-      "billing_address": "Av las condes 10465, LAS CONDES, SANTIAGO",
       "last_sale": "2024-12-19"
     },
     {
