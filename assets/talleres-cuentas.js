@@ -5,7 +5,7 @@ const CAT_LABEL = { cliente_no_volvio: '⚑ NO volvieron a comprar', nuevo_compr
   cliente_igual: 'Ya clientes: igual o menos', nuevo_sin_compra: 'Sin compra aún', muy_reciente: 'Muy reciente', sin_rut: 'Sin RUT: no se pueden medir' };
 const GRUPOS = Object.keys(CAT_LABEL);
 const VENDEDORAS = ['Cindy Monsalves', 'Daisy Ponce', 'Monica Urrutia', 'Francisca Salinas'];
-const estado = { g: 'cliente_no_volvio', v: '', pr: '', t: '', mes: '', texto: '', orden: 'na', dir: -1 };
+const estado = { g: 'cliente_no_volvio', v: '', pr: '', t: '', mes: '', nt: '', texto: '', orden: 'na', dir: -1 };
 let CONV = null;
 // A cuantos talleres de 2026 fue cada cuenta y en que fechas (contando todos, sin importar los filtros)
 let _NT = null;
@@ -38,8 +38,11 @@ function cuentasDe(rows) {
 const nombre = r => r.n || (r.i === null ? 'Sin nombre (no hay lista de asistentes)' : 'Sin nombre');
 const vendedora = r => (VENDEDORAS.includes(r.v) || r.v === 'Sin asignar') ? r.v : '—';
 
+// filtro "Talleres por cuenta": 1, 2, ... 9 o 10 o mas (cuenta todos los talleres del año de la cuenta); sin RUT no se puede saber
+const bucketNT = i => (i === null ? null : String(Math.min(10, nTalleres(i) || 1)));
+const txtNT = n => (n === '1' ? '1 taller' : n === '10' ? '10 talleres o más' : n + ' talleres');
 function base() {
-  return CONV.filas.filter(r => (!estado.v || r.v === estado.v) && (!estado.pr || r.pr === estado.pr) && (!estado.t || r.t === estado.t) && (!estado.mes || r.f.slice(0, 7) === estado.mes));
+  return CONV.filas.filter(r => (!estado.v || r.v === estado.v) && (!estado.pr || r.pr === estado.pr) && (!estado.t || r.t === estado.t) && (!estado.mes || r.f.slice(0, 7) === estado.mes) && (!estado.nt || bucketNT(r.i) === estado.nt));
 }
 
 const ORDEN = {
@@ -58,7 +61,7 @@ const COLS = [['n', 'Cuenta'], ['nt', 'Talleres en 2026'], ['v', 'Vendedora'], [
 const celda = v => `<td class="num">${v > 0 ? plata(v) : '<span class="cero">—</span>'}</td>`;
 
 function titulo() {
-  const f = [estado.v && estado.v, estado.pr && estado.pr, estado.t && (estado.t === 'Organizado' ? 'Organizados' : 'Invitados'), estado.mes && monthLong(estado.mes)].filter(Boolean);
+  const f = [estado.v && estado.v, estado.pr && estado.pr, estado.t && (estado.t === 'Organizado' ? 'Organizados' : 'Invitados'), estado.mes && monthLong(estado.mes), estado.nt && txtNT(estado.nt)].filter(Boolean);
   return `${CAT_LABEL[estado.g]}` + (f.length ? ` — ${f.join(' · ')}` : ' — todos los talleres de 2026');
 }
 
@@ -91,7 +94,7 @@ function pintar() {
 
 function guardarEnLink() {
   const p = new URLSearchParams({ g: estado.g });
-  ['v', 'pr', 't', 'mes'].forEach(k => { if (estado[k]) p.set(k, estado[k]); });
+  ['v', 'pr', 't', 'mes', 'nt'].forEach(k => { if (estado[k]) p.set(k, estado[k]); });
   history.replaceState(history.state, '', location.pathname + '?' + p.toString());
 }
 
@@ -135,16 +138,17 @@ async function cargar() {
   opciones($('f-prod'), uniq(r => r.pr).sort().map(v => [v, v]), 'Todos');
   opciones($('f-tipo'), [['Organizado', 'Organizados por Aesthetics Pro'], ['Invitados', 'Participación como invitados']], 'Todos');
   opciones($('f-mes'), uniq(r => r.f.slice(0, 7)).sort().map(k => [k, monthLong(k)]), 'Todos los meses');
+  opciones($('f-nt'), Array.from({ length: 10 }, (_, k) => [String(k + 1), k === 0 ? '1 taller' : k === 9 ? '10 o más' : `${k + 1} talleres`]), 'Todas');
   const p = new URLSearchParams(location.search);
   if (GRUPOS.includes(p.get('g'))) estado.g = p.get('g');
-  ['v', 'pr', 't', 'mes'].forEach(k => { estado[k] = p.get(k) || ''; });
-  $('f-vend').value = estado.v; $('f-prod').value = estado.pr; $('f-tipo').value = estado.t; $('f-mes').value = estado.mes;
+  ['v', 'pr', 't', 'mes', 'nt'].forEach(k => { estado[k] = p.get(k) || ''; });
+  $('f-vend').value = estado.v; $('f-prod').value = estado.pr; $('f-tipo').value = estado.t; $('f-mes').value = estado.mes; $('f-nt').value = estado.nt;
   // si el valor pedido no existe en la lista, el filtro queda en "Todos"
-  ['v', 'pr', 't', 'mes'].forEach((k, i) => { const s = $(['f-vend', 'f-prod', 'f-tipo', 'f-mes'][i]); if (s.value !== estado[k]) estado[k] = ''; });
+  ['v', 'pr', 't', 'mes', 'nt'].forEach((k, i) => { const s = $(['f-vend', 'f-prod', 'f-tipo', 'f-mes', 'f-nt'][i]); if (s.value !== estado[k]) estado[k] = ''; });
   const orden = () => { estado.orden = estado.g === 'cliente_no_volvio' ? 'na' : 'nd'; estado.dir = -1; };
   orden();
   $('f-grupo').onchange = e => { estado.g = e.target.value; orden(); pintar(); };
-  [['f-vend', 'v'], ['f-prod', 'pr'], ['f-tipo', 't'], ['f-mes', 'mes']].forEach(([id, k]) => { $(id).onchange = e => { estado[k] = e.target.value; pintar(); }; });
+  [['f-vend', 'v'], ['f-prod', 'pr'], ['f-tipo', 't'], ['f-mes', 'mes'], ['f-nt', 'nt']].forEach(([id, k]) => { $(id).onchange = e => { estado[k] = e.target.value; pintar(); }; });
   $('f-texto').oninput = e => { estado.texto = e.target.value; pintar(); };
   $('excel').onclick = bajarExcel;
   $('actualizado').textContent = `Compras hasta el ${fmtDate(CONV.corte)}`;

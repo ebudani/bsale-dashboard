@@ -162,6 +162,7 @@ const nTalleres = i => { const n = fechasTalleres(i).length; return n || null; }
 const fechasChicas = i => { const f = fechasTalleres(i); return f.length ? f.map((d, k) => { const t = d.slice(8) + '-' + d.slice(5, 7); return k === f.length - 1 ? `<b>${t}</b>` : t; }).join(' · ') : ''; };
 const txtTalleres = i => { const n = nTalleres(i); return n ? `${n} taller${n === 1 ? '' : 'es'}` : '—'; };
 let CHIP = 'cliente_no_volvio';
+let NTALL_FILTRO = '';   // filtro de la lista de cuentas: a cuantos talleres de 2026 fue ('' = todas, '10' = 10 o mas)
 const CATS0 = () => Object.fromEntries(CAT_ORDEN.map(k => [k, 0]));
 const diasEntre = (a, b) => Math.round((new Date(b) - new Date(a)) / 864e5);
 
@@ -310,7 +311,15 @@ function pintarCuentas(rows) {
   }
   // asistentes sin RUT (no se pueden cruzar con Bsale): una fila por persona
   const sinRut = rows.filter(r => r.i === null).map(r => ({ ...r, otros: 0 }));
-  const lista = [...cuentas.values(), ...sinRut];
+  // filtro "Talleres en 2026": 1, 2, 3 ... 9 y 10 o mas (cuenta todos los talleres del año de la cuenta, no solo los filtrados)
+  const bucket = i => String(Math.min(10, nTalleres(i) || 1));
+  const conRut = [...cuentas.values()], cantPor = {};
+  conRut.forEach(x => { const b = bucket(x.i); cantPor[b] = (cantPor[b] || 0) + 1; });
+  const selN = document.getElementById('cf-ntall');
+  selN.innerHTML = '<option value="">Todas</option>' + Array.from({ length: 10 }, (_, k) => k + 1).map(k => `<option value="${k}">${k === 1 ? '1 taller' : k === 10 ? '10 o más' : k + ' talleres'} (${fmtInt(cantPor[k] || 0)})</option>`).join('');
+  selN.value = NTALL_FILTRO;
+  selN.onchange = () => { NTALL_FILTRO = selN.value; pintarCuentas(rows); };
+  const lista = NTALL_FILTRO ? conRut.filter(x => bucket(x.i) === NTALL_FILTRO) : [...conRut, ...sinRut];
   const cuenta = k => lista.filter(x => x.c === k).length;
   const chips = document.getElementById('cuentas-chips');
   chips.innerHTML = GRUPOS.filter(([k]) => k !== 'muy_reciente' || cuenta(k)).map(([k, txt, cls]) => `<button type="button" class="tl-chip ${cls} ${CHIP === k ? 'on' : ''}" data-k="${k}">${txt} (${fmtInt(cuenta(k))})</button>`).join('');
@@ -326,9 +335,9 @@ function pintarCuentas(rows) {
     <td class="sub">${x.ua ? fmtDate(x.ua) : '—'}</td>
     <td class="num">${x.na > 0 ? peso(x.na) : '<span class="cero">—</span>'}</td>
     <td class="num">${x.nd > 0 ? peso(x.nd) : '<span class="cero">—</span>'}${x.nd <= 0 && x.pc ? `<br><small class="cero" title="Compró, pero después de los 90 días que mide esta columna">1ª compra: ${fmtDate(x.pc)}</small>` : ''}</td></tr>`).join('') : '<tr><td colspan="8" class="vacio">No hay cuentas en este grupo con los filtros elegidos.</td></tr>';
-  document.getElementById('cuentas-pie').textContent = CHIP === 'cliente_no_volvio'
+  document.getElementById('cuentas-pie').textContent = (NTALL_FILTRO ? 'Con el filtro de talleres no aparecen los asistentes sin RUT (no se sabe a cuántos talleres fue cada uno). ' : '') + (CHIP === 'cliente_no_volvio'
     ? 'Ordenadas por lo que compraban antes del taller: las primeras son las que más conviene recuperar. Las compras de las columnas miran los 90 días antes y los 90 días desde el taller.'
-    : 'Ordenadas por lo que compraron desde el taller. Las columnas de compras miran 90 días antes y 90 días desde el taller; una cuenta cuenta como «compró» si compró en cualquier momento desde el taller (hasta el corte), y si lo hizo pasados los 90 días se indica la fecha de su 1ª compra.';
+    : 'Ordenadas por lo que compraron desde el taller. Las columnas de compras miran 90 días antes y 90 días desde el taller; una cuenta cuenta como «compró» si compró en cualquier momento desde el taller (hasta el corte), y si lo hizo pasados los 90 días se indica la fecha de su 1ª compra.');
 }
 
 
