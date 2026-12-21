@@ -73,6 +73,14 @@ function renderKPIs(events) {
     rojo = c.cliente_no_volvio;
     sinCompra = rojo + c.nuevo_sin_compra;
   }
+  // debajo de «Asistentes»: como se reparten, para que la suma cierre
+  if (CONV) {
+    const nombres = new Set(events.map(e => e.nombre));
+    const c = calcularConv(CONV.filas.filter(r => nombres.has(r.e)), CONV.corte, CONV.ventana_dias).anual.cat;
+    const cuentas = compraron + sinCompra, rep = asistentes - cuentas - c.muy_reciente - c.sin_rut;
+    document.getElementById('kpi-asistentes-sub').innerHTML = `= ${fmtInt(cuentas + c.muy_reciente)} cuentas + ${fmtInt(c.sin_rut)} sin RUT` + (rep > 0 ? ` + ${fmtInt(rep)} repetidas` : '');
+    document.getElementById('kpi-asistentes-sub').title = 'Repetidas: asistencias de cuentas ya contadas (la cuenta fue a otro taller, o fueron varias personas)';
+  }
   const base = compraron + sinCompra, pct = n => (base ? Math.round(100 * n / base) + '%' : '—');
   kc.textContent = pct(compraron);
   document.getElementById('kpi-promedio-sub').textContent = base ? `${fmtInt(compraron)} de ${fmtInt(base)} cuentas que asistieron` : 'Sin datos';
@@ -291,18 +299,23 @@ function pintarConversion() {
     const nu = k.nuevo_compro + k.nuevo_sin_compra, cl = k.cliente_mas + k.cliente_igual + k.cliente_no_volvio;
     return `<td class="num">${nu && !sesgo ? pct(k.nuevo_compro, nu) : '<span class="cero">—</span>'}</td><td class="num tl-rojo">${cl ? pct(k.cliente_no_volvio, cl) : '<span class="cero">—</span>'}</td>`;
   };
+  const hayRec = meses.some(m => m.cat.muy_reciente);
+  document.getElementById('th-reciente').style.display = hayRec ? '' : 'none';
+  const repDe = m => m.asistentes - m.cuentas - m.cat.sin_rut;
+  const extras = m => (hayRec ? celda(m.rec) : '') + celda(m.sin) + celda(m.rep);
   document.getElementById('tbody-conversion').innerHTML = meses.length ? meses.map(m => `<tr>
     <td><strong>${monthLabel(m.mes)}${m.ventana_completa ? '' : '*'}</strong></td>
     <td class="num">${fmtInt(m.asistentes)}</td><td class="num">${fmtInt(m.cuentas)}</td>
-    ${celda(m.cat.nuevo_compro)}${celda(m.cat.cliente_mas)}${celda(m.cat.cliente_igual)}${celda(m.cat.cliente_no_volvio, 'tl-rojo')}${celda(m.cat.nuevo_sin_compra)}${celda(m.cat.sin_rut)}${tasas(m.cat)}</tr>`).join('')
-    : '<tr><td colspan="11" class="vacio">No hay asistentes con estos filtros.</td></tr>';
+    ${celda(m.cat.nuevo_compro)}${celda(m.cat.cliente_mas)}${celda(m.cat.cliente_igual)}${celda(m.cat.cliente_no_volvio, 'tl-rojo')}${celda(m.cat.nuevo_sin_compra)}${extras({ rec: m.cat.muy_reciente, sin: m.cat.sin_rut, rep: repDe(m) })}${tasas(m.cat)}</tr>`).join('')
+    : '<tr><td colspan="13" class="vacio">No hay asistentes con estos filtros.</td></tr>';
   const suma = k => meses.reduce((s, m) => s + m.cat[k], 0);
   document.getElementById('tfoot-conversion').innerHTML = meses.length ? `<tr style="font-weight:700"><td>Total</td>
     <td class="num">${fmtInt(meses.reduce((s, m) => s + m.asistentes, 0))}</td><td class="num">${fmtInt(meses.reduce((s, m) => s + m.cuentas, 0))}</td>
     <td class="num">${fmtInt(suma('nuevo_compro'))}</td><td class="num">${fmtInt(suma('cliente_mas'))}</td><td class="num">${fmtInt(suma('cliente_igual'))}</td>
-    <td class="num tl-rojo">${fmtInt(suma('cliente_no_volvio'))}</td><td class="num">${fmtInt(suma('nuevo_sin_compra'))}</td><td class="num">${fmtInt(suma('sin_rut'))}</td>${tasas(Object.fromEntries(CAT_ORDEN.map(k => [k, suma(k)])))}</tr>` : '';
+    <td class="num tl-rojo">${fmtInt(suma('cliente_no_volvio'))}</td><td class="num">${fmtInt(suma('nuevo_sin_compra'))}</td>${hayRec ? `<td class="num">${fmtInt(suma('muy_reciente'))}</td>` : ''}<td class="num">${fmtInt(suma('sin_rut'))}</td><td class="num">${fmtInt(meses.reduce((s, m) => s + repDe(m), 0))}</td>${tasas(Object.fromEntries(CAT_ORDEN.map(k => [k, suma(k)])))}</tr>` : '';
   document.getElementById('conv-pie').innerHTML =
-    (suma('muy_reciente') ? `<strong>Muy reciente</strong>: ${fmtInt(suma('muy_reciente'))} cuentas con menos de 21 días desde su taller todavía no se evalúan y no aparecen en las columnas de compra. ` : '') +
+    (suma('muy_reciente') ? `<strong>Muy reciente</strong>: ${fmtInt(suma('muy_reciente'))} cuentas con menos de 21 días desde su taller todavía no se evalúan: van en su propia columna. ` : '') +
+    '<strong>Cómo cierra cada fila</strong>: de «Nuevos compraron» a «Muy reciente» suman las «Cuentas con RUT»; más «Sin RUT» y «Repetidos» (asistentes de cuentas ya contadas en el mes) dan los «Asistentes». ' +
     '* Todavía no pasaron 90 días desde el último taller del mes: se compara con los días transcurridos (con menos de 21 días no se evalúa). ' +
     'En el total mensual una cuenta que asistió en varios meses se cuenta en cada uno. ' +
     '<strong>Sin compra aún</strong> = no tenía ni tiene facturas (incluye profesionales que no están en Bsale). ' +
@@ -346,7 +359,7 @@ function pintarCuentas(rows) {
     <td>${fmtDate(x.f)}</td>
     <td class="sub">${x.ua ? fmtDate(x.ua) : '—'}</td>
     <td class="num">${x.na > 0 ? peso(x.na) : '<span class="cero">—</span>'}</td>
-    <td class="num">${x.nd > 0 ? peso(x.nd) : '<span class="cero">—</span>'}${x.nd <= 0 && x.pc ? `<br><small class="cero" title="Compró, pero después de los 90 días que mide esta columna">1ª compra: ${fmtDate(x.pc)}</small>` : ''}</td>
+    <td class="num">${x.nd > 0 ? peso(x.nd) : '<span class="cero">—</span>'}${x.nd <= 0 && x.pc ? `<br><small class="cero" title="${x.c === 'muy_reciente' ? 'Compró; el taller todavía es muy reciente para comparar' : 'Compró, pero después de los 90 días que mide esta columna'}">1ª compra: ${fmtDate(x.pc)}</small>` : ''}</td>
     <td class="num">${varHtml(x.na || 0, x.nd || 0)}</td></tr>`).join('') : '<tr><td colspan="9" class="vacio">No hay cuentas en este grupo con los filtros elegidos.</td></tr>';
   document.getElementById('cuentas-pie').textContent = (NTALL_FILTRO ? 'Con el filtro de talleres no aparecen los asistentes sin RUT (no se sabe a cuántos talleres fue cada uno). ' : '') + (CHIP === 'cliente_no_volvio'
     ? 'Ordenadas por lo que compraban antes del taller: las primeras son las que más conviene recuperar. Las compras de las columnas miran los 90 días antes y los 90 días desde el taller.'
@@ -360,47 +373,56 @@ function pintarCuentas(rows) {
 const VENDEDORAS = ['Cindy Monsalves', 'Daisy Ponce', 'Monica Urrutia', 'Francisca Salinas'];
 const COMPRARON = ['nuevo_compro', 'cliente_mas', 'cliente_igual'];
 
+const sumarDias = (iso, n) => new Date(Date.parse(iso + 'T12:00:00Z') + n * 864e5).toISOString().slice(0, 10);
 function resumenEvento(rows) {
   const k = Object.fromEntries(CAT_ORDEN.map(c => [c, 0]));
   let personas = 0;
-  rows.forEach(r => { personas += r.p; k[r.c] += r.i === null ? r.p : 1; });
-  const compraron = COMPRARON.reduce((s, c) => s + k[c], 0);
-  return { personas, k, compraron, rojo: k.cliente_no_volvio, sinCompra: k.nuevo_sin_compra, reciente: k.muy_reciente, sinRut: k.sin_rut };
+  let recienteCompro = 0;
+  rows.forEach(r => { personas += r.p; k[r.c] += r.i === null ? r.p : 1; if (r.c === 'muy_reciente' && r.pc) recienteCompro++; });
+  // las muy recientes (menos de 21 dias) tambien se cuentan: compraron o sin compra aun. «No volvieron» todavia no se puede decir.
+  const compraron = COMPRARON.reduce((s, c) => s + k[c], 0) + recienteCompro;
+  const sinCompra = k.nuevo_sin_compra + k.muy_reciente - recienteCompro;
+  return { personas, k, compraron, rojo: k.cliente_no_volvio, sinCompra, reciente: k.muy_reciente, sinRut: k.sin_rut, cuentas: compraron + sinCompra + k.cliente_no_volvio };
 }
 
 function cuadritoHtml(e, rows, vend) {
   const s = resumenEvento(rows);
   const pill = e.tipo === 'Organizado' ? '<span class="pill ok">Organizado</span>' : '<span class="pill mid">Invitados</span>';
-  const total = s.compraron + s.rojo + s.sinCompra + s.reciente + s.sinRut;
+  const total = s.compraron + s.rojo + s.sinCompra + s.sinRut;
+  const todoReciente = s.cuentas > 0 && s.reciente === s.cuentas;   // nada evaluable todavia para «No volvieron»
   const seg = (n, color) => n ? `<div style="width:${(100 * n / total).toFixed(1)}%;background:${color}"></div>` : '';
   const dato = e.estado_asistentes === 'confirmados' && rows.length > 0;
-  const num = (n, cls, lab) => `<div class="${cls}"><b>${dato ? fmtInt(n) : '—'}</b><span>${lab}</span></div>`;
+  const num = (n, cls, lab, sinDato) => `<div class="${cls}"><b>${dato && !sinDato ? fmtInt(n) : '—'}</b><span>${lab}</span></div>`;
   const filasV = [...VENDEDORAS.filter(v => !vend || v === vend).map(v => [v, rows.filter(r => r.v === v)])];
   if (!vend) filasV.push(['Sin vendedora*', rows.filter(r => !VENDEDORAS.includes(r.v))]);
   const tabla = dato ? filasV.map(([v, rs]) => [v, resumenEvento(rs)]).filter(([, x]) => x.personas > 0).map(([v, x]) =>
-    `<tr><td>${esc(VENDEDORAS.includes(v) ? v.split(' ')[0] : v)}</td><td>${fmtInt(x.personas)}</td><td>${x.compraron ? fmtInt(x.compraron) : '<span class="cero">—</span>'}</td><td class="${x.rojo ? 'r' : ''}">${x.rojo ? fmtInt(x.rojo) : '<span class="cero">—</span>'}</td></tr>`).join('') : '';
+    `<tr><td>${esc(VENDEDORAS.includes(v) ? v.split(' ')[0] : v)}</td><td>${fmtInt(x.personas)}</td><td>${x.cuentas ? fmtInt(x.compraron) : '<span class="cero">—</span>'}</td><td class="${x.rojo ? 'r' : ''}">${x.cuentas && x.reciente < x.cuentas ? fmtInt(x.rojo) : '<span class="cero">—</span>'}</td><td>${x.cuentas ? fmtInt(x.sinCompra) : '<span class="cero">—</span>'}</td>${s.sinRut ? `<td>${x.sinRut ? fmtInt(x.sinRut) : '<span class="cero">—</span>'}</td>` : ''}</tr>`).join('') : '';
+  const filaTotal = dato && !vend ? `<tr class="tc-total"><td>Total</td><td>${fmtInt(s.personas)}</td><td>${fmtInt(s.compraron)}</td><td>${todoReciente ? '—' : fmtInt(s.rojo)}</td><td>${fmtInt(s.sinCompra)}</td>${s.sinRut ? `<td>${fmtInt(s.sinRut)}</td>` : ''}</tr>` : '';
   let nota = '';
   if (e.estado_asistentes === 'no_aplica') nota = 'Evento de terceros (congreso, stand o viaje): no hay lista de asistentes.';
   else if (e.estado_asistentes === 'pendiente') nota = 'Asistentes pendientes de confirmar.';
   else if (!dato && e.sin_registro > 0) nota = `${fmtInt(e.sin_registro)} inscritos, pero sin lista de asistencia: todavía no se puede medir.`;
   else if (!dato) nota = 'Sin asistentes confirmados.';
   else if (e.sin_registro > 0) nota = `Además, ${fmtInt(e.sin_registro)} inscritos sin lista de asistencia.`;
-  if (dato && s.reciente > 0) nota += (nota ? ' ' : '') + `${fmtInt(s.reciente)} cuenta${s.reciente === 1 ? '' : 's'} muy reciente${s.reciente === 1 ? '' : 's'}: todavía no se evalúa${s.reciente === 1 ? '' : 'n'}.`;
+  if (dato && s.reciente > 0) nota += (nota ? ' ' : '') + `Taller reciente: «No volvieron» y el cambio en las compras se evalúan desde el ${fmtDate(sumarDias(e.fecha, CONV.min_dias))}. Compras registradas hasta el ${fmtDate(CONV.corte)}.`;
+  // para que la suma cierre: si varias personas son de la misma cuenta, se cuentan una sola vez en los cuadros
+  const repetidas = s.personas - s.cuentas - s.sinRut;
+  if (dato && repetidas > 0) nota += (nota ? ' ' : '') + `${fmtInt(repetidas)} asistente${repetidas === 1 ? ' es' : 's son'} de cuentas ya contadas (varias personas de una misma clínica).`;
   // "Ver cuentas": nombre de la cuenta en Bsale; si no es cliente, el nombre de la persona (sin RUT ni contacto).
   const rango = r => (r.c === 'cliente_no_volvio' ? 0 : r.c === 'sin_rut' ? 2 : 1);
   const cuentas = rows.filter(r => r.i !== null || r.n).sort((a, b) => rango(a) - rango(b) || String(a.n || '~').localeCompare(String(b.n || '~'), 'es'));
   const sinNombreN = rows.filter(r => r.i === null && !r.n).reduce((t, r) => t + r.p, 0);
   const etiqueta = r => (r.pf ? ' <small class="cero">· no es cliente</small>' : '') + (r.i === null ? ' <small class="cero">· sin RUT</small>' : '');
   const cuentasHtml = dato && (cuentas.length || sinNombreN) ? `<details class="tc-det"><summary>Ver cuentas (${cuentas.length})</summary>
-    <div class="tc-lista"><table class="tc-tab tc-nombres"><tbody>${cuentas.map(r => `<tr class="${r.c === 'cliente_no_volvio' ? 'rojo' : ''}"><td>${esc(r.n || 'Sin nombre')}${etiqueta(r)}${r.i === null ? '' : ` <small class="cero">· ${txtTalleres(r.i)} en el año (${fechasChicas(r.i)})</small>`}</td><td>${esc(VENDEDORAS.includes(r.v) ? r.v.split(' ')[0] : '—')}</td><td>${esc(CAT_LABEL[r.c])}</td></tr>`).join('')}</tbody></table></div>
+    <div class="tc-lista"><table class="tc-tab tc-nombres"><tbody>${cuentas.map(r => `<tr class="${r.c === 'cliente_no_volvio' ? 'rojo' : ''}"><td>${esc(r.n || 'Sin nombre')}${etiqueta(r)}${r.i === null ? '' : ` <small class="cero">· ${txtTalleres(r.i)} en el año (${fechasChicas(r.i)})</small>`}</td><td>${esc(VENDEDORAS.includes(r.v) ? r.v.split(' ')[0] : '—')}</td><td>${esc(r.c === 'muy_reciente' ? (r.pc ? 'Compró' : 'Sin compra aún') : CAT_LABEL[r.c])}</td></tr>`).join('')}</tbody></table></div>
     ${sinNombreN ? `<div class="tc-nota">+ ${fmtInt(sinNombreN)} asistente${sinNombreN === 1 ? '' : 's'} sin lista de nombres.</div>` : ''}</details>` : '';
   return `<div class="tc-card">
     <div class="tc-top"><div class="tc-name">${esc(e.nombre)}</div>${pill}</div>
     <div class="tc-meta">${fmtDate(e.fecha)} · ${esc(e.producto)}</div>
-    ${dato ? `<div class="tc-bar">${seg(s.compraron, '#16a34a')}${seg(s.rojo, '#dc2626')}${seg(s.sinCompra + s.reciente, '#94a3b8')}${seg(s.sinRut, '#e2e8f0')}</div>
+    ${dato ? `<div class="tc-bar">${seg(s.compraron, '#16a34a')}${seg(s.rojo, '#dc2626')}${seg(s.sinCompra, '#94a3b8')}${seg(s.sinRut, '#e2e8f0')}</div>
     <div class="tc-leg"><span><i style="background:#16a34a"></i>Compraron</span><span><i style="background:#dc2626"></i>NO volvieron</span><span><i style="background:#94a3b8"></i>Sin compra aún</span><span><i style="background:#e2e8f0"></i>Sin RUT</span></div>` : '<div style="height:12px"></div>'}
-    <div class="tc-box">${num(s.personas, '', 'Asistentes')}${num(s.compraron, 'g', 'Compraron')}${num(s.rojo, 'r', '⚑ No volvieron')}${num(s.sinCompra, '', 'Sin compra aún')}</div>
-    ${tabla ? `<table class="tc-tab"><thead><tr><th>Vendedora</th><th>Asist.</th><th>Compraron</th><th>No volvieron</th></tr></thead><tbody>${tabla}</tbody></table>` : ''}
+    <div class="tc-box">${num(s.personas, '', 'Asistentes')}${num(s.compraron, 'g', 'Compraron')}${num(s.rojo, 'r', '⚑ No volvieron', todoReciente)}${num(s.sinCompra, '', 'Sin compra aún')}${dato && s.sinRut ? num(s.sinRut, 'x', 'Sin RUT') : ''}</div>
+    ${tabla ? `<table class="tc-tab"><thead><tr><th>Vendedora</th><th>Asist.</th><th>Compraron</th><th>No volvieron</th><th>Sin compra aún</th>${s.sinRut ? '<th>Sin RUT</th>' : ''}</tr></thead><tbody>${tabla}${filaTotal}</tbody></table>` : ''}
     ${cuentasHtml}
     ${nota ? `<div class="tc-nota">${nota}</div>` : ''}
   </div>`;
@@ -473,21 +495,6 @@ async function iniciarCalendario() {
   pintarCalendario();
 }
 
-function renderNotes(data) {
-  const items = [
-    'Asistentes = asistencia confirmada (firmó o fue registrado). Los inscritos que no tienen lista de asistencia se muestran aparte y no se suman a los asistentes.',
-    'Organizado = taller, workshop o evento propio de Aesthetics Pro. Invitados = congreso, stand, diplomado o evento de terceros en el que la empresa participa.',
-    '“No aplica” = evento de terceros sin listado propio de asistentes. “—” = sin lista de asistencia confirmada.',
-    'El workshop de Viña del Mar (11-03) y la Jornada Dra. Maugeri (28-08) usan el número informado por el equipo (5).',
-    'Quedan afuera el público general del Congreso SOEMAF 2026 y los invitados que no asistieron.',
-    'Conversión: ya era cliente = tenía facturas antes del taller (los datos de ventas parten en enero de 2025). Compró más = ventas netas de los 90 días posteriores mayores al 110% de los 90 anteriores. Si el RUT de la lista es personal y la cuenta factura con otro RUT, la compra no se detecta: los nuevos pueden estar subestimados.',
-    'Webinar Dra. Llorente 21-11: es online, sin asistentes presenciales. Está pendiente el listado de quienes se conectaron.',
-    'Los gastos de los eventos son de acceso restringido y no se muestran en esta página.',
-    `Fuente: ${esc(data.fuente)}.`,
-  ];
-  document.getElementById('talleres-notas').innerHTML = items.map(t => `<li>${t}</li>`).join('');
-}
-
 function eventosFiltrados() {
   const filtro = document.getElementById('talleres-tipo').value;
   return EVENTOS.filter(e => filtro === 'todos' || e.tipo === filtro);
@@ -508,7 +515,6 @@ async function loadTalleres() {
   CORTE = data.corte || (data.updated_at || '').slice(0, 10);
   document.getElementById('updated-at').textContent = 'Datos al ' + fmtDate(CORTE);
   document.getElementById('talleres-tipo').onchange = render;
-  renderNotes(data);
   render();
   renderConversion(conv);
   CONV = conv;

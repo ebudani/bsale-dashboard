@@ -98,7 +98,7 @@ function pintar() {
     <td>${esc(x.e || '')}${x.otros ? ` <small>(+${x.otros} más)</small>` : ''}</td>
     <td class="corta">${fmtDate(x.f)}</td>
     <td class="corta">${x.ua ? fmtDate(x.ua) : '<span class="cero">—</span>'}</td>
-    <td>${x.pc ? `<span style="white-space:nowrap">${fmtDate(x.pc)}</span>` + (x.nd <= 0 ? ' <small style="display:block;line-height:1.3" title="Compró, pero después de los 90 días que miden las columnas de compras">pasados 90 días</small>' : '') : '<span class="cero">—</span>'}</td>${celda(x.na)}${celda(x.nd)}<td class="num">${varHtml(x.na || 0, x.nd || 0)}</td></tr>`).join('')
+    <td>${x.pc ? `<span style="white-space:nowrap">${fmtDate(x.pc)}</span>` + (x.nd <= 0 && x.c !== 'muy_reciente' ? ' <small style="display:block;line-height:1.3" title="Compró, pero después de los 90 días que miden las columnas de compras">pasados 90 días</small>' : '') : '<span class="cero">—</span>'}</td>${celda(x.na)}${celda(x.nd)}<td class="num">${varHtml(x.na || 0, x.nd || 0)}</td></tr>`).join('')
     || `<tr><td colspan="${COLS.length}" class="vacio">No hay cuentas en este grupo con estos filtros.</td></tr>`;
   const sNa = filas.reduce((s, x) => s + (x.na || 0), 0), sNd = filas.reduce((s, x) => s + (x.nd || 0), 0);
   t.tFoot.innerHTML = `<tr><td>Total</td><td colspan="6">${filas.length.toLocaleString('es-CL')} cuenta${filas.length === 1 ? '' : 's'}</td><td class="num">${plata(sNa)}</td><td class="num">${plata(sNd)}</td><td class="num">${varHtml(sNa, sNd)}</td></tr>`;

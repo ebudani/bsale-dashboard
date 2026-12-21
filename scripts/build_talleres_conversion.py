@@ -111,8 +111,9 @@ def cargar_ventas():
 def evaluar(fecha_ref, compras, corte):
     """-> (categoria, detalle) para una cuenta que asistio el dia fecha_ref."""
     dias = (corte - fecha_ref).days
-    if dias < MIN_DIAS:
-        return "muy_reciente", {}
+    if dias < MIN_DIAS:      # todavia no se compara antes/despues, pero si se anota si ya compro desde el taller
+        desde = [(f, t) for f, t in compras if fecha_ref <= f <= corte]
+        return "muy_reciente", {"primera_compra_despues": min((f for f, t in desde if t > 0), default=None), "neto_hasta_corte": sum(t for f, t in desde)}
     L = min(VENTANA, dias)
     ini = fecha_ref - datetime.timedelta(days=L)
     fin = fecha_ref + datetime.timedelta(days=L)
