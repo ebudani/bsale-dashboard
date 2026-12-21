@@ -161,6 +161,16 @@ const nTalleres = i => { const n = fechasTalleres(i).length; return n || null; }
 // fechas en letra chica (dd-mm; el año es 2026); la del ultimo taller va en negrita
 const fechasChicas = i => { const f = fechasTalleres(i); return f.length ? f.map((d, k) => { const t = d.slice(8) + '-' + d.slice(5, 7); return k === f.length - 1 ? `<b>${t}</b>` : t; }).join(' · ') : ''; };
 const txtTalleres = i => { const n = nTalleres(i); return n ? `${n} taller${n === 1 ? '' : 'es'}` : '—'; };
+// columna «Var»: compras de los 90 días después contra las de los 90 días antes (flecha verde si subió, roja si bajó)
+const varPct = (na, nd) => (na > 0 ? Math.round(100 * (nd - na) / na) : null);
+function varHtml(na, nd) {
+  const p = varPct(na, nd);
+  // sin compras antes: solo la flecha arriba; compraba y después no: solo la flecha abajo (en los dos casos, sin número)
+  if (p === null) return nd > 0 ? '<span class="var-up">▲</span>' : '<span class="cero">—</span>';
+  if (nd <= 0) return '<span class="var-dn">▼</span>';
+  if (p === 0) return '<span class="var-igual">= 0%</span>';
+  return `<span class="${p > 0 ? 'var-up' : 'var-dn'}">${p > 0 ? '▲' : '▼'} ${Math.abs(p).toLocaleString('es-CL')}%</span>`;
+}
 let CHIP = 'cliente_no_volvio';
 let NTALL_FILTRO = '';   // filtro de la lista de cuentas: a cuantos talleres de 2026 fue ('' = todas, '5' = 5 o mas)
 const CATS0 = () => Object.fromEntries(CAT_ORDEN.map(k => [k, 0]));
@@ -336,7 +346,8 @@ function pintarCuentas(rows) {
     <td>${fmtDate(x.f)}</td>
     <td class="sub">${x.ua ? fmtDate(x.ua) : '—'}</td>
     <td class="num">${x.na > 0 ? peso(x.na) : '<span class="cero">—</span>'}</td>
-    <td class="num">${x.nd > 0 ? peso(x.nd) : '<span class="cero">—</span>'}${x.nd <= 0 && x.pc ? `<br><small class="cero" title="Compró, pero después de los 90 días que mide esta columna">1ª compra: ${fmtDate(x.pc)}</small>` : ''}</td></tr>`).join('') : '<tr><td colspan="8" class="vacio">No hay cuentas en este grupo con los filtros elegidos.</td></tr>';
+    <td class="num">${x.nd > 0 ? peso(x.nd) : '<span class="cero">—</span>'}${x.nd <= 0 && x.pc ? `<br><small class="cero" title="Compró, pero después de los 90 días que mide esta columna">1ª compra: ${fmtDate(x.pc)}</small>` : ''}</td>
+    <td class="num">${varHtml(x.na || 0, x.nd || 0)}</td></tr>`).join('') : '<tr><td colspan="9" class="vacio">No hay cuentas en este grupo con los filtros elegidos.</td></tr>';
   document.getElementById('cuentas-pie').textContent = (NTALL_FILTRO ? 'Con el filtro de talleres no aparecen los asistentes sin RUT (no se sabe a cuántos talleres fue cada uno). ' : '') + (CHIP === 'cliente_no_volvio'
     ? 'Ordenadas por lo que compraban antes del taller: las primeras son las que más conviene recuperar. Las compras de las columnas miran los 90 días antes y los 90 días desde el taller.'
     : 'Ordenadas por lo que compraron desde el taller. Las columnas de compras miran 90 días antes y 90 días desde el taller; una cuenta cuenta como «compró» si compró en cualquier momento desde el taller (hasta el corte), y si lo hizo pasados los 90 días se indica la fecha de su 1ª compra.');

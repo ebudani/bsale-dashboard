@@ -45,19 +45,32 @@ function base() {
   return CONV.filas.filter(r => (!estado.v || r.v === estado.v) && (!estado.pr || r.pr === estado.pr) && (!estado.t || r.t === estado.t) && (!estado.mes || r.f.slice(0, 7) === estado.mes) && (!estado.nt || bucketNT(r.i) === estado.nt));
 }
 
+// para ordenar por Var: la subida sin compras antes (solo flecha) va arriba de cualquier %; las filas sin compras en ninguno de los dos, siempre al final
+const valorVar = x => varPct(x.na || 0, x.nd || 0) ?? (x.nd > 0 ? 1e9 : 0);
+const sinVar = x => !(x.na > 0 || x.nd > 0);
 const ORDEN = {
   n: (a, b) => nombre(a).localeCompare(nombre(b), 'es'), nt: (a, b) => nTalleres(a.i) - nTalleres(b.i), v: (a, b) => vendedora(a).localeCompare(vendedora(b), 'es'),
   e: (a, b) => (a.e || '').localeCompare(b.e || '', 'es'), f: (a, b) => a.f.localeCompare(b.f),
-  ua: (a, b) => (a.ua || '').localeCompare(b.ua || ''), pc: (a, b) => (a.pc || '').localeCompare(b.pc || ''), na: (a, b) => (a.na || 0) - (b.na || 0), nd: (a, b) => (a.nd || 0) - (b.nd || 0),
+  ua: (a, b) => (a.ua || '').localeCompare(b.ua || ''), pc: (a, b) => (a.pc || '').localeCompare(b.pc || ''), na: (a, b) => (a.na || 0) - (b.na || 0), nd: (a, b) => (a.nd || 0) - (b.nd || 0), var: (a, b) => valorVar(a) - valorVar(b),
 };
 
 function visibles() {
   const q = sinTildes(estado.texto.trim());
   return cuentasDe(base()).filter(x => (estado.g === 'todas' || x.c === estado.g) && (!q || sinTildes(nombre(x)).includes(q) || sinTildes(vendedora(x)).includes(q) || sinTildes(x.e || '').includes(q)))
-    .sort((a, b) => ORDEN[estado.orden](a, b) * estado.dir || a.f.localeCompare(b.f));
+    .sort((a, b) => (estado.orden === 'var' ? sinVar(a) - sinVar(b) : 0) || ORDEN[estado.orden](a, b) * estado.dir || a.f.localeCompare(b.f));
 }
 
-const COLS = [['n', 'Cuenta'], ['nt', 'Talleres en 2026'], ['v', 'Vendedora'], ['e', 'Taller'], ['f', 'Fecha del taller'], ['ua', 'Última compra antes'], ['pc', '1ª compra después'], ['na', 'Compras antes (90 días)', 1], ['nd', 'Compras después (90 días)', 1]];
+const COLS = [['n', 'Cuenta'], ['nt', 'Talleres en 2026'], ['v', 'Vendedora'], ['e', 'Taller'], ['f', 'Fecha del taller'], ['ua', 'Última compra antes'], ['pc', '1ª compra después'], ['na', 'Compras antes (90 días)', 1], ['nd', 'Compras después (90 días)', 1], ['var', 'Var', 1]];
+// columna «Var»: compras de los 90 días después contra las de los 90 días antes (flecha verde si subió, roja si bajó)
+const varPct = (na, nd) => (na > 0 ? Math.round(100 * (nd - na) / na) : null);
+function varHtml(na, nd) {
+  const p = varPct(na, nd);
+  // sin compras antes: solo la flecha arriba; compraba y después no: solo la flecha abajo (en los dos casos, sin número)
+  if (p === null) return nd > 0 ? '<span class="var-up">▲</span>' : '<span class="cero">—</span>';
+  if (nd <= 0) return '<span class="var-dn">▼</span>';
+  if (p === 0) return '<span class="var-igual">= 0%</span>';
+  return `<span class="${p > 0 ? 'var-up' : 'var-dn'}">${p > 0 ? '▲' : '▼'} ${Math.abs(p).toLocaleString('es-CL')}%</span>`;
+}
 const celda = v => `<td class="num">${v > 0 ? plata(v) : '<span class="cero">—</span>'}</td>`;
 
 function titulo() {
@@ -81,14 +94,14 @@ function pintar() {
   t.tBodies[0].innerHTML = filas.map(x => `<tr class="${x.c === 'cliente_no_volvio' ? 'rojo' : ''}">
     <td>${esc(nombre(x))}${x.pf ? ' <small>· no es cliente</small>' : ''}${x.i === null && x.n ? ' <small>· sin RUT</small>' : ''}</td>
     <td class="nt" title="Talleres de 2026 a los que asistió esta cuenta (fechas debajo; en negrita, el último)">${x.i === null ? '<span class="cero">—</span>' : `<b>${nTalleres(x.i)}</b><small class="cero">${fechasChicas(x.i)}</small>`}</td>
-    <td class="corta">${esc(vendedora(x))}</td>
+    <td>${esc(vendedora(x))}</td>
     <td>${esc(x.e || '')}${x.otros ? ` <small>(+${x.otros} más)</small>` : ''}</td>
     <td class="corta">${fmtDate(x.f)}</td>
     <td class="corta">${x.ua ? fmtDate(x.ua) : '<span class="cero">—</span>'}</td>
-    <td class="corta">${x.pc ? fmtDate(x.pc) + (x.nd <= 0 ? ' <small title="Compró, pero después de los 90 días que miden las columnas de compras">· pasados 90 días</small>' : '') : '<span class="cero">—</span>'}</td>${celda(x.na)}${celda(x.nd)}</tr>`).join('')
+    <td>${x.pc ? `<span style="white-space:nowrap">${fmtDate(x.pc)}</span>` + (x.nd <= 0 ? ' <small style="display:block;line-height:1.3" title="Compró, pero después de los 90 días que miden las columnas de compras">pasados 90 días</small>' : '') : '<span class="cero">—</span>'}</td>${celda(x.na)}${celda(x.nd)}<td class="num">${varHtml(x.na || 0, x.nd || 0)}</td></tr>`).join('')
     || `<tr><td colspan="${COLS.length}" class="vacio">No hay cuentas en este grupo con estos filtros.</td></tr>`;
   const sNa = filas.reduce((s, x) => s + (x.na || 0), 0), sNd = filas.reduce((s, x) => s + (x.nd || 0), 0);
-  t.tFoot.innerHTML = `<tr><td>Total</td><td colspan="6">${filas.length.toLocaleString('es-CL')} cuenta${filas.length === 1 ? '' : 's'}</td><td class="num">${plata(sNa)}</td><td class="num">${plata(sNd)}</td></tr>`;
+  t.tFoot.innerHTML = `<tr><td>Total</td><td colspan="6">${filas.length.toLocaleString('es-CL')} cuenta${filas.length === 1 ? '' : 's'}</td><td class="num">${plata(sNa)}</td><td class="num">${plata(sNd)}</td><td class="num">${varHtml(sNa, sNd)}</td></tr>`;
   guardarEnLink();
 }
 
@@ -104,13 +117,13 @@ async function bajarExcel() {
   const wb = new ExcelJS.Workbook(), ws = wb.addWorksheet('Cuentas', { views: [{ state: 'frozen', ySplit: 1 }] });
   const pesos = '"$"#,##0;-"$"#,##0', fecha = 'dd-mm-yyyy';
   const cols = [['Cuenta', 46], ['Talleres en 2026', 11], ['Fechas de sus talleres', 30], ['Vendedora', 18], ['Cliente en Bsale', 14], ['Taller', 40], ['Producto', 20], ['Tipo de evento', 14], ['Fecha del taller', 14, fecha], ['Otros talleres', 10],
-    ['Última compra antes', 16, fecha], ['1ª compra después', 16, fecha], ['Compras antes (90 días)', 18, pesos], ['Compras después (90 días)', 20, pesos], ['Compras desde el taller hasta el corte', 22, pesos], ['Grupo', 34]];
+    ['Última compra antes', 16, fecha], ['1ª compra después', 16, fecha], ['Compras antes (90 días)', 18, pesos], ['Compras después (90 días)', 20, pesos], ['Compras desde el taller hasta el corte', 22, pesos], ['Grupo', 34], ['Var (después vs antes)', 20, '+0%;-0%;0%']];
   ws.columns = cols.map(([header, width, numFmt]) => ({ header, width, style: numFmt ? { numFmt } : {} }));
   const d = iso => (iso ? new Date(iso + 'T12:00:00') : null);
   filas.forEach(x => ws.addRow([nombre(x), x.i === null ? null : nTalleres(x.i), fechasTalleres(x.i).map(fmtDate).join('; '), vendedora(x), x.v === 'No está en Bsale' || x.v === 'Sin dato' ? 'No' : 'Sí', x.e || '', x.pr || '', x.t === 'Organizado' ? 'Organizado' : 'Invitados',
-    d(x.f), x.otros || 0, d(x.ua), d(x.pc), x.na || 0, x.nd || 0, x.nt || 0, CAT_LABEL[x.c]]));
+    d(x.f), x.otros || 0, d(x.ua), d(x.pc), x.na || 0, x.nd || 0, x.nt || 0, CAT_LABEL[x.c], x.na > 0 ? (x.nd > 0 ? (x.nd - x.na) / x.na : '▼') : (x.nd > 0 ? '▲' : null)]));
   ws.autoFilter = { from: { row: 1, column: 1 }, to: { row: filas.length + 1, column: cols.length } };
-  const tot = ws.addRow(['Total', '', '', `${filas.length} cuentas`, '', '', '', '', '', '', '', '', filas.reduce((s, x) => s + (x.na || 0), 0), filas.reduce((s, x) => s + (x.nd || 0), 0), filas.reduce((s, x) => s + (x.nt || 0), 0), '']);
+  const tot = ws.addRow(['Total', '', '', `${filas.length} cuentas`, '', '', '', '', '', '', '', '', filas.reduce((s, x) => s + (x.na || 0), 0), filas.reduce((s, x) => s + (x.nd || 0), 0), filas.reduce((s, x) => s + (x.nt || 0), 0), '', null]);
   tot.font = { bold: true };
   tot.eachCell({ includeEmpty: true }, c => { c.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FFE8EEF7' } }; c.border = { top: { style: 'medium' } }; });
   ws.getRow(1).eachCell(c => { c.font = { bold: true }; c.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FFD9D9D9' } }; });
