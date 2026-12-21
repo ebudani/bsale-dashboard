@@ -1,0 +1,431 @@
+// ── Pagina Talleres ─────────────────────────────────────────────────────────
+// Independiente de dashboard.js: lee data/talleres.json (lo genera scripts/build_talleres.py desde el
+// consolidado de talleres de Drive) y pinta eventos y asistentes confirmados por mes.
+// Solo hay cifras agregadas por evento: nunca datos de personas ni gastos.
+
+const MESES = ['Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun', 'Jul', 'Ago', 'Sep', 'Oct', 'Nov', 'Dic'];
+const NAVY = '#0f172a';
+const LIGHT = '#cbd5e1';
+const COLOR_PRODUCTO = { 'Teoxane': '#2563eb', 'Long Lasting': '#d97706' };
+let EVENTOS = [];
+let CORTE = '';
+let chartMes = null;
+let chartConv = null;
+const CAT_COLOR = { nuevo_compro: '#16a34a', cliente_mas: '#2563eb', cliente_igual: '#93c5fd', cliente_no_volvio: '#dc2626', nuevo_sin_compra: '#94a3b8', muy_reciente: '#cbd5e1', sin_rut: '#e2e8f0' };
+const CAT_LABEL = { nuevo_compro: 'Nuevos que compraron', cliente_mas: 'Ya clientes: compraron más', cliente_igual: 'Ya clientes: igual o menos', cliente_no_volvio: 'NO volvieron a comprar', nuevo_sin_compra: 'Sin compra aún', muy_reciente: 'Muy reciente', sin_rut: 'Sin RUT' };
+const CAT_ORDEN = ['nuevo_compro', 'cliente_mas', 'cliente_igual', 'cliente_no_volvio', 'nuevo_sin_compra', 'muy_reciente', 'sin_rut'];
+
+// "← Volver": el historial del navegador si se llego desde este sitio; si no, el tablero general.
+function goBack(fallbackUrl) {
+  let sameSite = false;
+  try { sameSite = !!document.referrer && new URL(document.referrer).origin === location.origin; } catch (e) {}
+  if (sameSite && history.length > 1) history.back();
+  else location.href = fallbackUrl;
+}
+
+const fmtInt = n => new Intl.NumberFormat('es-CL').format(n);
+const monthLabel = key => { const [y, m] = key.split('-').map(Number); return `${MESES[m - 1]}-${String(y).slice(2)}`; };
+const monthLong = key => { const [y, m] = key.split('-').map(Number); return `${MESES[m - 1]} ${y}`; };
+const fmtDate = iso => { const [y, m, d] = iso.split('-'); return `${d}-${m}-${y}`; };
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+const mediana = xs => { const a = xs.slice().sort((p, q) => p - q), n = a.length; return n ? (n % 2 ? a[(n - 1) / 2] : (a[n / 2 - 1] + a[n / 2]) / 2) : 0; };
+
+// Meses seguidos entre el primero y el ultimo evento (los meses sin eventos quedan en 0).
+function monthRange(events) {
+  const keys = events.map(e => e.fecha.slice(0, 7)).sort();
+  if (!keys.length) return [];
+  const [y0, m0] = keys[0].split('-').map(Number);
+  const [y1, m1] = keys[keys.length - 1].split('-').map(Number);
+  const out = [];
+  for (let y = y0, m = m0; y < y1 || (y === y1 && m <= m1); m++) {
+    if (m > 12) { m = 1; y++; }
+    out.push(`${y}-${String(m).padStart(2, '0')}`);
+    if (y === y1 && m === m1) break;
+  }
+  return out;
+}
+
+function buildMonths(events) {
+  return monthRange(events).map(key => {
+    const evs = events.filter(e => e.fecha.slice(0, 7) === key);
+    return {
+      key, events: evs, eventos: evs.length,
+      asistentes: evs.reduce((s, e) => s + (e.asistentes || 0), 0),
+      sinRegistro: evs.reduce((s, e) => s + e.sin_registro, 0),
+    };
+  });
+}
+
+function renderKPIs(events) {
+  const org = events.filter(e => e.tipo === 'Organizado').length;
+  const asistentes = events.reduce((s, e) => s + (e.asistentes || 0), 0);
+  const conLista = events.filter(e => e.asistentes > 0).map(e => e.asistentes);
+  document.getElementById('kpi-eventos').textContent = events.length;
+  document.getElementById('kpi-eventos-sub').textContent = `${org} organizados · ${events.length - org} como invitados`;
+  document.getElementById('kpi-asistentes').textContent = fmtInt(asistentes);
+  document.getElementById('kpi-promedio').textContent = conLista.length ? fmtInt(Math.round(mediana(conLista))) : '—';
+  document.getElementById('kpi-promedio-sub').textContent = `${conLista.length} eventos con asistentes confirmados`;
+  document.getElementById('kpi-sinregistro').textContent = fmtInt(events.reduce((s, e) => s + e.sin_registro, 0));
+}
+
+function renderChart(months) {
+  if (chartMes) chartMes.destroy();
+  const conf = months.map(m => m.asistentes), sin = months.map(m => m.sinRegistro);
+  chartMes = new Chart(document.getElementById('chart-talleres-mes'), {
+    type: 'bar',
+    data: {
+      labels: months.map(m => monthLabel(m.key)),
+      datasets: [
+        { label: 'Asistentes confirmados', data: conf, backgroundColor: NAVY, borderRadius: 4, maxBarThickness: 38, stack: 'a' },
+        { label: 'Inscritos sin registro de asistencia', data: sin, backgroundColor: LIGHT, borderRadius: 4, maxBarThickness: 38, stack: 'a' },
+      ],
+    },
+    plugins: [ChartDataLabels],
+    options: {
+      responsive: true, maintainAspectRatio: false, animation: false,
+      layout: { padding: { top: 38 } },
+      plugins: {
+        legend: { position: 'top', align: 'end', labels: { boxWidth: 12, font: { size: 11 } } },
+        datalabels: {
+          // una sola etiqueta por mes, arriba de la barra apilada
+          display: ctx => ctx.datasetIndex === 1 && months[ctx.dataIndex].eventos > 0,
+          anchor: 'end', align: 'end', offset: 2, color: '#0f172a', textAlign: 'center', font: { size: 11, weight: '700' },
+          formatter: (v, ctx) => {
+            const m = months[ctx.dataIndex];
+            return [fmtInt(m.asistentes), `${m.eventos} evento${m.eventos === 1 ? '' : 's'}`];
+          },
+        },
+        tooltip: {
+          callbacks: {
+            title: items => monthLong(months[items[0].dataIndex].key),
+            label: item => ` ${item.dataset.label}: ${fmtInt(item.parsed.y)}`,
+            afterBody: items => months[items[0].dataIndex].events.map(e => `• ${e.nombre} (${e.asistentes === null ? 'sin listado' : fmtInt(e.asistentes)})`),
+          },
+        },
+      },
+      scales: {
+        x: { stacked: true, grid: { display: false }, ticks: { font: { size: 11 } } },
+        y: { stacked: true, beginAtZero: true, grace: '12%', grid: { color: '#e2e8f0' }, ticks: { font: { size: 10 }, precision: 0 } },
+      },
+    },
+  });
+}
+
+function productoHtml(p) {
+  const partes = p === 'Teoxane y Long Lasting' ? ['Teoxane', 'Long Lasting'] : [p];
+  return partes.map(x => `<span style="color:${COLOR_PRODUCTO[x] || '#64748b'};font-weight:600">${esc(x)}</span>`).join(' + ');
+}
+
+function asistentesHtml(e) {
+  if (e.estado_asistentes === 'no_aplica') return '<span class="cero">No aplica</span>';
+  if (e.estado_asistentes === 'pendiente') return '<small>Pendiente</small>';
+  return e.asistentes > 0 ? `<strong>${fmtInt(e.asistentes)}</strong>` : '<span class="cero" title="Sin lista de asistencia confirmada">—</span>';
+}
+
+function renderEventTable(events) {
+  document.getElementById('tbody-talleres-evento').innerHTML = events.slice().reverse().map(e => {
+    const pill = e.tipo === 'Organizado' ? '<span class="pill ok">Organizado</span>' : '<span class="pill mid">Invitados</span>';
+    return `<tr>
+      <td><strong>${esc(e.nombre)}</strong></td>
+      <td>${fmtDate(e.fecha)}</td>
+      <td>${pill}</td>
+      <td>${productoHtml(e.producto)}</td>
+      <td class="num">${asistentesHtml(e)}</td>
+      <td class="num">${e.sin_registro > 0 ? fmtInt(e.sin_registro) : '<span class="cero">—</span>'}</td></tr>`;
+  }).join('');
+  document.getElementById('talleres-cuenta').textContent = `${events.length} evento${events.length === 1 ? '' : 's'}`;
+}
+
+// ── ¿Convirtieron y siguieron comprando? ────────────────────────────────────
+// data/talleres_conversion.json (scripts/build_talleres_conversion.py): una fila anonima por cuenta y evento
+// (sin nombres ni RUT). Con los filtros se arman aca los numeros: una cuenta se cuenta una vez por mes (con su primer
+// taller del mes) y una vez en el año (con su primer taller), entre los eventos que dejan pasar los filtros.
+let CONV = null;
+let CHIP = 'cliente_no_volvio';
+const CATS0 = () => Object.fromEntries(CAT_ORDEN.map(k => [k, 0]));
+const diasEntre = (a, b) => Math.round((new Date(b) - new Date(a)) / 864e5);
+
+function calcularConv(rows, corte, ventana) {
+  const orden = rows.slice().sort((x, y) => x.f.localeCompare(y.f));
+  const porMes = {}, vistoMes = new Set(), vistoAnio = new Set();
+  const anual = { cuentas: 0, cat: CATS0(), rojo_activos: 0 };
+  for (const r of orden) {
+    const k = r.f.slice(0, 7);
+    const m = porMes[k] || (porMes[k] = { mes: k, asistentes: 0, cuentas: 0, cat: CATS0(), rojo_activos: 0, ultima: r.f });
+    m.asistentes += r.p;
+    if (r.f > m.ultima) m.ultima = r.f;
+    if (r.i === null) { m.cat.sin_rut += r.p; anual.cat.sin_rut += r.p; continue; }
+    if (!vistoMes.has(k + '|' + r.i)) { vistoMes.add(k + '|' + r.i); m.cuentas++; m.cat[r.c]++; m.rojo_activos += r.a; }
+    if (!vistoAnio.has(r.i)) { vistoAnio.add(r.i); anual.cuentas++; anual.cat[r.c]++; anual.rojo_activos += r.a; }
+  }
+  const meses = Object.values(porMes).sort((x, y) => x.mes.localeCompare(y.mes));
+  meses.forEach(m => { m.ventana_completa = diasEntre(m.ultima, corte) >= ventana; });
+  return { meses, anual };
+}
+
+function opcionesSelect(id, valores, etiquetaTodos) {
+  const sel = document.getElementById(id);
+  sel.innerHTML = `<option value="">${etiquetaTodos}</option>` + valores.map(v => `<option value="${esc(v.valor)}">${esc(v.texto)}</option>`).join('');
+}
+
+function renderConversion(conv) {
+  if (!conv) return;
+  CONV = conv;
+  document.getElementById('card-conversion').style.display = '';
+  const uniq = f => [...new Set(CONV.filas.map(f))].filter(Boolean);
+  opcionesSelect('cf-vend', uniq(r => r.v).filter(v => v !== 'Sin dato').sort((a, b) => a.localeCompare(b, 'es')).map(v => ({ valor: v, texto: v })), 'Todas');
+  opcionesSelect('cf-prod', uniq(r => r.pr).sort().map(v => ({ valor: v, texto: v })), 'Todos');
+  opcionesSelect('cf-tipo', [{ valor: 'Organizado', texto: 'Organizados por Aesthetics Pro' }, { valor: 'Invitados', texto: 'Participación como invitados' }], 'Todos');
+  opcionesSelect('cf-mes', uniq(r => r.f.slice(0, 7)).sort().map(k => ({ valor: k, texto: monthLong(k) })), 'Todos los meses');
+  ['cf-vend', 'cf-prod', 'cf-tipo', 'cf-mes'].forEach(id => { document.getElementById(id).onchange = pintarConversion; });
+  // las tarjetas de arriba cambian el grupo del listado de cuentas
+  [['conv-nuevos', 'nuevo_compro'], ['conv-mas', 'cliente_mas'], ['conv-igual', 'cliente_igual'], ['conv-rojo', 'cliente_no_volvio']].forEach(([id, cat]) => {
+    const card = document.getElementById(id).closest('.kpi');
+    card.classList.add('conv-click'); card.title = 'Ver las cuentas de este grupo';
+    card.onclick = () => { CHIP = cat; pintarConversion(); document.getElementById('cuentas-chips').scrollIntoView({ behavior: 'smooth', block: 'center' }); };
+  });
+  document.getElementById('cf-limpiar').onclick = () => { ['cf-vend', 'cf-prod', 'cf-tipo', 'cf-mes'].forEach(id => { document.getElementById(id).value = ''; }); CHIP = 'cliente_no_volvio'; pintarConversion(); };
+  document.getElementById('conv-caption').textContent =
+    `Cuentas (por RUT) que asistieron a un taller en 2026, comparadas con sus compras en Bsale hasta el ${fmtDate(CONV.corte)}: ${CONV.ventana_dias} días antes y después del taller. Los números grandes cuentan cada cuenta una sola vez; la tabla, una vez por mes. Se pueden filtrar por vendedora, producto, tipo de evento y mes.`;
+  pintarConversion();
+}
+
+function pintarConversion() {
+  const f = { v: document.getElementById('cf-vend').value, pr: document.getElementById('cf-prod').value, t: document.getElementById('cf-tipo').value, mes: document.getElementById('cf-mes').value };
+  const rows = CONV.filas.filter(r => (!f.v || r.v === f.v) && (!f.pr || r.pr === f.pr) && (!f.t || r.t === f.t) && (!f.mes || r.f.slice(0, 7) === f.mes));
+  const activos = [f.v && `Vendedora: ${f.v}`, f.pr && `Producto: ${f.pr}`, f.t && `Tipo: ${f.t === 'Organizado' ? 'organizados' : 'invitados'}`, f.mes && `Mes: ${monthLong(f.mes)}`].filter(Boolean);
+  // Con vendedora elegida solo quedan cuentas que existen en Bsale (las que ya compraron): los asistentes que nunca compraron
+  // no tienen vendedora, asi que la conversion de nuevos saldria inflada. Se muestra "—" en vez de un numero engañoso.
+  const sesgo = !!f.v;
+  document.getElementById('conv-filtro-txt').textContent = (activos.length ? `Mostrando: ${activos.join(' · ')}` : 'Sin filtros: todos los talleres de 2026')
+    + (sesgo ? ' · La conversión de nuevos no se mide por vendedora: quienes no compran no tienen vendedora asignada.' : '');
+  const { meses, anual } = calcularConv(rows, CONV.corte, CONV.ventana_dias);
+  const c = anual.cat;
+  const nuevos = c.nuevo_compro + c.nuevo_sin_compra, clientes = c.cliente_mas + c.cliente_igual + c.cliente_no_volvio;
+  const pct = (x, y) => y ? Math.round(100 * x / y) + '%' : '—';
+  const valor = (id, n, p) => { document.getElementById(id).innerHTML = `${fmtInt(n)}<span class="conv-pct">${p}</span>`; };
+  valor('conv-nuevos', c.nuevo_compro, sesgo ? '—' : pct(c.nuevo_compro, nuevos));
+  document.getElementById('conv-nuevos-sub').textContent = sesgo ? 'el % no se mide por vendedora' : `de ${fmtInt(nuevos)} asistentes que no eran clientes`;
+  valor('conv-mas', c.cliente_mas, pct(c.cliente_mas, clientes));
+  document.getElementById('conv-mas-sub').textContent = `de ${fmtInt(clientes)} que ya eran clientes`;
+  valor('conv-igual', c.cliente_igual, pct(c.cliente_igual, clientes));
+  document.getElementById('conv-igual-sub').textContent = `de ${fmtInt(clientes)} que ya eran clientes`;
+  valor('conv-rojo', c.cliente_no_volvio, pct(c.cliente_no_volvio, clientes));
+  document.getElementById('conv-rojo-sub').textContent = `de ${fmtInt(clientes)} que ya eran clientes · ${fmtInt(anual.rojo_activos)} compraban en los 90 días previos`;
+
+  if (chartConv) chartConv.destroy();
+  const cats = CAT_ORDEN.filter(k => k !== 'muy_reciente');
+  chartConv = new Chart(document.getElementById('chart-conversion'), {
+    type: 'bar',
+    data: {
+      labels: meses.map(m => monthLabel(m.mes) + (m.ventana_completa ? '' : '*')),
+      datasets: cats.map(k => ({ label: CAT_LABEL[k], data: meses.map(m => m.cat[k]), backgroundColor: CAT_COLOR[k], stack: 'c', maxBarThickness: 44 })),
+    },
+    plugins: [ChartDataLabels],
+    options: {
+      responsive: true, maintainAspectRatio: false, animation: false,
+      plugins: {
+        legend: { position: 'top', labels: { boxWidth: 12, font: { size: 11 } } },
+        datalabels: {
+          display: ctx => ctx.dataset.data[ctx.dataIndex] >= 3,
+          color: ctx => ['cliente_igual', 'sin_rut', 'nuevo_sin_compra'].includes(cats[ctx.datasetIndex]) ? '#0f172a' : '#fff',
+          font: { size: 10, weight: '700' },
+        },
+        tooltip: { callbacks: { footer: items => { const m = meses[items[0].dataIndex]; return `Asistentes: ${fmtInt(m.asistentes)} · cuentas con RUT: ${fmtInt(m.cuentas)}`; } } },
+      },
+      scales: {
+        x: { stacked: true, grid: { display: false }, ticks: { font: { size: 11 } } },
+        y: { stacked: true, beginAtZero: true, grid: { color: '#e2e8f0' }, ticks: { font: { size: 10 }, precision: 0 }, title: { display: true, text: 'Cuentas / personas sin RUT', font: { size: 10 } } },
+      },
+    },
+  });
+
+  const celda = (v, extra) => `<td class="num ${extra || ''}">${v > 0 ? fmtInt(v) : '<span class="cero">—</span>'}</td>`;
+  const tasas = k => {
+    const nu = k.nuevo_compro + k.nuevo_sin_compra, cl = k.cliente_mas + k.cliente_igual + k.cliente_no_volvio;
+    return `<td class="num">${nu && !sesgo ? pct(k.nuevo_compro, nu) : '<span class="cero">—</span>'}</td><td class="num tl-rojo">${cl ? pct(k.cliente_no_volvio, cl) : '<span class="cero">—</span>'}</td>`;
+  };
+  document.getElementById('tbody-conversion').innerHTML = meses.length ? meses.map(m => `<tr>
+    <td><strong>${monthLabel(m.mes)}${m.ventana_completa ? '' : '*'}</strong></td>
+    <td class="num">${fmtInt(m.asistentes)}</td><td class="num">${fmtInt(m.cuentas)}</td>
+    ${celda(m.cat.nuevo_compro)}${celda(m.cat.cliente_mas)}${celda(m.cat.cliente_igual)}${celda(m.cat.cliente_no_volvio, 'tl-rojo')}${celda(m.cat.nuevo_sin_compra)}${celda(m.cat.sin_rut)}${tasas(m.cat)}</tr>`).join('')
+    : '<tr><td colspan="11" class="vacio">No hay asistentes con estos filtros.</td></tr>';
+  const suma = k => meses.reduce((s, m) => s + m.cat[k], 0);
+  document.getElementById('tfoot-conversion').innerHTML = meses.length ? `<tr style="font-weight:700"><td>Total</td>
+    <td class="num">${fmtInt(meses.reduce((s, m) => s + m.asistentes, 0))}</td><td class="num">${fmtInt(meses.reduce((s, m) => s + m.cuentas, 0))}</td>
+    <td class="num">${fmtInt(suma('nuevo_compro'))}</td><td class="num">${fmtInt(suma('cliente_mas'))}</td><td class="num">${fmtInt(suma('cliente_igual'))}</td>
+    <td class="num tl-rojo">${fmtInt(suma('cliente_no_volvio'))}</td><td class="num">${fmtInt(suma('nuevo_sin_compra'))}</td><td class="num">${fmtInt(suma('sin_rut'))}</td>${tasas(Object.fromEntries(CAT_ORDEN.map(k => [k, suma(k)])))}</tr>` : '';
+  document.getElementById('conv-pie').innerHTML =
+    '* Todavía no pasaron 90 días desde el último taller del mes: se compara con los días transcurridos (con menos de 21 días no se evalúa). ' +
+    'En el total mensual una cuenta que asistió en varios meses se cuenta en cada uno. ' +
+    '<strong>Sin compra aún</strong> = no tenía ni tiene facturas (incluye profesionales que no están en Bsale). ' +
+    '<strong>Sin RUT</strong> = asistentes sin RUT en la lista o sin lista de asistencia: no se pueden cruzar (no aparecen al filtrar por vendedora).';
+  pintarCuentas(rows);
+}
+
+// Listado de cuentas (una por cuenta, con su primer taller entre los filtros). Solo el nombre de la cuenta: sin RUT ni contactos.
+const GRUPOS = [['cliente_no_volvio', '⚑ NO volvieron a comprar', 'rojo'], ['nuevo_compro', 'Nuevos que compraron', ''], ['cliente_mas', 'Ya clientes: compraron más', ''], ['cliente_igual', 'Ya clientes: igual o menos', ''], ['nuevo_sin_compra', 'Sin compra aún', ''], ['muy_reciente', 'Muy reciente', '']];
+
+function pintarCuentas(rows) {
+  const orden = rows.filter(r => r.i !== null).sort((a, b) => a.f.localeCompare(b.f));
+  const cuentas = new Map();
+  for (const r of orden) {
+    const x = cuentas.get(r.i);
+    if (!x) cuentas.set(r.i, { ...r, otros: 0 });
+    else x.otros++;
+  }
+  const lista = [...cuentas.values()];
+  const cuenta = k => lista.filter(x => x.c === k).length;
+  const chips = document.getElementById('cuentas-chips');
+  chips.innerHTML = GRUPOS.filter(([k]) => k !== 'muy_reciente' || cuenta(k)).map(([k, txt, cls]) => `<button type="button" class="tl-chip ${cls} ${CHIP === k ? 'on' : ''}" data-k="${k}">${txt} (${fmtInt(cuenta(k))})</button>`).join('');
+  chips.querySelectorAll('button').forEach(b => { b.onclick = () => { CHIP = b.dataset.k; pintarCuentas(rows); }; });
+  const grupo = lista.filter(x => x.c === CHIP).sort((a, b) => (CHIP === 'cliente_no_volvio' ? b.na - a.na : b.nd - a.nd) || a.f.localeCompare(b.f));
+  const peso = v => '$' + fmtInt(v);
+  document.getElementById('tbody-cuentas').innerHTML = grupo.length ? grupo.map(x => `<tr class="${x.c === 'cliente_no_volvio' ? 'rojo' : ''}">
+    <td><strong>${x.n ? esc(x.n) : '<span class="cero" title="Profesional que no es cliente: no se publica su nombre">Profesional sin cuenta en Bsale</span>'}</strong></td>
+    <td>${esc(x.v)}</td>
+    <td>${esc(x.e)}${x.otros ? ` <small>(+${x.otros} más)</small>` : ''}</td>
+    <td>${fmtDate(x.f)}</td>
+    <td class="sub">${x.ua ? fmtDate(x.ua) : '—'}</td>
+    <td class="num">${x.na > 0 ? peso(x.na) : '<span class="cero">—</span>'}</td>
+    <td class="num">${x.nd > 0 ? peso(x.nd) : '<span class="cero">—</span>'}</td></tr>`).join('') : '<tr><td colspan="7" class="vacio">No hay cuentas en este grupo con los filtros elegidos.</td></tr>';
+  document.getElementById('cuentas-pie').textContent = CHIP === 'cliente_no_volvio'
+    ? 'Ordenadas por lo que compraban antes del taller: las primeras son las que más conviene recuperar. La compra neta mira hasta 90 días antes y desde el taller.'
+    : 'Ordenadas por lo que compraron desde el taller. La compra neta mira hasta 90 días antes y desde el taller.';
+}
+
+
+// ── Un cuadrito por taller (filtros: mes y vendedora) ───────────────────────
+// Une data/talleres.json (eventos) con data/talleres_conversion.json (una fila anonima por cuenta y evento, con la
+// vendedora que tiene la cuenta en Bsale). "Compraron" = cuentas que compraron despues del taller (nuevas o ya clientes).
+const VENDEDORAS = ['Cindy Monsalves', 'Daisy Ponce', 'Monica Urrutia', 'Francisca Salinas'];
+const COMPRARON = ['nuevo_compro', 'cliente_mas', 'cliente_igual'];
+
+function resumenEvento(rows) {
+  const k = Object.fromEntries(CAT_ORDEN.map(c => [c, 0]));
+  let personas = 0;
+  rows.forEach(r => { personas += r.p; k[r.c] += r.i === null ? r.p : 1; });
+  const compraron = COMPRARON.reduce((s, c) => s + k[c], 0);
+  return { personas, k, compraron, rojo: k.cliente_no_volvio, sinCompra: k.nuevo_sin_compra, reciente: k.muy_reciente, sinRut: k.sin_rut };
+}
+
+function cuadritoHtml(e, rows, vend) {
+  const s = resumenEvento(rows);
+  const pill = e.tipo === 'Organizado' ? '<span class="pill ok">Organizado</span>' : '<span class="pill mid">Invitados</span>';
+  const total = s.compraron + s.rojo + s.sinCompra + s.reciente + s.sinRut;
+  const seg = (n, color) => n ? `<div style="width:${(100 * n / total).toFixed(1)}%;background:${color}"></div>` : '';
+  const dato = e.estado_asistentes === 'confirmados' && rows.length > 0;
+  const num = (n, cls, lab) => `<div class="${cls}"><b>${dato ? fmtInt(n) : '—'}</b><span>${lab}</span></div>`;
+  const filasV = [...VENDEDORAS.filter(v => !vend || v === vend).map(v => [v, rows.filter(r => r.v === v)])];
+  if (!vend) filasV.push(['Sin vendedora*', rows.filter(r => !VENDEDORAS.includes(r.v))]);
+  const tabla = dato ? filasV.map(([v, rs]) => [v, resumenEvento(rs)]).filter(([, x]) => x.personas > 0).map(([v, x]) =>
+    `<tr><td>${esc(v)}</td><td>${fmtInt(x.personas)}</td><td>${x.compraron ? fmtInt(x.compraron) : '<span class="cero">—</span>'}</td><td class="${x.rojo ? 'r' : ''}">${x.rojo ? fmtInt(x.rojo) : '<span class="cero">—</span>'}</td></tr>`).join('') : '';
+  let nota = '';
+  if (e.estado_asistentes === 'no_aplica') nota = 'Evento de terceros (congreso, stand o viaje): no hay lista de asistentes.';
+  else if (e.estado_asistentes === 'pendiente') nota = 'Asistentes pendientes de confirmar.';
+  else if (!dato && e.sin_registro > 0) nota = `${fmtInt(e.sin_registro)} inscritos, pero sin lista de asistencia: todavía no se puede medir.`;
+  else if (!dato) nota = 'Sin asistentes confirmados.';
+  else if (e.sin_registro > 0) nota = `Además, ${fmtInt(e.sin_registro)} inscritos sin lista de asistencia.`;
+  if (dato && s.reciente > 0) nota += (nota ? ' ' : '') + `${fmtInt(s.reciente)} cuenta${s.reciente === 1 ? '' : 's'} muy reciente${s.reciente === 1 ? '' : 's'}: todavía no se evalúa${s.reciente === 1 ? '' : 'n'}.`;
+  // "Ver cuentas": nombres de Bsale (sin RUT). Los que no son clientes quedan como "Profesional sin cuenta en Bsale".
+  const cuentas = rows.filter(r => r.i !== null).sort((a, b) => (a.c === 'cliente_no_volvio' ? 0 : 1) - (b.c === 'cliente_no_volvio' ? 0 : 1) || (a.n || '~').localeCompare(b.n || '~', 'es'));
+  const sinRutN = rows.filter(r => r.i === null).reduce((t, r) => t + r.p, 0);
+  const cuentasHtml = dato && (cuentas.length || sinRutN) ? `<details class="tc-det"><summary>Ver cuentas (${cuentas.length})</summary>
+    <div class="tc-lista"><table class="tc-tab tc-nombres"><tbody>${cuentas.map(r => `<tr class="${r.c === 'cliente_no_volvio' ? 'rojo' : ''}"><td>${r.n ? esc(r.n) : '<span class="cero">Profesional sin cuenta en Bsale</span>'}</td><td>${esc(VENDEDORAS.includes(r.v) ? r.v.split(' ')[0] : '—')}</td><td>${esc(CAT_LABEL[r.c])}</td></tr>`).join('')}</tbody></table></div>
+    ${sinRutN ? `<div class="tc-nota">+ ${fmtInt(sinRutN)} asistente${sinRutN === 1 ? '' : 's'} sin RUT o sin lista: no se pueden identificar.</div>` : ''}</details>` : '';
+  return `<div class="tc-card">
+    <div class="tc-top"><div class="tc-name">${esc(e.nombre)}</div>${pill}</div>
+    <div class="tc-meta">${fmtDate(e.fecha)} · ${esc(e.producto)}</div>
+    ${dato ? `<div class="tc-bar">${seg(s.compraron, '#16a34a')}${seg(s.rojo, '#dc2626')}${seg(s.sinCompra + s.reciente, '#94a3b8')}${seg(s.sinRut, '#e2e8f0')}</div>
+    <div class="tc-leg"><span><i style="background:#16a34a"></i>Compraron</span><span><i style="background:#dc2626"></i>NO volvieron</span><span><i style="background:#94a3b8"></i>Sin compra aún</span><span><i style="background:#e2e8f0"></i>Sin RUT</span></div>` : '<div style="height:12px"></div>'}
+    <div class="tc-box">${num(s.personas, '', 'Asistentes')}${num(s.compraron, 'g', 'Compraron')}${num(s.rojo, 'r', '⚑ No volvieron')}${num(s.sinCompra, '', 'Sin compra aún')}</div>
+    ${tabla ? `<table class="tc-tab"><thead><tr><th>Vendedora</th><th>Asistentes</th><th>Compraron</th><th>No volvieron</th></tr></thead><tbody>${tabla}</tbody></table>` : ''}
+    ${cuentasHtml}
+    ${nota ? `<div class="tc-nota">${nota}</div>` : ''}
+  </div>`;
+}
+
+function pintarCuadritos() {
+  const mes = document.getElementById('tc-mes').value, vend = document.getElementById('tc-vend').value;
+  const filas = CONV ? CONV.filas : [];
+  const evs = EVENTOS.filter(e => !mes || e.fecha.slice(0, 7) === mes);
+  const html = evs.map(e => {
+    const rows = filas.filter(r => r.e === e.nombre && (!vend || r.v === vend));
+    if (vend && !rows.length) return '';
+    return cuadritoHtml(e, rows, vend);
+  }).filter(Boolean);
+  document.getElementById('tc-grid').innerHTML = html.length ? html.join('') : '<div class="tc-vacio">No hay talleres con estos filtros.</div>';
+  document.getElementById('tc-cuenta').textContent = `${html.length} taller${html.length === 1 ? '' : 'es'}`;
+  document.getElementById('tc-txt').textContent = vend ? `Solo las cuentas de ${vend}.` : '';
+  document.getElementById('tc-pie').innerHTML =
+    '<strong>Asistentes</strong> cuenta personas; <strong>Compraron</strong>, <strong>NO volvieron</strong> y <strong>Sin compra aún</strong> cuentan cuentas (una por clínica), con el criterio de 90 días antes y después del taller que se explica más abajo. ' +
+    '* <strong>Sin vendedora</strong> = asistentes que no son clientes en Bsale o no tienen RUT en la lista. Al filtrar por vendedora aparecen solo sus cuentas.';
+}
+
+function iniciarCuadritos() {
+  const meses = [...new Set(EVENTOS.map(e => e.fecha.slice(0, 7)))].sort();
+  opcionesSelect('tc-mes', meses.map(k => ({ valor: k, texto: monthLong(k) })), 'Todos los meses');
+  document.getElementById('tc-mes').value = meses[meses.length - 1] || '';
+  opcionesSelect('tc-vend', VENDEDORAS.map(v => ({ valor: v, texto: v })), 'Todas');
+  ['tc-mes', 'tc-vend'].forEach(id => { document.getElementById(id).onchange = pintarCuadritos; });
+  document.getElementById('tc-limpiar').onclick = () => { document.getElementById('tc-mes').value = ''; document.getElementById('tc-vend').value = ''; pintarCuadritos(); };
+  pintarCuadritos();
+}
+
+// Dos hojas: "General talleres" y "Detalle por taller" (se recuerda con #detalle en la direccion)
+function mostrarHoja(id) {
+  ['pane-general', 'pane-detalle'].forEach(p => { document.getElementById(p).hidden = p !== id; });
+  document.querySelectorAll('.tl-tab').forEach(b => { b.classList.toggle('on', b.dataset.pane === id); b.setAttribute('aria-selected', b.dataset.pane === id); });
+  history.replaceState(null, '', id === 'pane-detalle' ? '#detalle' : location.pathname + location.search);
+  if (id === 'pane-general') { if (chartMes) chartMes.resize(); if (chartConv) chartConv.resize(); }
+}
+function iniciarHojas() {
+  document.querySelectorAll('.tl-tab').forEach(b => { b.onclick = () => mostrarHoja(b.dataset.pane); });
+  if (location.hash === '#detalle') mostrarHoja('pane-detalle');
+}
+
+function renderNotes(data) {
+  const items = [
+    'Asistentes = asistencia confirmada (firmó o fue registrado). Los inscritos que no tienen lista de asistencia se muestran aparte y no se suman a los asistentes.',
+    'Organizado = taller, workshop o evento propio de Aesthetics Pro. Invitados = congreso, stand, diplomado o evento de terceros en el que la empresa participa.',
+    '“No aplica” = evento de terceros sin listado propio de asistentes. “—” = sin lista de asistencia confirmada.',
+    'El workshop de Viña del Mar (11-03) y la Jornada Dra. Maugeri (28-08) usan el número informado por el equipo (5).',
+    'Quedan afuera el público general del Congreso SOEMAF 2026 y los invitados que no asistieron.',
+    'Conversión: ya era cliente = tenía facturas antes del taller (los datos de ventas parten en enero de 2025). Compró más = ventas netas de los 90 días posteriores mayores al 110% de los 90 anteriores. Si el RUT de la lista es personal y la cuenta factura con otro RUT, la compra no se detecta: los nuevos pueden estar subestimados.',
+    'Webinar Dra. Llorente 21-11: es online, sin asistentes presenciales. Está pendiente el listado de quienes se conectaron.',
+    'Los gastos de los eventos son de acceso restringido y no se muestran en esta página.',
+    `Fuente: ${esc(data.fuente)}.`,
+  ];
+  document.getElementById('talleres-notas').innerHTML = items.map(t => `<li>${t}</li>`).join('');
+}
+
+function render() {
+  const filtro = document.getElementById('talleres-tipo').value;
+  const events = EVENTOS.filter(e => filtro === 'todos' || e.tipo === filtro);
+  renderKPIs(events);
+  renderChart(buildMonths(events));
+  renderEventTable(events);
+}
+
+async function loadTalleres() {
+  const [res, resConv] = await Promise.all([fetch('data/talleres.json', { cache: 'no-cache' }), fetch('data/talleres_conversion.json', { cache: 'no-cache' }).catch(() => null)]);
+  const data = await res.json();
+  const conv = resConv && resConv.ok ? await resConv.json() : null;
+  EVENTOS = data.eventos.slice().sort((a, b) => a.fecha.localeCompare(b.fecha));
+  CORTE = data.corte || (data.updated_at || '').slice(0, 10);
+  document.getElementById('updated-at').textContent = 'Datos al ' + fmtDate(CORTE);
+  document.getElementById('talleres-tipo').onchange = render;
+  renderNotes(data);
+  render();
+  renderConversion(conv);
+  CONV = conv;
+  iniciarCuadritos();
+  iniciarHojas();
+  document.getElementById('loading').style.display = 'none';
+  document.getElementById('content').classList.add('loaded');
+}
+
+loadTalleres().catch(err => {
+  console.error(err);
+  document.getElementById('loading').textContent = 'No se pudieron cargar los datos de talleres.';
+});

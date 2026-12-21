@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AestheticsPro · Talleres</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2.2.0/dist/chartjs-plugin-datalabels.min.js"></script>
+<link rel="stylesheet" href="assets/dashboard.css?v=20261201a">
+<style>.tl-filtro { display:flex; align-items:center; gap:10px; margin-bottom:14px; } .tl-filtro label { font-size:11px; font-weight:600; text-transform:uppercase; letter-spacing:.4px; color:var(--gray-600); } .tl-table td .cero { color:#cbd5e1; } .tl-rojo { background:#fee2e2; color:#b91c1c; font-weight:700; } .tl-rojo-th { color:#b91c1c !important; } .tl-rojo-card .val, .tl-rojo-card .conv-pct { color:#b91c1c; } .conv-pct { font-size:17px; font-weight:700; color:#475569; margin-left:10px; } .tl-scroll { overflow-x:auto; margin-top:12px; } #card-conversion .kpi-grid { margin-bottom:12px; } .tl-filtros { display:flex; flex-wrap:wrap; align-items:center; gap:10px 16px; margin:6px 0 14px; } .tl-filtros label { display:flex; align-items:center; gap:6px; font-size:11px; font-weight:600; text-transform:uppercase; letter-spacing:.4px; color:var(--gray-600); } .tl-limpiar { font-family:inherit; font-size:12px; font-weight:600; color:#1d4ed8; background:none; border:0; cursor:pointer; padding:4px 6px; } .tl-limpiar:hover { text-decoration:underline; } #table-conversion .vacio, #table-cuentas .vacio { text-align:center; color:#64748b; padding:18px; } .tl-chips { display:flex; flex-wrap:wrap; gap:8px; margin:8px 0 12px; } .tl-chip { font-family:inherit; font-size:12px; font-weight:600; border:1px solid #e2e8f0; background:#fff; color:#475569; border-radius:999px; padding:6px 12px; cursor:pointer; } .tl-chip.on { background:#1d4ed8; border-color:#1d4ed8; color:#fff; } .tl-chip.rojo { color:#b91c1c; border-color:#fecaca; background:#fff5f5; } .tl-chip.rojo.on { background:#dc2626; border-color:#dc2626; color:#fff; } .tl-lista { max-height:520px; overflow:auto; } #table-cuentas { table-layout:fixed; font-size:12px; min-width:0; } #table-cuentas th, #table-cuentas td { padding:7px 6px; white-space:normal; overflow-wrap:anywhere; } #table-cuentas th:nth-child(1) { width:27%; } #table-cuentas th:nth-child(2) { width:11%; } #table-cuentas th:nth-child(3) { width:25%; } #table-cuentas th:nth-child(4) { width:9%; } #table-cuentas th:nth-child(5) { width:10%; } #table-cuentas th:nth-child(6), #table-cuentas th:nth-child(7) { width:9%; } #table-cuentas td { vertical-align:top; } #table-cuentas td.sub { color:#64748b; } #table-cuentas tr.rojo td:first-child { box-shadow: inset 3px 0 0 #dc2626; } .conv-click { cursor:pointer; } .conv-click:hover { box-shadow:0 4px 14px rgba(29,78,216,.18); } #table-conversion { font-size:12px; min-width:0; } #table-conversion th { white-space:normal; line-height:1.2; padding:7px 5px; vertical-align:bottom; } #table-conversion td { padding:6px 5px; } .tc-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); gap:14px; margin-top:6px; } .tc-card { border:1px solid #e2e8f0; border-radius:12px; padding:14px 14px 12px; background:#fff; } .tc-top { display:flex; justify-content:space-between; align-items:flex-start; gap:8px; } .tc-name { font-size:14px; font-weight:700; color:#0f172a; line-height:1.25; } .tc-meta { font-size:11.5px; color:#64748b; margin:3px 0 8px; } .tc-bar { display:flex; height:8px; border-radius:6px; overflow:hidden; background:#e2e8f0; } .tc-leg { display:flex; flex-wrap:wrap; gap:4px 12px; font-size:11px; margin:5px 0 10px; color:#475569; } .tc-leg i { display:inline-block; width:8px; height:8px; border-radius:2px; margin-right:4px; } .tc-box { display:grid; grid-template-columns:repeat(4,1fr); gap:6px; margin-bottom:10px; } .tc-box div { background:#f1f5f9; border-radius:8px; padding:7px 4px; text-align:center; } .tc-box b { display:block; font-size:19px; color:#0f172a; line-height:1.1; } .tc-box span { font-size:10px; color:#64748b; } .tc-box .r b { color:#b91c1c; } .tc-box .g b { color:#15803d; } .tc-tab { width:100%; border-collapse:collapse; font-size:12px; } .tc-tab th { font-weight:600; color:#64748b; text-align:right; padding:3px 4px; border-bottom:1px solid #e2e8f0; font-size:11px; } .tc-tab th:first-child, .tc-tab td:first-child { text-align:left; } .tc-tab td { padding:4px; text-align:right; border-bottom:1px solid #f1f5f9; } .tc-tab td.r { color:#b91c1c; font-weight:700; } .tc-nota { font-size:11.5px; color:#64748b; margin-top:8px; } .tc-vacio { grid-column:1/-1; text-align:center; color:#64748b; padding:26px; } .tc-det { margin-top:8px; } .tc-det summary { cursor:pointer; font-size:12px; font-weight:600; color:#1d4ed8; } .tc-lista { margin-top:6px; max-height:220px; overflow:auto; } .tc-nombres { table-layout:fixed; } .tc-nombres td:nth-child(1) { width:48%; overflow-wrap:anywhere; } .tc-nombres td:nth-child(2) { width:17%; } .tc-nombres td:nth-child(3) { width:35%; } .tc-nombres td { text-align:left; font-size:11.5px; vertical-align:top; } .tc-nombres tr.rojo td:first-child { box-shadow:inset 3px 0 0 #dc2626; color:#b91c1c; font-weight:600; } .tc-nombres tr.rojo td:last-child { color:#b91c1c; } .tl-tabs { display:flex; gap:8px; margin:0 0 18px; border-bottom:2px solid #e2e8f0; } .tl-tab { font-family:inherit; font-size:13px; font-weight:700; text-transform:uppercase; letter-spacing:.4px; color:#64748b; background:none; border:0; border-bottom:3px solid transparent; margin-bottom:-2px; padding:10px 16px; cursor:pointer; } .tl-tab:hover { color:#0f172a; } .tl-tab.on { color:#1d4ed8; border-bottom-color:#1d4ed8; } [hidden] { display:none !important; }</style>
+</head>
+<body>
+
+<div id="pin-gate">
+  <div class="pin-box">
+    <h1>AestheticsPro <span>· Ventas</span></h1>
+    <p>Ingresá el PIN para continuar</p>
+    <input type="password" id="pin-input" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" placeholder="••••">
+    <button id="pin-submit">Entrar</button>
+    <div id="pin-error">PIN incorrecto</div>
+  </div>
+</div>
+
+<header>
+  <div class="header-left">
+    <h1>AestheticsPro <span>· Talleres</span></h1>
+    <button type="button" class="history-shortcut-btn" onclick="goBack('index.html')">← Volver</button>
+  </div>
+  <div class="header-right">
+    <span id="updated-at">Cargando…</span>
+  </div>
+</header>
+
+<main>
+  <div id="loading">Cargando datos…</div>
+  <div id="content" class="tl-stack">
+
+    <div class="tl-tabs" role="tablist">
+      <button type="button" class="tl-tab on" id="tab-general" data-pane="pane-general" role="tab">General talleres</button>
+      <button type="button" class="tl-tab" id="tab-detalle" data-pane="pane-detalle" role="tab">Detalle por taller</button>
+    </div>
+
+    <div class="tl-stack" id="pane-detalle" hidden>
+    <!-- 0. Un cuadrito por taller, con filtros de mes y vendedora -->
+    <div class="card" id="card-eventos">
+      <div class="card-header-row">
+        <h2>Talleres por evento</h2>
+        <span class="risk-caption" id="tc-cuenta"></span>
+      </div>
+      <div class="tl-filtros">
+        <label>Mes <select id="tc-mes" class="card-filter-select"></select></label>
+        <label>Vendedora <select id="tc-vend" class="card-filter-select"></select></label>
+        <button type="button" id="tc-limpiar" class="tl-limpiar">Ver todos</button>
+        <span class="risk-caption" id="tc-txt"></span>
+      </div>
+      <div class="tc-grid" id="tc-grid"></div>
+      <div class="risk-caption" id="tc-pie" style="margin-top:10px"></div>
+    </div>
+    </div>
+
+    <div class="tl-stack" id="pane-general">
+    <!-- 1. Eventos y asistentes por mes -->
+    <div class="tl-filtro">
+      <label for="talleres-tipo">Mostrar</label>
+      <select id="talleres-tipo" class="card-filter-select">
+        <option value="todos">Todos los eventos</option>
+        <option value="Organizado">Organizados por Aesthetics Pro</option>
+        <option value="Invitados">Participación como invitados</option>
+      </select>
+    </div>
+
+    <div class="kpi-grid">
+      <div class="kpi">
+        <label>Eventos 2026</label>
+        <div class="val" id="kpi-eventos">—</div>
+        <div class="sub" id="kpi-eventos-sub">—</div>
+      </div>
+      <div class="kpi green">
+        <label>Asistentes confirmados</label>
+        <div class="val" id="kpi-asistentes">—</div>
+        <div class="sub">Solo asistencia confirmada</div>
+      </div>
+      <div class="kpi">
+        <label>Mediana por evento</label>
+        <div class="val" id="kpi-promedio">—</div>
+        <div class="sub" id="kpi-promedio-sub">—</div>
+      </div>
+      <div class="kpi red">
+        <label>Inscritos sin registro</label>
+        <div class="val" id="kpi-sinregistro">—</div>
+        <div class="sub">Sin lista de asistencia: no se suman</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Eventos y asistentes por mes</h2>
+      <div class="risk-caption">Barra oscura: asistentes confirmados. Barra clara: inscritos que no tienen lista de asistencia. No incluye al público general de los congresos.</div>
+      <div class="chart-wrap tl-chart"><canvas id="chart-talleres-mes"></canvas></div>
+    </div>
+
+    <!-- 2. Conversion: que pasó con los asistentes -->
+    <div class="card" id="card-conversion" style="display:none">
+      <h2>¿Convirtieron y siguieron comprando?</h2>
+      <div class="risk-caption" id="conv-caption"></div>
+      <div class="tl-filtros">
+        <label>Vendedora <select id="cf-vend" class="card-filter-select"></select></label>
+        <label>Producto <select id="cf-prod" class="card-filter-select"></select></label>
+        <label>Tipo de evento <select id="cf-tipo" class="card-filter-select"></select></label>
+        <label>Mes <select id="cf-mes" class="card-filter-select"></select></label>
+        <button type="button" id="cf-limpiar" class="tl-limpiar">Limpiar filtros</button>
+        <span class="risk-caption" id="conv-filtro-txt"></span>
+      </div>
+      <div class="kpi-grid" id="conv-kpis">
+        <div class="kpi green"><label>Nuevos que compraron</label><div class="val" id="conv-nuevos">—</div><div class="sub" id="conv-nuevos-sub">—</div></div>
+        <div class="kpi"><label>Ya clientes: compraron más</label><div class="val" id="conv-mas">—</div><div class="sub" id="conv-mas-sub">—</div></div>
+        <div class="kpi"><label>Ya clientes: igual o menos</label><div class="val" id="conv-igual">—</div><div class="sub" id="conv-igual-sub">—</div></div>
+        <div class="kpi red tl-rojo-card"><label>⚑ NO volvieron a comprar</label><div class="val" id="conv-rojo">—</div><div class="sub" id="conv-rojo-sub">—</div></div>
+      </div>
+      <div class="chart-wrap tl-chart"><canvas id="chart-conversion"></canvas></div>
+      <div class="tl-scroll">
+        <table id="table-conversion" class="tl-table">
+          <thead>
+            <tr><th>Mes</th><th class="num">Asis&shy;tentes</th><th class="num" title="Cuentas distintas con RUT">Cuentas con RUT</th><th class="num" title="Nuevos que compraron">Nuevos compraron</th><th class="num" title="Ya clientes que compraron más que antes">Ya clientes: más</th><th class="num" title="Ya clientes que compraron igual o menos que antes">Ya clientes: igual o menos</th><th class="num tl-rojo-th" title="Ya clientes que no volvieron a comprar">⚑ NO volvieron</th><th class="num" title="No tenían ni tienen facturas">Sin compra aún</th><th class="num" title="Asistentes sin RUT en la lista">Sin RUT</th><th class="num" title="Nuevos que compraron, sobre los asistentes que no eran clientes">% nuevos que compraron</th><th class="num tl-rojo-th" title="Ya clientes que no volvieron a comprar, sobre todos los que ya eran clientes">⚑ % clientes que NO volvieron</th></tr>
+          </thead>
+          <tbody id="tbody-conversion"></tbody>
+          <tfoot id="tfoot-conversion"></tfoot>
+        </table>
+      </div>
+      <div class="risk-caption" id="conv-pie" style="margin-top:8px"></div>
+
+      <h2 style="margin-top:22px">Cuentas</h2>
+      <div class="risk-caption">Cada cuenta una sola vez, con su primer taller entre los filtros elegidos. Tocá una tarjeta de arriba o un botón para cambiar de grupo.</div>
+      <div class="tl-chips" id="cuentas-chips"></div>
+      <div class="tl-scroll tl-lista">
+        <table id="table-cuentas" class="tl-table">
+          <thead>
+            <tr><th>Cuenta</th><th>Vendedora</th><th>Taller</th><th>Fecha</th><th>Última compra antes</th><th class="num" title="Compras netas en los días previos al taller">Compras antes</th><th class="num" title="Compras netas desde el taller">Compras después</th></tr>
+          </thead>
+          <tbody id="tbody-cuentas"></tbody>
+        </table>
+      </div>
+      <div class="risk-caption" id="cuentas-pie" style="margin-top:8px"></div>
+    </div>
+
+    <div class="tl-row">
+      <div class="card">
+        <div class="card-header-row">
+          <h2>Detalle por evento</h2>
+          <span class="risk-caption" id="talleres-cuenta"></span>
+        </div>
+        <table id="table-talleres-evento" class="tl-table">
+          <thead>
+            <tr><th>Evento</th><th>Fecha</th><th>Tipo</th><th>Producto</th><th class="num">Asistentes confirmados</th><th class="num">Inscritos sin registro</th></tr>
+          </thead>
+          <tbody id="tbody-talleres-evento"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card" id="card-talleres-notas">
+      <h2>Notas</h2>
+      <ul class="tl-notes" id="talleres-notas"></ul>
+    </div>
+    </div><!-- #pane-general -->
+
+  </div><!-- #content -->
+</main>
+
+<script src="assets/pin-gate.js?v=20261201a"></script>
+<script src="assets/talleres.js?v=20261201a"></script>
+</body>
+</html>

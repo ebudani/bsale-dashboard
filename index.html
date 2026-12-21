@@ -28,6 +28,7 @@
     <button type="button" class="filter-select" onclick="location.href = 'altas.html' + (selectedVendor !== 'all' ? '?vendedor=' + encodeURIComponent(selectedVendor) : '')">Altas y cotizaciones</button>
     <button type="button" class="filter-select" onclick="location.href = 'objetivos-historico.html'">Histórico Objetivos</button>
     <button type="button" class="filter-select" onclick="location.href = 'info-bsale.html' + (selectedVendor !== 'all' ? '?vendedor=' + encodeURIComponent(selectedVendor) : '')">Info Bsale</button>
+    <button type="button" class="filter-select" onclick="location.href = 'talleres.html'">Talleres</button>
     <div class="filter-group" id="vendor-filter-group">
       <span class="filter-label">Vendedor</span>
       <select id="vendor-select" class="filter-select" onchange="selectVendor(this.value)"></select>

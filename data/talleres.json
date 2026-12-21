@@ -1,0 +1,397 @@
+{
+ "updated_at": "2026-12-21T13:30:25+00:00",
+ "fuente": "Talleres consolidados Eugenia 2026 - asistentes (Drive, corte 15-12-2026)",
+ "corte": "2026-12-15",
+ "eventos": [
+  {
+   "id": "taller-karla-acu-a-enero",
+   "nombre": "Taller Karla Acuña enero",
+   "fecha": "2026-01-14",
+   "tipo": "Organizado",
+   "producto": "Long Lasting",
+   "asistentes": 0,
+   "estado_asistentes": "confirmados",
+   "sin_registro": 0
+  },
+  {
+   "id": "taller-dra-mar-a-jos-castro",
+   "nombre": "Taller Dra. María José Castro",
+   "fecha": "2026-01-15",
+   "tipo": "Organizado",
+   "producto": "Teoxane y Long Lasting",
+   "asistentes": 7,
+   "estado_asistentes": "confirmados",
+   "sin_registro": 0
+  },
+  {
+   "id": "taller-30-01-2026",
+   "nombre": "Taller 30-01-2026",
+   "fecha": "2026-01-30",
+   "tipo": "Organizado",
+   "producto": "Por confirmar",
+   "asistentes": 0,
+   "estado_asistentes": "confirmados",
+   "sin_registro": 0
+  },
+  {
+   "id": "workshop-vi-a-del-mar-kata-cisternas",
+   "nombre": "Workshop Viña del Mar Kata Cisternas",
+   "fecha": "2026-03-11",
+   "tipo": "Organizado",
+   "producto": "Long Lasting",
+   "asistentes": 5,
+   "estado_asistentes": "confirmados",
+   "sin_registro": 0
+  },
+  {
+   "id": "workshops-dr-mattatal-20-03-am-y-pm",
+   "nombre": "Workshops Dr. Mattatal 20-03 (AM y PM)",
+   "fecha": "2026-03-20",
+   "tipo": "Organizado",
+   "producto": "Teoxane",
+   "asistentes": 15,
+   "estado_asistentes": "confirmados",
+   "sin_registro": 0
+  },
+  {
+   "id": "workshop-dra-llorente-21-03",
+   "nombre": "Workshop Dra. Llorente 21-03",
+   "fecha": "2026-03-21",
+   "tipo": "Organizado",
+   "producto": "Teoxane",
+   "asistentes": 8,
+   "estado_asistentes": "confirmados",
+   "sin_registro": 0
+  },
+  {
+   "id": "webinar-long-lasting-cl-nica-mares",
+   "nombre": "Webinar Long Lasting Clínica Mares",
+   "fecha": "2026-03-23",
+   "tipo": "Organizado",
+   "producto": "Long Lasting",
+   "asistentes": 4,
+   "estado_asistentes": "confirmados",
+   "sin_registro": 0
+  },
+  {
+   "id": "congreso-m-naco",
+   "nombre": "Congreso Mónaco",
+   "fecha": "2026-03-26",
+   "tipo": "Invitados",
+   "producto": "Teoxane",
+   "asistentes": null,
+   "estado_asistentes": "no_aplica",
+   "sin_registro": 0
+  },
+  {
+   "id": "workshop-dr-villalobos-30-03",
+   "nombre": "Workshop Dr. Villalobos 30-03",
+   "fecha": "2026-03-30",
+   "tipo": "Organizado",
+   "producto": "Teoxane",
+   "asistentes": 8,
+   "estado_asistentes": "confirmados",
+   "sin_registro": 0
+  },
+  {
+   "id": "talleres-dr-mattatal-valdivia-am-y-pm",
+   "nombre": "Talleres Dr. Mattatal Valdivia (AM y PM)",
+   "fecha": "2026-04-10",
+   "tipo": "Organizado",
+   "producto": "Teoxane",
+   "asistentes": 15,
+   "estado_asistentes": "confirmados",
+   "sin_registro": 0
+  },
+  {
+   "id": "baas-argentina-becas",
+   "nombre": "BAAS Argentina (becas)",
+   "fecha": "2026-04-15",
+   "tipo": "Invitados",
+   "producto": "Por confirmar",
+   "asistentes": null,
+   "estado_asistentes": "no_aplica",
+   "sin_registro": 0
+  },
+  {
+   "id": "expodent-2026-stand",
+   "nombre": "Expodent 2026 (stand)",
+   "fecha": "2026-04-17",
+   "tipo": "Invitados",
+   "producto": "Teoxane y Long Lasting",
+   "asistentes": null,
+   "estado_asistentes": "no_aplica",
+   "sin_registro": 0
+  },
+  {
+   "id": "taller-dra-estefani-tosso",
+   "nombre": "Taller Dra. Estefani Tosso",
+   "fecha": "2026-04-25",
+   "tipo": "Organizado",
+   "producto": "Long Lasting",
+   "asistentes": 0,
+   "estado_asistentes": "confirmados",
+   "sin_registro": 0
+  },
+  {
+   "id": "taller-karla-acu-a-abril",
+   "nombre": "Taller Karla Acuña abril",
+   "fecha": "2026-04-28",
+   "tipo": "Organizado",
+   "producto": "Long Lasting",
+   "asistentes": 0,
+   "estado_asistentes": "confirmados",
+   "sin_registro": 0
+  },
+  {
+   "id": "congreso-soemaf-2026",
+   "nombre": "Congreso SOEMAF 2026",
+   "fecha": "2026-05-15",
+   "tipo": "Invitados",
+   "producto": "Teoxane y Long Lasting",
+   "asistentes": null,
+   "estado_asistentes": "no_aplica",
+   "sin_registro": 0
+  },
+  {
+   "id": "diplomado-dpp-karla-acu-a",
+   "nombre": "Diplomado DPP Karla Acuña",
+   "fecha": "2026-05-15",
+   "tipo": "Invitados",
+   "producto": "Teoxane",
+   "asistentes": 13,
+   "estado_asistentes": "confirmados",
+   "sin_registro": 0
+  },
+  {
+   "id": "workshop-florencia-duarte-y-jimena-llorente-am-y-pm",
+   "nombre": "Workshop Florencia Duarte y Jimena Llorente (AM y PM)",
+   "fecha": "2026-05-15",
+   "tipo": "Organizado",
+   "producto": "Teoxane",
+   "asistentes": 20,
+   "estado_asistentes": "confirmados",
+   "sin_registro": 0
+  },
+  {
+   "id": "train-the-trainer-espa-a",
+   "nombre": "Train the trainer España",
+   "fecha": "2026-05-18",
+   "tipo": "Invitados",
+   "producto": "Teoxane",
+   "asistentes": null,
+   "estado_asistentes": "no_aplica",
+   "sin_registro": 0
+  },
+  {
+   "id": "taller-dra-llorente-cl-nica-gaete",
+   "nombre": "Taller Dra. Llorente Clínica Gaete",
+   "fecha": "2026-05-23",
+   "tipo": "Organizado",
+   "producto": "Teoxane",
+   "asistentes": 0,
+   "estado_asistentes": "confirmados",
+   "sin_registro": 0
+  },
+  {
+   "id": "taller-karla-acu-a-mayo",
+   "nombre": "Taller Karla Acuña mayo",
+   "fecha": "2026-05-27",
+   "tipo": "Organizado",
+   "producto": "Long Lasting",
+   "asistentes": 0,
+   "estado_asistentes": "confirmados",
+   "sin_registro": 0
+  },
+  {
+   "id": "taller-long-lasting-yarelli-p-rez",
+   "nombre": "Taller Long Lasting Yarelli Pérez",
+   "fecha": "2026-05-28",
+   "tipo": "Organizado",
+   "producto": "Long Lasting",
+   "asistentes": 6,
+   "estado_asistentes": "confirmados",
+   "sin_registro": 0
+  },
+  {
+   "id": "taller-dra-llorente-junio",
+   "nombre": "Taller Dra. Llorente junio",
+   "fecha": "2026-06-06",
+   "tipo": "Organizado",
+   "producto": "Long Lasting",
+   "asistentes": 12,
+   "estado_asistentes": "confirmados",
+   "sin_registro": 1
+  },
+  {
+   "id": "workshop-concepci-n-dr-villalobos-am-y-pm",
+   "nombre": "Workshop Concepción Dr. Villalobos (AM y PM)",
+   "fecha": "2026-06-26",
+   "tipo": "Organizado",
+   "producto": "Teoxane",
+   "asistentes": 15,
+   "estado_asistentes": "confirmados",
+   "sin_registro": 0
+  },
+  {
+   "id": "workshop-antofagasta-dr-mattatal-am-y-pm",
+   "nombre": "Workshop Antofagasta Dr. Mattatal (AM y PM)",
+   "fecha": "2026-07-03",
+   "tipo": "Organizado",
+   "producto": "Teoxane",
+   "asistentes": 17,
+   "estado_asistentes": "confirmados",
+   "sin_registro": 0
+  },
+  {
+   "id": "taller-karla-acu-a-julio",
+   "nombre": "Taller Karla Acuña julio",
+   "fecha": "2026-07-28",
+   "tipo": "Organizado",
+   "producto": "Long Lasting",
+   "asistentes": 0,
+   "estado_asistentes": "confirmados",
+   "sin_registro": 0
+  },
+  {
+   "id": "workshop-dra-llorente-01-08",
+   "nombre": "Workshop Dra. Llorente 01-08",
+   "fecha": "2026-08-01",
+   "tipo": "Organizado",
+   "producto": "Teoxane y Long Lasting",
+   "asistentes": 12,
+   "estado_asistentes": "confirmados",
+   "sin_registro": 0
+  },
+  {
+   "id": "introducci-n-al-diplomado-de-est-tica-uvm",
+   "nombre": "Introducción al diplomado de estética UVM",
+   "fecha": "2026-08-06",
+   "tipo": "Invitados",
+   "producto": "Por confirmar",
+   "asistentes": 0,
+   "estado_asistentes": "confirmados",
+   "sin_registro": 0
+  },
+  {
+   "id": "jornada-dra-maugeri",
+   "nombre": "Jornada Dra. Maugeri",
+   "fecha": "2026-08-28",
+   "tipo": "Organizado",
+   "producto": "Long Lasting",
+   "asistentes": 5,
+   "estado_asistentes": "confirmados",
+   "sin_registro": 0
+  },
+  {
+   "id": "summit-teoxane-2026",
+   "nombre": "Summit Teoxane 2026",
+   "fecha": "2026-09-02",
+   "tipo": "Organizado",
+   "producto": "Teoxane",
+   "asistentes": 245,
+   "estado_asistentes": "confirmados",
+   "sin_registro": 0
+  },
+  {
+   "id": "workshops-dra-paula-rosso-am-y-pm",
+   "nombre": "Workshops Dra. Paula Rosso (AM y PM)",
+   "fecha": "2026-09-04",
+   "tipo": "Organizado",
+   "producto": "Teoxane",
+   "asistentes": 27,
+   "estado_asistentes": "confirmados",
+   "sin_registro": 11
+  },
+  {
+   "id": "taller-long-lasting-jimena-llorente",
+   "nombre": "Taller Long Lasting Jimena Llorente",
+   "fecha": "2026-09-26",
+   "tipo": "Organizado",
+   "producto": "Long Lasting",
+   "asistentes": 0,
+   "estado_asistentes": "confirmados",
+   "sin_registro": 4
+  },
+  {
+   "id": "workshop-10-10-2026",
+   "nombre": "Workshop 10-10-2026",
+   "fecha": "2026-10-10",
+   "tipo": "Organizado",
+   "producto": "Teoxane y Long Lasting",
+   "asistentes": 10,
+   "estado_asistentes": "confirmados",
+   "sin_registro": 0
+  },
+  {
+   "id": "viaje-medell-n-long-lasting-dra-karla-acu-a",
+   "nombre": "Viaje Medellín Long Lasting (Dra. Karla Acuña)",
+   "fecha": "2026-10-28",
+   "tipo": "Invitados",
+   "producto": "Long Lasting",
+   "asistentes": null,
+   "estado_asistentes": "no_aplica",
+   "sin_registro": 0
+  },
+  {
+   "id": "workshop-karla-acu-a",
+   "nombre": "Workshop Karla Acuña",
+   "fecha": "2026-11-04",
+   "tipo": "Organizado",
+   "producto": "Long Lasting",
+   "asistentes": 0,
+   "estado_asistentes": "confirmados",
+   "sin_registro": 14
+  },
+  {
+   "id": "workshop-robert-mattatal",
+   "nombre": "Workshop Robert Mattatal",
+   "fecha": "2026-11-11",
+   "tipo": "Organizado",
+   "producto": "Teoxane",
+   "asistentes": 0,
+   "estado_asistentes": "confirmados",
+   "sin_registro": 15
+  },
+  {
+   "id": "soemaf-noviembre-stand",
+   "nombre": "SOEMAF noviembre (stand)",
+   "fecha": "2026-11-14",
+   "tipo": "Invitados",
+   "producto": "Long Lasting",
+   "asistentes": null,
+   "estado_asistentes": "no_aplica",
+   "sin_registro": 0
+  },
+  {
+   "id": "workshop-dr-villalobos-temuco-am-y-pm",
+   "nombre": "Workshop Dr. Villalobos Temuco (AM y PM)",
+   "fecha": "2026-11-20",
+   "tipo": "Organizado",
+   "producto": "Teoxane",
+   "asistentes": 18,
+   "estado_asistentes": "confirmados",
+   "sin_registro": 0
+  },
+  {
+   "id": "webinar-dra-llorente-21-11-online-sin-asistentes-presenciales",
+   "nombre": "Webinar Dra. Llorente 21-11 (online, sin asistentes presenciales)",
+   "fecha": "2026-11-21",
+   "tipo": "Organizado",
+   "producto": "Por confirmar",
+   "asistentes": null,
+   "estado_asistentes": "pendiente",
+   "sin_registro": 0
+  },
+  {
+   "id": "workshop-dra-maugeri-27-11",
+   "nombre": "Workshop Dra. Maugeri 27-11",
+   "fecha": "2026-11-27",
+   "tipo": "Organizado",
+   "producto": "Long Lasting",
+   "asistentes": 3,
+   "estado_asistentes": "confirmados",
+   "sin_registro": 0
+  }
+ ]
+}
