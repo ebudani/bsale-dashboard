@@ -228,31 +228,40 @@ function pintarConversion() {
   document.getElementById('conv-rojo-sub').textContent = `de ${fmtInt(clientes)} que ya eran clientes · ${fmtInt(anual.rojo_activos)} compraban en los 90 días previos`;
 
   if (chartConv) chartConv.destroy();
-  const cats = CAT_ORDEN.filter(k => k !== 'muy_reciente');
+  // Barras horizontales de 100 %: una por mes, para comparar la conversion sin que un mes grande (septiembre) aplaste a los chicos.
+  // La base de cada barra son las cuentas con RUT del mes (los asistentes sin RUT no se pueden medir y quedan afuera).
+  const cats = ['nuevo_compro', 'cliente_mas', 'cliente_igual', 'cliente_no_volvio', 'nuevo_sin_compra'];
+  const cuenta = (m, k) => (k === 'nuevo_sin_compra' ? m.cat.nuevo_sin_compra + m.cat.muy_reciente : m.cat[k]);
+  const baseDe = m => cats.reduce((t, k) => t + cuenta(m, k), 0);
+  const pctDe = (m, k) => (baseDe(m) ? 100 * cuenta(m, k) / baseDe(m) : 0);
+  // alto segun la cantidad de meses (una fila por mes), para que se lea cada etiqueta
+  document.getElementById('chart-conversion').parentElement.style.height = Math.max(200, meses.length * 44 + 90) + 'px';
   chartConv = new Chart(document.getElementById('chart-conversion'), {
     type: 'bar',
     data: {
-      labels: meses.map(m => monthLabel(m.mes) + (m.ventana_completa ? '' : '*')),
-      datasets: cats.map(k => ({ label: CAT_LABEL[k], data: meses.map(m => m.cat[k]), backgroundColor: CAT_COLOR[k], stack: 'c', maxBarThickness: 44 })),
+      labels: meses.map(m => [monthLabel(m.mes) + (m.ventana_completa ? '' : '*'), `${fmtInt(baseDe(m))} cuentas`]),
+      datasets: cats.map(k => ({ label: CAT_LABEL[k], data: meses.map(m => pctDe(m, k)), backgroundColor: CAT_COLOR[k], stack: 'c', maxBarThickness: 30 })),
     },
     plugins: [ChartDataLabels],
     options: {
-      responsive: true, maintainAspectRatio: false, animation: false,
+      indexAxis: 'y', responsive: true, maintainAspectRatio: false, animation: false,
       plugins: {
         legend: { position: 'top', labels: { boxWidth: 12, font: { size: 11 } } },
         datalabels: {
-          display: ctx => ctx.dataset.data[ctx.dataIndex] >= 3,
-          color: ctx => ['cliente_igual', 'sin_rut', 'nuevo_sin_compra'].includes(cats[ctx.datasetIndex]) ? '#0f172a' : '#fff',
-          font: { size: 10, weight: '700' },
+          display: ctx => ctx.dataset.data[ctx.dataIndex] >= 7,
+          color: ctx => ['cliente_igual', 'nuevo_sin_compra'].includes(cats[ctx.datasetIndex]) ? '#0f172a' : '#fff',
+          font: { size: 11, weight: '700' },
+          formatter: v => Math.round(v) + '%',
         },
-        tooltip: { callbacks: { footer: items => { const m = meses[items[0].dataIndex]; return `Asistentes: ${fmtInt(m.asistentes)} · cuentas con RUT: ${fmtInt(m.cuentas)}`; } } },
+        tooltip: { callbacks: { label: item => { const m = meses[item.dataIndex], k = cats[item.datasetIndex]; return ` ${item.dataset.label}: ${fmtInt(cuenta(m, k))} cuentas (${Math.round(item.parsed.x)}%)`; } } },
       },
       scales: {
-        x: { stacked: true, grid: { display: false }, ticks: { font: { size: 11 } } },
-        y: { stacked: true, beginAtZero: true, grid: { color: '#e2e8f0' }, ticks: { font: { size: 10 }, precision: 0 }, title: { display: true, text: 'Cuentas / personas sin RUT', font: { size: 10 } } },
+        x: { stacked: true, min: 0, max: 100, grid: { color: '#e2e8f0' }, ticks: { font: { size: 10 }, callback: v => v + '%', stepSize: 25 } },
+        y: { stacked: true, grid: { display: false }, ticks: { font: { size: 11 }, color: '#475569', autoSkip: false } },
       },
     },
   });
+  document.getElementById('conv-chart-nota').textContent = 'Cada barra suma el 100 % de las cuentas con RUT de ese mes (debajo del mes, cuántas son). Los asistentes sin RUT no se pueden medir y no entran.';
 
   const celda = (v, extra) => `<td class="num ${extra || ''}">${v > 0 ? fmtInt(v) : '<span class="cero">—</span>'}</td>`;
   const tasas = k => {
