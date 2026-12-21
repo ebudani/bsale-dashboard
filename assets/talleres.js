@@ -162,7 +162,7 @@ const nTalleres = i => { const n = fechasTalleres(i).length; return n || null; }
 const fechasChicas = i => { const f = fechasTalleres(i); return f.length ? f.map((d, k) => { const t = d.slice(8) + '-' + d.slice(5, 7); return k === f.length - 1 ? `<b>${t}</b>` : t; }).join(' · ') : ''; };
 const txtTalleres = i => { const n = nTalleres(i); return n ? `${n} taller${n === 1 ? '' : 'es'}` : '—'; };
 let CHIP = 'cliente_no_volvio';
-let NTALL_FILTRO = '';   // filtro de la lista de cuentas: a cuantos talleres de 2026 fue ('' = todas, '10' = 10 o mas)
+let NTALL_FILTRO = '';   // filtro de la lista de cuentas: a cuantos talleres de 2026 fue ('' = todas, '5' = 5 o mas)
 const CATS0 = () => Object.fromEntries(CAT_ORDEN.map(k => [k, 0]));
 const diasEntre = (a, b) => Math.round((new Date(b) - new Date(a)) / 864e5);
 
@@ -299,7 +299,7 @@ function pintarConversion() {
 }
 
 // Listado de cuentas (una por cuenta, con su primer taller entre los filtros). Solo el nombre de la cuenta: sin RUT ni contactos.
-const GRUPOS = [['cliente_no_volvio', '⚑ NO volvieron a comprar', 'rojo'], ['nuevo_compro', 'Nuevos que compraron', ''], ['cliente_mas', 'Ya clientes: compraron más del 10 %', ''], ['cliente_igual', 'Ya clientes: igual o menos', ''], ['nuevo_sin_compra', 'Sin compra aún', ''], ['muy_reciente', 'Muy reciente', ''], ['sin_rut', 'Sin RUT: no se pueden medir', '']];
+const GRUPOS = [['todas', 'Todas', ''], ['cliente_no_volvio', '⚑ NO volvieron a comprar', 'rojo'], ['nuevo_compro', 'Nuevos que compraron', ''], ['cliente_mas', 'Ya clientes: compraron más del 10 %', ''], ['cliente_igual', 'Ya clientes: igual o menos', ''], ['nuevo_sin_compra', 'Sin compra aún', ''], ['muy_reciente', 'Muy reciente', ''], ['sin_rut', 'Sin RUT: no se pueden medir', '']];
 
 function pintarCuentas(rows) {
   const orden = rows.filter(r => r.i !== null).sort((a, b) => a.f.localeCompare(b.f));
@@ -311,20 +311,20 @@ function pintarCuentas(rows) {
   }
   // asistentes sin RUT (no se pueden cruzar con Bsale): una fila por persona
   const sinRut = rows.filter(r => r.i === null).map(r => ({ ...r, otros: 0 }));
-  // filtro "Talleres en 2026": 1, 2, 3 ... 9 y 10 o mas (cuenta todos los talleres del año de la cuenta, no solo los filtrados)
-  const bucket = i => String(Math.min(10, nTalleres(i) || 1));
+  // filtro "Talleres por cuenta": 1, 2, 3, 4 y 5+ (cuenta todos los talleres del año de la cuenta, no solo los filtrados)
+  const bucket = i => String(Math.min(5, nTalleres(i) || 1));
   const conRut = [...cuentas.values()], cantPor = {};
   conRut.forEach(x => { const b = bucket(x.i); cantPor[b] = (cantPor[b] || 0) + 1; });
   const selN = document.getElementById('cf-ntall');
-  selN.innerHTML = '<option value="">Todas</option>' + Array.from({ length: 10 }, (_, k) => k + 1).map(k => `<option value="${k}">${k === 1 ? '1 taller' : k === 10 ? '10 o más' : k + ' talleres'} (${fmtInt(cantPor[k] || 0)})</option>`).join('');
+  selN.innerHTML = '<option value="">Todas</option>' + Array.from({ length: 5 }, (_, k) => k + 1).map(k => `<option value="${k}">${k === 1 ? '1 taller' : k === 5 ? '5+' : k + ' talleres'} (${fmtInt(cantPor[k] || 0)})</option>`).join('');
   selN.value = NTALL_FILTRO;
   selN.onchange = () => { NTALL_FILTRO = selN.value; pintarCuentas(rows); };
   const lista = NTALL_FILTRO ? conRut.filter(x => bucket(x.i) === NTALL_FILTRO) : [...conRut, ...sinRut];
-  const cuenta = k => lista.filter(x => x.c === k).length;
+  const cuenta = k => (k === 'todas' ? lista.length : lista.filter(x => x.c === k).length);
   const chips = document.getElementById('cuentas-chips');
   chips.innerHTML = GRUPOS.filter(([k]) => k !== 'muy_reciente' || cuenta(k)).map(([k, txt, cls]) => `<button type="button" class="tl-chip ${cls} ${CHIP === k ? 'on' : ''}" data-k="${k}">${txt} (${fmtInt(cuenta(k))})</button>`).join('');
   chips.querySelectorAll('button').forEach(b => { b.onclick = () => { CHIP = b.dataset.k; pintarCuentas(rows); }; });
-  const grupo = lista.filter(x => x.c === CHIP).sort((a, b) => CHIP === 'sin_rut' ? a.f.localeCompare(b.f) || String(a.n || '~').localeCompare(String(b.n || '~'), 'es') : (CHIP === 'cliente_no_volvio' ? b.na - a.na : b.nd - a.nd) || a.f.localeCompare(b.f));
+  const grupo = lista.filter(x => CHIP === 'todas' || x.c === CHIP).sort((a, b) => CHIP === 'todas' ? ((a.i === null) - (b.i === null)) || ((b.nd || 0) - (a.nd || 0)) || a.f.localeCompare(b.f) : CHIP === 'sin_rut' ? a.f.localeCompare(b.f) || String(a.n || '~').localeCompare(String(b.n || '~'), 'es') : (CHIP === 'cliente_no_volvio' ? b.na - a.na : b.nd - a.nd) || a.f.localeCompare(b.f));
   const peso = v => '$' + fmtInt(v);
   document.getElementById('tbody-cuentas').innerHTML = grupo.length ? grupo.map(x => `<tr class="${x.c === 'cliente_no_volvio' ? 'rojo' : ''}">
     <td><strong>${x.n ? esc(x.n) : '<span class="cero">Sin nombre (no hay lista de asistentes)</span>'}</strong>${x.pf ? ' <small class="cero">· no es cliente</small>' : ''}${x.i === null && x.n ? ' <small class="cero">· sin RUT</small>' : ''}</td>

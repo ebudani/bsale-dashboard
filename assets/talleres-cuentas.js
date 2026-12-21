@@ -1,7 +1,7 @@
 // Detalle de cuentas de Talleres (talleres-cuentas.html): se abre desde los cuadros de conversion de talleres.html.
 // Usa data/talleres_conversion.json (una fila por cuenta y taller, sin RUT ni contacto).
 const MESES = ['Ene','Feb','Mar','Abr','May','Jun','Jul','Ago','Sep','Oct','Nov','Dic'];
-const CAT_LABEL = { cliente_no_volvio: '⚑ NO volvieron a comprar', nuevo_compro: 'Nuevos que compraron', cliente_mas: 'Ya clientes: compraron más del 10 %',
+const CAT_LABEL = { todas: 'Todas', cliente_no_volvio: '⚑ NO volvieron a comprar', nuevo_compro: 'Nuevos que compraron', cliente_mas: 'Ya clientes: compraron más del 10 %',
   cliente_igual: 'Ya clientes: igual o menos', nuevo_sin_compra: 'Sin compra aún', muy_reciente: 'Muy reciente', sin_rut: 'Sin RUT: no se pueden medir' };
 const GRUPOS = Object.keys(CAT_LABEL);
 const VENDEDORAS = ['Cindy Monsalves', 'Daisy Ponce', 'Monica Urrutia', 'Francisca Salinas'];
@@ -38,9 +38,9 @@ function cuentasDe(rows) {
 const nombre = r => r.n || (r.i === null ? 'Sin nombre (no hay lista de asistentes)' : 'Sin nombre');
 const vendedora = r => (VENDEDORAS.includes(r.v) || r.v === 'Sin asignar') ? r.v : '—';
 
-// filtro "Talleres por cuenta": 1, 2, ... 9 o 10 o mas (cuenta todos los talleres del año de la cuenta); sin RUT no se puede saber
-const bucketNT = i => (i === null ? null : String(Math.min(10, nTalleres(i) || 1)));
-const txtNT = n => (n === '1' ? '1 taller' : n === '10' ? '10 talleres o más' : n + ' talleres');
+// filtro "Talleres por cuenta": 1, 2, 3, 4 o 5+ (cuenta todos los talleres del año de la cuenta); sin RUT no se puede saber
+const bucketNT = i => (i === null ? null : String(Math.min(5, nTalleres(i) || 1)));
+const txtNT = n => (n === '1' ? '1 taller' : n === '5' ? '5+ talleres' : n + ' talleres');
 function base() {
   return CONV.filas.filter(r => (!estado.v || r.v === estado.v) && (!estado.pr || r.pr === estado.pr) && (!estado.t || r.t === estado.t) && (!estado.mes || r.f.slice(0, 7) === estado.mes) && (!estado.nt || bucketNT(r.i) === estado.nt));
 }
@@ -53,7 +53,7 @@ const ORDEN = {
 
 function visibles() {
   const q = sinTildes(estado.texto.trim());
-  return cuentasDe(base()).filter(x => x.c === estado.g && (!q || sinTildes(nombre(x)).includes(q) || sinTildes(vendedora(x)).includes(q) || sinTildes(x.e || '').includes(q)))
+  return cuentasDe(base()).filter(x => (estado.g === 'todas' || x.c === estado.g) && (!q || sinTildes(nombre(x)).includes(q) || sinTildes(vendedora(x)).includes(q) || sinTildes(x.e || '').includes(q)))
     .sort((a, b) => ORDEN[estado.orden](a, b) * estado.dir || a.f.localeCompare(b.f));
 }
 
@@ -68,7 +68,7 @@ function titulo() {
 function pintar() {
   const lista = cuentasDe(base()), filas = visibles();
   // el selector de grupo muestra cuantas cuentas hay en cada uno con los filtros elegidos
-  $('f-grupo').innerHTML = GRUPOS.filter(g => g !== 'muy_reciente' || lista.some(x => x.c === g)).map(g => `<option value="${g}">${CAT_LABEL[g]} (${lista.filter(x => x.c === g).length})</option>`).join('');
+  $('f-grupo').innerHTML = GRUPOS.filter(g => g !== 'muy_reciente' || lista.some(x => x.c === g)).map(g => `<option value="${g}">${CAT_LABEL[g]} (${g === 'todas' ? lista.length : lista.filter(x => x.c === g).length})</option>`).join('');
   $('f-grupo').value = estado.g;
   $('titulo').textContent = titulo();
   const t = $('t-cta');
@@ -138,7 +138,7 @@ async function cargar() {
   opciones($('f-prod'), uniq(r => r.pr).sort().map(v => [v, v]), 'Todos');
   opciones($('f-tipo'), [['Organizado', 'Organizados por Aesthetics Pro'], ['Invitados', 'Participación como invitados']], 'Todos');
   opciones($('f-mes'), uniq(r => r.f.slice(0, 7)).sort().map(k => [k, monthLong(k)]), 'Todos los meses');
-  opciones($('f-nt'), Array.from({ length: 10 }, (_, k) => [String(k + 1), k === 0 ? '1 taller' : k === 9 ? '10 o más' : `${k + 1} talleres`]), 'Todas');
+  opciones($('f-nt'), Array.from({ length: 5 }, (_, k) => [String(k + 1), k === 0 ? '1 taller' : k === 4 ? '5+' : `${k + 1} talleres`]), 'Todas');
   const p = new URLSearchParams(location.search);
   if (GRUPOS.includes(p.get('g'))) estado.g = p.get('g');
   ['v', 'pr', 't', 'mes', 'nt'].forEach(k => { estado[k] = p.get(k) || ''; });
