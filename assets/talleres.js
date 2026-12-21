@@ -431,8 +431,9 @@ function pintarCalendario() {
   const hoy = new Date(), mesHoy = hoy.getFullYear() === CAL.anio ? hoy.getMonth() + 1 : 0;
   const grupos = CAL.grupos.filter(x => !g || x.id === g).map(x => ({ ...x, items: x.items.filter(i => !m || i.meses.includes(m)) })).filter(x => x.items.length);
   const th = MESES.map((n, k) => `<th class="${k + 1 === mesHoy ? 'cal-hoy' : ''}">${n}</th>`).join('');
-  const filas = grupos.map(x => `<tr class="cal-grupo"><td colspan="13" style="color:${x.color}">${esc(x.nombre)}</td></tr>` + x.items.map(i =>
-    `<tr><td>${esc(i.nombre)}${i.nota ? `<small>${esc(i.nota)}</small>` : ''}</td>${MESES.map((_, k) => `<td class="${k + 1 === mesHoy ? 'cal-hoy' : ''}">${i.meses.includes(k + 1) ? `<span class="cal-on" title="${esc(i.nombre)} · ${MESES[k]} ${CAL.anio}" style="background:${x.color}"></span>` : ''}</td>`).join('')}</tr>`).join('')).join('');
+  // cada grupo va dentro de un recuadro fino gris: filas "g", la primera "g-ini" y la ultima "g-fin"; entre grupos, una fila separadora
+  const filas = grupos.map((x, gi) => (gi ? '<tr class="cal-sep"><td colspan="13"></td></tr>' : '') + `<tr class="cal-grupo g g-ini${x.items.length ? '' : ' g-fin'}"><td colspan="13" style="color:${x.color}">${esc(x.nombre)}</td></tr>` + x.items.map((i, ii) =>
+    `<tr class="g${ii === x.items.length - 1 ? ' g-fin' : ''}"><td>${esc(i.nombre)}${i.nota ? `<small>${esc(i.nota)}</small>` : ''}</td>${MESES.map((_, k) => `<td class="${k + 1 === mesHoy ? 'cal-hoy' : ''}">${i.meses.includes(k + 1) ? `<span class="cal-on" title="${esc(i.nombre)} · ${MESES[k]} ${CAL.anio}" style="background:${x.color}"></span>` : ''}</td>`).join('')}</tr>`).join('')).join('');
   document.getElementById('cal-tabla').innerHTML = grupos.length ? `<thead><tr><th>Actividad</th>${th}</tr></thead><tbody>${filas}</tbody>` : '<tbody><tr><td class="vacio">No hay actividades con estos filtros.</td></tr></tbody>';
   const n = grupos.reduce((t, x) => t + x.items.length, 0);
   document.getElementById('cal-cuenta').textContent = `${n} actividad${n === 1 ? '' : 'es'}`;
