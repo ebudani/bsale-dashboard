@@ -59,13 +59,25 @@ function buildMonths(events) {
 function renderKPIs(events) {
   const org = events.filter(e => e.tipo === 'Organizado').length;
   const asistentes = events.reduce((s, e) => s + (e.asistentes || 0), 0);
-  const conLista = events.filter(e => e.asistentes > 0).map(e => e.asistentes);
   document.getElementById('kpi-eventos').textContent = events.length;
   document.getElementById('kpi-eventos-sub').textContent = `${org} organizados · ${events.length - org} como invitados`;
   document.getElementById('kpi-asistentes').textContent = fmtInt(asistentes);
-  document.getElementById('kpi-promedio').textContent = conLista.length ? fmtInt(Math.round(mediana(conLista))) : '—';
-  document.getElementById('kpi-promedio-sub').textContent = `${conLista.length} eventos con asistentes confirmados`;
-  document.getElementById('kpi-sinregistro').textContent = fmtInt(events.reduce((s, e) => s + e.sin_registro, 0));
+  // % de asistentes que compraron / NO compraron despues del taller (cuentas con RUT ya evaluadas; los "sin RUT" y los
+  // "muy recientes" no entran). Sale de data/talleres_conversion.json, con el mismo criterio de 90 dias de la seccion de abajo.
+  const kc = document.getElementById('kpi-promedio'), kn = document.getElementById('kpi-sinregistro');
+  let compraron = 0, sinCompra = 0, rojo = 0;
+  if (CONV) {
+    const nombres = new Set(events.map(e => e.nombre));
+    const c = calcularConv(CONV.filas.filter(r => nombres.has(r.e)), CONV.corte, CONV.ventana_dias).anual.cat;
+    compraron = c.nuevo_compro + c.cliente_mas + c.cliente_igual;
+    rojo = c.cliente_no_volvio;
+    sinCompra = rojo + c.nuevo_sin_compra;
+  }
+  const base = compraron + sinCompra, pct = n => (base ? Math.round(100 * n / base) + '%' : '—');
+  kc.textContent = pct(compraron);
+  document.getElementById('kpi-promedio-sub').textContent = base ? `${fmtInt(compraron)} de ${fmtInt(base)} cuentas que asistieron` : 'Sin datos';
+  kn.textContent = pct(sinCompra);
+  document.getElementById('kpi-sinregistro-sub').textContent = base ? `${fmtInt(sinCompra)} de ${fmtInt(base)} cuentas · ${fmtInt(rojo)} ya eran clientes` : 'Sin datos';
 }
 
 function renderChart(months) {
@@ -427,9 +439,13 @@ function renderNotes(data) {
   document.getElementById('talleres-notas').innerHTML = items.map(t => `<li>${t}</li>`).join('');
 }
 
-function render() {
+function eventosFiltrados() {
   const filtro = document.getElementById('talleres-tipo').value;
-  const events = EVENTOS.filter(e => filtro === 'todos' || e.tipo === filtro);
+  return EVENTOS.filter(e => filtro === 'todos' || e.tipo === filtro);
+}
+
+function render() {
+  const events = eventosFiltrados();
   renderKPIs(events);
   renderChart(buildMonths(events));
   renderEventTable(events);
@@ -447,6 +463,7 @@ async function loadTalleres() {
   render();
   renderConversion(conv);
   CONV = conv;
+  renderKPIs(eventosFiltrados());
   iniciarCuadritos();
   iniciarHojas();
   iniciarCalendario();
