@@ -242,8 +242,9 @@ function pintarConversion() {
   if (chartConv) chartConv.destroy();
   // Barras horizontales de 100 %: una por mes, para comparar la conversion sin que un mes grande (septiembre) aplaste a los chicos.
   // La base de cada barra son las cuentas con RUT del mes (los asistentes sin RUT no se pueden medir y quedan afuera).
-  const cats = ['nuevo_compro', 'cliente_mas', 'cliente_igual', 'cliente_no_volvio', 'nuevo_sin_compra'];
-  const cuenta = (m, k) => (k === 'nuevo_sin_compra' ? m.cat.nuevo_sin_compra + m.cat.muy_reciente : m.cat[k]);
+  // «muy reciente» (menos de 21 días) va aparte y solo si existe: todavía no se puede decir si compró o no
+  const cats = ['nuevo_compro', 'cliente_mas', 'cliente_igual', 'cliente_no_volvio', 'nuevo_sin_compra', ...(meses.some(m => m.cat.muy_reciente) ? ['muy_reciente'] : [])];
+  const cuenta = (m, k) => m.cat[k];
   const baseDe = m => cats.reduce((t, k) => t + cuenta(m, k), 0);
   const pctDe = (m, k) => (baseDe(m) ? 100 * cuenta(m, k) / baseDe(m) : 0);
   // alto segun la cantidad de meses (una fila por mes), para que se lea cada etiqueta
@@ -261,7 +262,7 @@ function pintarConversion() {
         legend: { position: 'top', labels: { boxWidth: 12, font: { size: 11 } } },
         datalabels: {
           display: ctx => ctx.dataset.data[ctx.dataIndex] >= 7,
-          color: ctx => ['cliente_igual', 'nuevo_sin_compra'].includes(cats[ctx.datasetIndex]) ? '#0f172a' : '#fff',
+          color: ctx => ['cliente_igual', 'nuevo_sin_compra', 'muy_reciente'].includes(cats[ctx.datasetIndex]) ? '#0f172a' : '#fff',
           font: { size: 11, weight: '700' },
           formatter: v => Math.round(v) + '%',
         },
@@ -291,6 +292,7 @@ function pintarConversion() {
     <td class="num">${fmtInt(suma('nuevo_compro'))}</td><td class="num">${fmtInt(suma('cliente_mas'))}</td><td class="num">${fmtInt(suma('cliente_igual'))}</td>
     <td class="num tl-rojo">${fmtInt(suma('cliente_no_volvio'))}</td><td class="num">${fmtInt(suma('nuevo_sin_compra'))}</td><td class="num">${fmtInt(suma('sin_rut'))}</td>${tasas(Object.fromEntries(CAT_ORDEN.map(k => [k, suma(k)])))}</tr>` : '';
   document.getElementById('conv-pie').innerHTML =
+    (suma('muy_reciente') ? `<strong>Muy reciente</strong>: ${fmtInt(suma('muy_reciente'))} cuentas con menos de 21 días desde su taller todavía no se evalúan y no aparecen en las columnas de compra. ` : '') +
     '* Todavía no pasaron 90 días desde el último taller del mes: se compara con los días transcurridos (con menos de 21 días no se evalúa). ' +
     'En el total mensual una cuenta que asistió en varios meses se cuenta en cada uno. ' +
     '<strong>Sin compra aún</strong> = no tenía ni tiene facturas (incluye profesionales que no están en Bsale). ' +

@@ -1,6 +1,6 @@
 """
 build_talleres.py - arma data/talleres.json (pagina "Talleres" del tablero general) a partir del Google Sheet
-"Talleres consolidados Eugenia 2026 - asistentes" (Drive, corte 15-12-2026), hoja "Detalle de eventos".
+"Talleres consolidados Eugenia 2026 - asistentes" (Drive, corte 21-12-2026), hoja "Detalle de eventos".
 
 Solo guarda cifras AGREGADAS por evento (cantidad de asistentes confirmados e inscritos sin registro). No
 copia nombres de asistentes, RUT, correos, telefonos ni gastos: data/*.json es publico en el sitio, aunque la
@@ -17,8 +17,8 @@ import sys
 import openpyxl
 
 OUT_FILE = os.path.join(os.path.dirname(__file__), "..", "data", "talleres.json")
-SOURCE = "Talleres consolidados Eugenia 2026 - asistentes (Drive, corte 15-12-2026)"
-CORTE = "2026-12-15"
+SOURCE = "Talleres consolidados Eugenia 2026 - asistentes (Drive, corte 21-12-2026)"
+CORTE = "2026-12-21"
 
 
 def slug(texto):

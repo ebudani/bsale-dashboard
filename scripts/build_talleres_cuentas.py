@@ -4,7 +4,7 @@ ultimo taller / evento al que asistio alguna persona vinculada a esa cuenta (col
 taller" de Cartera en riesgo).
 
 Fuentes (Drive: Eugenia Aestheticspro - 2026):
-  - 2026 (version del 15-12-2026): Google Sheet "Talleres consolidados Eugenia 2026 - asistentes", hoja
+  - 2026 (version del 21-12-2026): Google Sheet "Talleres consolidados Eugenia 2026 - asistentes", hoja
     "Asistentes por evento". Columnas Fecha, RUT (de la cuenta, o personal si la persona factura a su nombre)
     y Asistencia: solo cuentan las filas "Confirmada" (tambien "Confirmada (AM)" / "Confirmada (PM)"); no
     cuentan "Sin registro de asistencia", "No asistio ..." ni "No figura en la lista".
@@ -31,7 +31,7 @@ import openpyxl
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT_FILE = os.path.join(HERE, "..", "data", "talleres_cuentas.json")
 DEFAULT_VENTAS = os.path.join(HERE, "..", "data", "ventas.json")
-SOURCE = ("2026: Talleres consolidados Eugenia 2026 - asistentes (Drive, corte 15-12-2026); 2025 y anteriores: "
+SOURCE = ("2026: Talleres consolidados Eugenia 2026 - asistentes (Drive, corte 21-12-2026); 2025 y anteriores: "
           "Talleres - Conversion eventos y talleres 27-10-2026.xlsx (Drive: Eugenia Aestheticspro - 2026)")
 DESDE_NUEVO = datetime.datetime(2026, 1, 1)   # de aca en adelante manda el archivo de asistentes y gastos
 HOY = datetime.datetime.now().replace(hour=0, minute=0, second=0, microsecond=0)
@@ -53,7 +53,7 @@ def _fecha(v):
 
 
 def asistencia_2026_consolidado(path):
-    """rut -> (fecha, "día") del ultimo evento 2026 con asistencia CONFIRMADA (archivo del 15-12-2026)."""
+    """rut -> (fecha, "día") del ultimo evento 2026 con asistencia CONFIRMADA (archivo del 21-12-2026)."""
     ws = openpyxl.load_workbook(path, data_only=True, read_only=True)["Asistentes por evento"]
     rows = ws.iter_rows(values_only=True)
     ix = {str(h).strip(): i for i, h in enumerate(next(rows)) if h}
