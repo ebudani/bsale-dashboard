@@ -190,6 +190,11 @@ def filas_anonimas(res_ev, sin_rut_ev, corte, V, eventos, filas_lista):
         if r:
             por_cuenta[r].append(cid)
     vend = {c: re.sub(r"\s+", " ", str(v or "")).strip() for c, v in V["client_vendor"].items()}
+    # nombres de las personas de la lista (solo "Nombre y apellido"; sin RUT, telefono ni correo)
+    pers_por, sin_rut_nom = collections.defaultdict(list), collections.defaultdict(list)
+    for f in filas_lista:
+        if f["persona"]:
+            (pers_por[(f["rut"], f["evento"])] if f["rut"] else sin_rut_nom[f["evento"]]).append(re.sub(r"\s+", " ", f["persona"]).strip())
     ids, rows = {}, []
     for e in sorted(res_ev, key=lambda e: (e["fecha"], e["rut"], e["evento"])):
         i = ids.setdefault(e["rut"], len(ids) + 1)
@@ -200,8 +205,11 @@ def filas_anonimas(res_ev, sin_rut_ev, corte, V, eventos, filas_lista):
         nombre = re.sub(r"\s+", " ", (meta.get("name") or "").strip())
         if not nombre and e["cuenta"] and ";" not in e["cuenta"] and norm_rut(e["cuenta"]) is None:
             nombre = re.sub(r"\s+", " ", e["cuenta"]).strip()      # razon social de la lista (si solo hay persona, no se publica)
+        es_persona = False
+        if not nombre and pers_por.get((e["rut"], e["evento"])):
+            nombre, es_persona = " / ".join(pers_por[(e["rut"], e["evento"])]), True      # profesional que no es cliente: nombre de la persona
         d = e["det"]
-        rows.append({"i": i, "n": nombre or None, "e": e["evento"], "f": e["fecha"].isoformat(), "pr": ev["producto"],
+        rows.append({"i": i, "n": nombre or None, **({"pf": 1} if es_persona else {}), "e": e["evento"], "f": e["fecha"].isoformat(), "pr": ev["producto"],
                      "na": round(d.get("neto_antes") or 0), "nd": round(d.get("neto_despues") or 0),
                      "ua": d["ultima_compra_antes"].isoformat() if d.get("ultima_compra_antes") else None,
                      "t": "Organizado" if ev["tipo"].startswith("Organizado") else "Invitados",
@@ -214,8 +222,9 @@ def filas_anonimas(res_ev, sin_rut_ev, corte, V, eventos, filas_lista):
             continue
         sin_rut = sin_rut_ev.get(nombre, 0)
         sin_lista = max(0, ev["n"] - listados.get(nombre, 0))
-        for _ in range(sin_rut + sin_lista):
-            rows.append({"i": None, "e": nombre, "f": ev["fecha"].isoformat(), "pr": ev["producto"],
+        nom = sin_rut_nom.get(nombre, [])
+        for k in range(sin_rut + sin_lista):
+            rows.append({"i": None, "e": nombre, **({"n": nom[k]} if k < sin_rut and k < len(nom) else {}), "f": ev["fecha"].isoformat(), "pr": ev["producto"],
                          "t": "Organizado" if ev["tipo"].startswith("Organizado") else "Invitados", "v": "Sin dato", "c": "sin_rut", "p": 1, "a": 0})
     return {
         "updated_at": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"),

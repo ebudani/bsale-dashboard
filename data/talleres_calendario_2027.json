@@ -1,0 +1,170 @@
+{
+ "anio": 2027,
+ "fuente": "Calendario de actividades 2027 enviado por Ivan (Skintech / Teoxane). Transcrito a mano desde una imagen.",
+ "grupos": [
+  {
+   "id": "marketing",
+   "nombre": "Campañas de marketing",
+   "color": "#16a34a",
+   "items": [
+    {
+     "nombre": "Lanzamiento de nuevos productos Skintech",
+     "meses": [
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "id": "formacion",
+   "nombre": "Formación (workshops, cursos, trainings)",
+   "color": "#2563eb",
+   "items": [
+    {
+     "nombre": "Workshop Teoxane Skin Tech",
+     "meses": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+     ],
+     "nota": "todos los meses"
+    },
+    {
+     "nombre": "Diploma in Orofacial Aesthetics",
+     "meses": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+     ],
+     "nota": "de marzo a diciembre"
+    },
+    {
+     "nombre": "Train the Trainers Teoxane",
+     "meses": [
+      5
+     ]
+    },
+    {
+     "nombre": "Train the Trainers Skin Tech",
+     "meses": [
+      8
+     ]
+    },
+    {
+     "nombre": "Summit Teoxane",
+     "meses": [
+      9
+     ]
+    }
+   ]
+  },
+  {
+   "id": "locales",
+   "nombre": "Eventos locales",
+   "color": "#d97706",
+   "items": [
+    {
+     "nombre": "Summit Internacional",
+     "meses": [
+      3
+     ]
+    },
+    {
+     "nombre": "SOEMAF",
+     "meses": [
+      5
+     ]
+    },
+    {
+     "nombre": "Brazilian Aesthetics Meeting",
+     "meses": [
+      5
+     ]
+    },
+    {
+     "nombre": "Lee Walker Virtus",
+     "meses": [
+      6
+     ]
+    },
+    {
+     "nombre": "Congress Momentum",
+     "meses": [
+      7
+     ]
+    },
+    {
+     "nombre": "BAAS",
+     "meses": [
+      8
+     ]
+    },
+    {
+     "nombre": "SOCHIMCE",
+     "meses": [
+      11
+     ]
+    }
+   ]
+  },
+  {
+   "id": "congresos",
+   "nombre": "Congresos internacionales / nacionales",
+   "color": "#7c3aed",
+   "items": [
+    {
+     "nombre": "IMCAS 5+2",
+     "meses": [
+      1
+     ]
+    },
+    {
+     "nombre": "Train the Trainers Teoxane 3+2",
+     "meses": [
+      2
+     ]
+    },
+    {
+     "nombre": "AMWC Canes",
+     "meses": [
+      3
+     ]
+    },
+    {
+     "nombre": "BAAS (country)",
+     "meses": [
+      4
+     ]
+    },
+    {
+     "nombre": "Evento Internacional Teoxane 4",
+     "meses": [
+      9
+     ]
+    },
+    {
+     "nombre": "Evento Barcelona Skintech",
+     "meses": [
+      10
+     ]
+    }
+   ]
+  }
+ ]
+}

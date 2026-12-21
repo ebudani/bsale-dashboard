@@ -74,26 +74,23 @@ function renderChart(months) {
   chartMes = new Chart(document.getElementById('chart-talleres-mes'), {
     type: 'bar',
     data: {
-      labels: months.map(m => monthLabel(m.key)),
+      labels: months.map(m => [monthLabel(m.key), `${m.eventos} evento${m.eventos === 1 ? '' : 's'}`]),
       datasets: [
-        { label: 'Asistentes confirmados', data: conf, backgroundColor: NAVY, borderRadius: 4, maxBarThickness: 38, stack: 'a' },
-        { label: 'Inscritos sin registro de asistencia', data: sin, backgroundColor: LIGHT, borderRadius: 4, maxBarThickness: 38, stack: 'a' },
+        { label: 'Asistentes confirmados', data: conf, backgroundColor: '#2563eb', borderRadius: 4, maxBarThickness: 38, stack: 'a' },
+        { label: 'Inscritos sin lista de asistencia', data: sin, backgroundColor: '#bfdbfe', borderRadius: 4, maxBarThickness: 38, stack: 'a' },
       ],
     },
     plugins: [ChartDataLabels],
     options: {
       responsive: true, maintainAspectRatio: false, animation: false,
-      layout: { padding: { top: 38 } },
+      layout: { padding: { top: 22 } },
       plugins: {
         legend: { position: 'top', align: 'end', labels: { boxWidth: 12, font: { size: 11 } } },
         datalabels: {
           // una sola etiqueta por mes, arriba de la barra apilada
           display: ctx => ctx.datasetIndex === 1 && months[ctx.dataIndex].eventos > 0,
-          anchor: 'end', align: 'end', offset: 2, color: '#0f172a', textAlign: 'center', font: { size: 11, weight: '700' },
-          formatter: (v, ctx) => {
-            const m = months[ctx.dataIndex];
-            return [fmtInt(m.asistentes), `${m.eventos} evento${m.eventos === 1 ? '' : 's'}`];
-          },
+          anchor: 'end', align: 'end', offset: 2, color: '#1d4ed8', font: { size: 12, weight: '700' },
+          formatter: (v, ctx) => fmtInt(months[ctx.dataIndex].asistentes),
         },
         tooltip: {
           callbacks: {
@@ -104,7 +101,7 @@ function renderChart(months) {
         },
       },
       scales: {
-        x: { stacked: true, grid: { display: false }, ticks: { font: { size: 11 } } },
+        x: { stacked: true, grid: { display: false }, ticks: { font: { size: 11 }, color: '#475569' } },
         y: { stacked: true, beginAtZero: true, grace: '12%', grid: { color: '#e2e8f0' }, ticks: { font: { size: 10 }, precision: 0 } },
       },
     },
@@ -264,7 +261,7 @@ function pintarConversion() {
 }
 
 // Listado de cuentas (una por cuenta, con su primer taller entre los filtros). Solo el nombre de la cuenta: sin RUT ni contactos.
-const GRUPOS = [['cliente_no_volvio', '⚑ NO volvieron a comprar', 'rojo'], ['nuevo_compro', 'Nuevos que compraron', ''], ['cliente_mas', 'Ya clientes: compraron más', ''], ['cliente_igual', 'Ya clientes: igual o menos', ''], ['nuevo_sin_compra', 'Sin compra aún', ''], ['muy_reciente', 'Muy reciente', '']];
+const GRUPOS = [['cliente_no_volvio', '⚑ NO volvieron a comprar', 'rojo'], ['nuevo_compro', 'Nuevos que compraron', ''], ['cliente_mas', 'Ya clientes: compraron más', ''], ['cliente_igual', 'Ya clientes: igual o menos', ''], ['nuevo_sin_compra', 'Sin compra aún', ''], ['muy_reciente', 'Muy reciente', ''], ['sin_rut', 'Sin RUT: no se pueden medir', '']];
 
 function pintarCuentas(rows) {
   const orden = rows.filter(r => r.i !== null).sort((a, b) => a.f.localeCompare(b.f));
@@ -274,15 +271,17 @@ function pintarCuentas(rows) {
     if (!x) cuentas.set(r.i, { ...r, otros: 0 });
     else x.otros++;
   }
-  const lista = [...cuentas.values()];
+  // asistentes sin RUT (no se pueden cruzar con Bsale): una fila por persona
+  const sinRut = rows.filter(r => r.i === null).map(r => ({ ...r, otros: 0 }));
+  const lista = [...cuentas.values(), ...sinRut];
   const cuenta = k => lista.filter(x => x.c === k).length;
   const chips = document.getElementById('cuentas-chips');
   chips.innerHTML = GRUPOS.filter(([k]) => k !== 'muy_reciente' || cuenta(k)).map(([k, txt, cls]) => `<button type="button" class="tl-chip ${cls} ${CHIP === k ? 'on' : ''}" data-k="${k}">${txt} (${fmtInt(cuenta(k))})</button>`).join('');
   chips.querySelectorAll('button').forEach(b => { b.onclick = () => { CHIP = b.dataset.k; pintarCuentas(rows); }; });
-  const grupo = lista.filter(x => x.c === CHIP).sort((a, b) => (CHIP === 'cliente_no_volvio' ? b.na - a.na : b.nd - a.nd) || a.f.localeCompare(b.f));
+  const grupo = lista.filter(x => x.c === CHIP).sort((a, b) => CHIP === 'sin_rut' ? a.f.localeCompare(b.f) || String(a.n || '~').localeCompare(String(b.n || '~'), 'es') : (CHIP === 'cliente_no_volvio' ? b.na - a.na : b.nd - a.nd) || a.f.localeCompare(b.f));
   const peso = v => '$' + fmtInt(v);
   document.getElementById('tbody-cuentas').innerHTML = grupo.length ? grupo.map(x => `<tr class="${x.c === 'cliente_no_volvio' ? 'rojo' : ''}">
-    <td><strong>${x.n ? esc(x.n) : '<span class="cero" title="Profesional que no es cliente: no se publica su nombre">Profesional sin cuenta en Bsale</span>'}</strong></td>
+    <td><strong>${x.n ? esc(x.n) : '<span class="cero">Sin nombre (no hay lista de asistentes)</span>'}</strong>${x.pf ? ' <small class="cero">· no es cliente</small>' : ''}${x.i === null && x.n ? ' <small class="cero">· sin RUT</small>' : ''}</td>
     <td>${esc(x.v)}</td>
     <td>${esc(x.e)}${x.otros ? ` <small>(+${x.otros} más)</small>` : ''}</td>
     <td>${fmtDate(x.f)}</td>
@@ -319,7 +318,7 @@ function cuadritoHtml(e, rows, vend) {
   const filasV = [...VENDEDORAS.filter(v => !vend || v === vend).map(v => [v, rows.filter(r => r.v === v)])];
   if (!vend) filasV.push(['Sin vendedora*', rows.filter(r => !VENDEDORAS.includes(r.v))]);
   const tabla = dato ? filasV.map(([v, rs]) => [v, resumenEvento(rs)]).filter(([, x]) => x.personas > 0).map(([v, x]) =>
-    `<tr><td>${esc(v)}</td><td>${fmtInt(x.personas)}</td><td>${x.compraron ? fmtInt(x.compraron) : '<span class="cero">—</span>'}</td><td class="${x.rojo ? 'r' : ''}">${x.rojo ? fmtInt(x.rojo) : '<span class="cero">—</span>'}</td></tr>`).join('') : '';
+    `<tr><td>${esc(VENDEDORAS.includes(v) ? v.split(' ')[0] : v)}</td><td>${fmtInt(x.personas)}</td><td>${x.compraron ? fmtInt(x.compraron) : '<span class="cero">—</span>'}</td><td class="${x.rojo ? 'r' : ''}">${x.rojo ? fmtInt(x.rojo) : '<span class="cero">—</span>'}</td></tr>`).join('') : '';
   let nota = '';
   if (e.estado_asistentes === 'no_aplica') nota = 'Evento de terceros (congreso, stand o viaje): no hay lista de asistentes.';
   else if (e.estado_asistentes === 'pendiente') nota = 'Asistentes pendientes de confirmar.';
@@ -327,19 +326,21 @@ function cuadritoHtml(e, rows, vend) {
   else if (!dato) nota = 'Sin asistentes confirmados.';
   else if (e.sin_registro > 0) nota = `Además, ${fmtInt(e.sin_registro)} inscritos sin lista de asistencia.`;
   if (dato && s.reciente > 0) nota += (nota ? ' ' : '') + `${fmtInt(s.reciente)} cuenta${s.reciente === 1 ? '' : 's'} muy reciente${s.reciente === 1 ? '' : 's'}: todavía no se evalúa${s.reciente === 1 ? '' : 'n'}.`;
-  // "Ver cuentas": nombres de Bsale (sin RUT). Los que no son clientes quedan como "Profesional sin cuenta en Bsale".
-  const cuentas = rows.filter(r => r.i !== null).sort((a, b) => (a.c === 'cliente_no_volvio' ? 0 : 1) - (b.c === 'cliente_no_volvio' ? 0 : 1) || (a.n || '~').localeCompare(b.n || '~', 'es'));
-  const sinRutN = rows.filter(r => r.i === null).reduce((t, r) => t + r.p, 0);
-  const cuentasHtml = dato && (cuentas.length || sinRutN) ? `<details class="tc-det"><summary>Ver cuentas (${cuentas.length})</summary>
-    <div class="tc-lista"><table class="tc-tab tc-nombres"><tbody>${cuentas.map(r => `<tr class="${r.c === 'cliente_no_volvio' ? 'rojo' : ''}"><td>${r.n ? esc(r.n) : '<span class="cero">Profesional sin cuenta en Bsale</span>'}</td><td>${esc(VENDEDORAS.includes(r.v) ? r.v.split(' ')[0] : '—')}</td><td>${esc(CAT_LABEL[r.c])}</td></tr>`).join('')}</tbody></table></div>
-    ${sinRutN ? `<div class="tc-nota">+ ${fmtInt(sinRutN)} asistente${sinRutN === 1 ? '' : 's'} sin RUT o sin lista: no se pueden identificar.</div>` : ''}</details>` : '';
+  // "Ver cuentas": nombre de la cuenta en Bsale; si no es cliente, el nombre de la persona (sin RUT ni contacto).
+  const rango = r => (r.c === 'cliente_no_volvio' ? 0 : r.c === 'sin_rut' ? 2 : 1);
+  const cuentas = rows.filter(r => r.i !== null || r.n).sort((a, b) => rango(a) - rango(b) || String(a.n || '~').localeCompare(String(b.n || '~'), 'es'));
+  const sinNombreN = rows.filter(r => r.i === null && !r.n).reduce((t, r) => t + r.p, 0);
+  const etiqueta = r => (r.pf ? ' <small class="cero">· no es cliente</small>' : '') + (r.i === null ? ' <small class="cero">· sin RUT</small>' : '');
+  const cuentasHtml = dato && (cuentas.length || sinNombreN) ? `<details class="tc-det"><summary>Ver cuentas (${cuentas.length})</summary>
+    <div class="tc-lista"><table class="tc-tab tc-nombres"><tbody>${cuentas.map(r => `<tr class="${r.c === 'cliente_no_volvio' ? 'rojo' : ''}"><td>${esc(r.n || 'Sin nombre')}${etiqueta(r)}</td><td>${esc(VENDEDORAS.includes(r.v) ? r.v.split(' ')[0] : '—')}</td><td>${esc(CAT_LABEL[r.c])}</td></tr>`).join('')}</tbody></table></div>
+    ${sinNombreN ? `<div class="tc-nota">+ ${fmtInt(sinNombreN)} asistente${sinNombreN === 1 ? '' : 's'} sin lista de nombres.</div>` : ''}</details>` : '';
   return `<div class="tc-card">
     <div class="tc-top"><div class="tc-name">${esc(e.nombre)}</div>${pill}</div>
     <div class="tc-meta">${fmtDate(e.fecha)} · ${esc(e.producto)}</div>
     ${dato ? `<div class="tc-bar">${seg(s.compraron, '#16a34a')}${seg(s.rojo, '#dc2626')}${seg(s.sinCompra + s.reciente, '#94a3b8')}${seg(s.sinRut, '#e2e8f0')}</div>
     <div class="tc-leg"><span><i style="background:#16a34a"></i>Compraron</span><span><i style="background:#dc2626"></i>NO volvieron</span><span><i style="background:#94a3b8"></i>Sin compra aún</span><span><i style="background:#e2e8f0"></i>Sin RUT</span></div>` : '<div style="height:12px"></div>'}
     <div class="tc-box">${num(s.personas, '', 'Asistentes')}${num(s.compraron, 'g', 'Compraron')}${num(s.rojo, 'r', '⚑ No volvieron')}${num(s.sinCompra, '', 'Sin compra aún')}</div>
-    ${tabla ? `<table class="tc-tab"><thead><tr><th>Vendedora</th><th>Asistentes</th><th>Compraron</th><th>No volvieron</th></tr></thead><tbody>${tabla}</tbody></table>` : ''}
+    ${tabla ? `<table class="tc-tab"><thead><tr><th>Vendedora</th><th>Asist.</th><th>Compraron</th><th>No volvieron</th></tr></thead><tbody>${tabla}</tbody></table>` : ''}
     ${cuentasHtml}
     ${nota ? `<div class="tc-nota">${nota}</div>` : ''}
   </div>`;
@@ -374,14 +375,41 @@ function iniciarCuadritos() {
 
 // Dos hojas: "General talleres" y "Detalle por taller" (se recuerda con #detalle en la direccion)
 function mostrarHoja(id) {
-  ['pane-general', 'pane-detalle'].forEach(p => { document.getElementById(p).hidden = p !== id; });
+  ['pane-general', 'pane-detalle', 'pane-calendario'].forEach(p => { document.getElementById(p).hidden = p !== id; });
   document.querySelectorAll('.tl-tab').forEach(b => { b.classList.toggle('on', b.dataset.pane === id); b.setAttribute('aria-selected', b.dataset.pane === id); });
-  history.replaceState(null, '', id === 'pane-detalle' ? '#detalle' : location.pathname + location.search);
+  history.replaceState(null, '', id === 'pane-detalle' ? '#detalle' : id === 'pane-calendario' ? '#calendario' : location.pathname + location.search);
   if (id === 'pane-general') { if (chartMes) chartMes.resize(); if (chartConv) chartConv.resize(); }
 }
 function iniciarHojas() {
   document.querySelectorAll('.tl-tab').forEach(b => { b.onclick = () => mostrarHoja(b.dataset.pane); });
   if (location.hash === '#detalle') mostrarHoja('pane-detalle');
+  if (location.hash === '#calendario') mostrarHoja('pane-calendario');
+}
+
+// ── Calendario 2027 (data/talleres_calendario_2027.json) ────────────────────
+let CAL = null;
+function pintarCalendario() {
+  const g = document.getElementById('cal-grupo').value, m = Number(document.getElementById('cal-mes').value) || 0;
+  const hoy = new Date(), mesHoy = hoy.getFullYear() === CAL.anio ? hoy.getMonth() + 1 : 0;
+  const grupos = CAL.grupos.filter(x => !g || x.id === g).map(x => ({ ...x, items: x.items.filter(i => !m || i.meses.includes(m)) })).filter(x => x.items.length);
+  const th = MESES.map((n, k) => `<th class="${k + 1 === mesHoy ? 'cal-hoy' : ''}">${n}</th>`).join('');
+  const filas = grupos.map(x => `<tr class="cal-grupo"><td colspan="13" style="color:${x.color}">${esc(x.nombre)}</td></tr>` + x.items.map(i =>
+    `<tr><td>${esc(i.nombre)}${i.nota ? `<small>${esc(i.nota)}</small>` : ''}</td>${MESES.map((_, k) => `<td class="${k + 1 === mesHoy ? 'cal-hoy' : ''}">${i.meses.includes(k + 1) ? `<span class="cal-on" title="${esc(i.nombre)} · ${MESES[k]} ${CAL.anio}" style="background:${x.color}"></span>` : ''}</td>`).join('')}</tr>`).join('')).join('');
+  document.getElementById('cal-tabla').innerHTML = grupos.length ? `<thead><tr><th>Actividad</th>${th}</tr></thead><tbody>${filas}</tbody>` : '<tbody><tr><td class="vacio">No hay actividades con estos filtros.</td></tr></tbody>';
+  const n = grupos.reduce((t, x) => t + x.items.length, 0);
+  document.getElementById('cal-cuenta').textContent = `${n} actividad${n === 1 ? '' : 'es'}`;
+}
+async function iniciarCalendario() {
+  const res = await fetch('data/talleres_calendario_2027.json', { cache: 'no-cache' }).catch(() => null);
+  if (!res || !res.ok) { document.getElementById('tab-calendario').style.display = 'none'; return; }
+  CAL = await res.json();
+  document.getElementById('cal-caption').textContent = `Plan ${CAL.anio} de Skintech y Teoxane. Cada barra marca los meses en que se hace la actividad.`;
+  opcionesSelect('cal-grupo', CAL.grupos.map(x => ({ valor: x.id, texto: x.nombre })), 'Todos los tipos');
+  opcionesSelect('cal-mes', MESES.map((n, k) => ({ valor: k + 1, texto: n })), 'Todos los meses');
+  ['cal-grupo', 'cal-mes'].forEach(id => { document.getElementById(id).onchange = pintarCalendario; });
+  document.getElementById('cal-limpiar').onclick = () => { document.getElementById('cal-grupo').value = ''; document.getElementById('cal-mes').value = ''; pintarCalendario(); };
+  document.getElementById('cal-pie').textContent = `Fuente: ${CAL.fuente}`;
+  pintarCalendario();
 }
 
 function renderNotes(data) {
@@ -421,6 +449,7 @@ async function loadTalleres() {
   CONV = conv;
   iniciarCuadritos();
   iniciarHojas();
+  iniciarCalendario();
   document.getElementById('loading').style.display = 'none';
   document.getElementById('content').classList.add('loaded');
 }
