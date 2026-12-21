@@ -12,7 +12,7 @@ let CORTE = '';
 let chartMes = null;
 let chartConv = null;
 const CAT_COLOR = { nuevo_compro: '#16a34a', cliente_mas: '#2563eb', cliente_igual: '#93c5fd', cliente_no_volvio: '#dc2626', nuevo_sin_compra: '#94a3b8', muy_reciente: '#cbd5e1', sin_rut: '#e2e8f0' };
-const CAT_LABEL = { nuevo_compro: 'Nuevos que compraron', cliente_mas: 'Ya clientes: compraron más', cliente_igual: 'Ya clientes: igual o menos', cliente_no_volvio: 'NO volvieron a comprar', nuevo_sin_compra: 'Sin compra aún', muy_reciente: 'Muy reciente', sin_rut: 'Sin RUT' };
+const CAT_LABEL = { nuevo_compro: 'Nuevos que compraron', cliente_mas: 'Ya clientes: compraron más del 10 %', cliente_igual: 'Ya clientes: igual o menos', cliente_no_volvio: 'NO volvieron a comprar', nuevo_sin_compra: 'Sin compra aún', muy_reciente: 'Muy reciente', sin_rut: 'Sin RUT' };
 const CAT_ORDEN = ['nuevo_compro', 'cliente_mas', 'cliente_igual', 'cliente_no_volvio', 'nuevo_sin_compra', 'muy_reciente', 'sin_rut'];
 
 // "← Volver": el historial del navegador si se llego desde este sitio; si no, el tablero general.
@@ -273,7 +273,7 @@ function pintarConversion() {
 }
 
 // Listado de cuentas (una por cuenta, con su primer taller entre los filtros). Solo el nombre de la cuenta: sin RUT ni contactos.
-const GRUPOS = [['cliente_no_volvio', '⚑ NO volvieron a comprar', 'rojo'], ['nuevo_compro', 'Nuevos que compraron', ''], ['cliente_mas', 'Ya clientes: compraron más', ''], ['cliente_igual', 'Ya clientes: igual o menos', ''], ['nuevo_sin_compra', 'Sin compra aún', ''], ['muy_reciente', 'Muy reciente', ''], ['sin_rut', 'Sin RUT: no se pueden medir', '']];
+const GRUPOS = [['cliente_no_volvio', '⚑ NO volvieron a comprar', 'rojo'], ['nuevo_compro', 'Nuevos que compraron', ''], ['cliente_mas', 'Ya clientes: compraron más del 10 %', ''], ['cliente_igual', 'Ya clientes: igual o menos', ''], ['nuevo_sin_compra', 'Sin compra aún', ''], ['muy_reciente', 'Muy reciente', ''], ['sin_rut', 'Sin RUT: no se pueden medir', '']];
 
 function pintarCuentas(rows) {
   const orden = rows.filter(r => r.i !== null).sort((a, b) => a.f.localeCompare(b.f));
