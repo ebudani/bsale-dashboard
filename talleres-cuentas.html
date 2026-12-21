@@ -6,7 +6,7 @@
 <title>AestheticsPro · Talleres: detalle de cuentas</title>
 <script src="https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js"></script>
 <link rel="stylesheet" href="assets/altas.css?v=20261201a">
-<link rel="stylesheet" href="assets/talleres-cuentas.css?v=20261222a">
+<link rel="stylesheet" href="assets/talleres-cuentas.css?v=20261222d">
 </head>
 <body>
 
@@ -50,6 +50,7 @@
       <ul>
         <li>Cada cuenta aparece una sola vez, con su <b>primer taller</b> entre los que dejan pasar los filtros (si fue a más, se indica en «+N más»).</li>
         <li><b>Ya era cliente</b>: tenía alguna factura en Bsale antes del taller (los datos parten en enero de 2025). <b>Nuevo</b>: no tenía ninguna.</li>
+        <li><b>Compró</b> significa que hizo alguna compra desde el taller hasta el corte, aunque haya sido pasados los 90 días: en ese caso la columna «1ª compra después» muestra la fecha y las columnas de compras de 90 días pueden salir en cero.</li>
         <li><b>Compras antes / después</b>: compra neta de los 90 días anteriores al taller y de los 90 días desde el taller (si todavía no pasaron 90 días, la misma cantidad de días antes y después; con menos de 21 días no se evalúa).</li>
         <li><b>Compraron más del 10 %</b>: las compras de después superan en más de un 10 % a las de antes. <b>Igual o menos</b>: el resto de los que compraron. <b>NO volvieron</b>: ninguna compra desde el taller.</li>
         <li><b>Sin compra aún</b> son asistentes que no eran clientes y todavía no compraron (incluye profesionales que no están en Bsale, marcados «no es cliente»). <b>Sin RUT</b>: no se pueden cruzar con las facturas.</li>
@@ -59,6 +60,6 @@
   </div>
 </main>
 <script src="assets/pin-gate.js?v=20261201a"></script>
-<script src="assets/talleres-cuentas.js?v=20261222a"></script>
+<script src="assets/talleres-cuentas.js?v=20261222e"></script>
 </body>
 </html>

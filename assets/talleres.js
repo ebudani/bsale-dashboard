@@ -150,6 +150,17 @@ function renderEventTable(events) {
 // (sin nombres ni RUT). Con los filtros se arman aca los numeros: una cuenta se cuenta una vez por mes (con su primer
 // taller del mes) y una vez en el año (con su primer taller), entre los eventos que dejan pasar los filtros.
 let CONV = null;
+// A cuantos talleres de 2026 fue cada cuenta y en que fechas (contando todos, sin importar los filtros)
+let _NT = null;
+const fechasTalleres = i => {
+  if (i === null || i === undefined) return [];
+  if (!_NT) { _NT = new Map(); CONV.filas.forEach(r => { if (r.i !== null) { if (!_NT.has(r.i)) _NT.set(r.i, new Map()); const m = _NT.get(r.i); if (!m.has(r.e) || r.f < m.get(r.e)) m.set(r.e, r.f); } }); }
+  return _NT.has(i) ? [..._NT.get(i).values()].sort() : [];
+};
+const nTalleres = i => { const n = fechasTalleres(i).length; return n || null; };
+// fechas en letra chica (dd-mm; el año es 2026); la del ultimo taller va en negrita
+const fechasChicas = i => { const f = fechasTalleres(i); return f.length ? f.map((d, k) => { const t = d.slice(8) + '-' + d.slice(5, 7); return k === f.length - 1 ? `<b>${t}</b>` : t; }).join(' · ') : ''; };
+const txtTalleres = i => { const n = nTalleres(i); return n ? `${n} taller${n === 1 ? '' : 'es'}` : '—'; };
 let CHIP = 'cliente_no_volvio';
 const CATS0 = () => Object.fromEntries(CAT_ORDEN.map(k => [k, 0]));
 const diasEntre = (a, b) => Math.round((new Date(b) - new Date(a)) / 864e5);
@@ -308,15 +319,16 @@ function pintarCuentas(rows) {
   const peso = v => '$' + fmtInt(v);
   document.getElementById('tbody-cuentas').innerHTML = grupo.length ? grupo.map(x => `<tr class="${x.c === 'cliente_no_volvio' ? 'rojo' : ''}">
     <td><strong>${x.n ? esc(x.n) : '<span class="cero">Sin nombre (no hay lista de asistentes)</span>'}</strong>${x.pf ? ' <small class="cero">· no es cliente</small>' : ''}${x.i === null && x.n ? ' <small class="cero">· sin RUT</small>' : ''}</td>
+    <td class="num" title="Talleres de 2026 a los que asistió esta cuenta (fechas debajo; en negrita, el último)">${x.i === null ? '<span class="cero">—</span>' : `${nTalleres(x.i)}<br><small style="color:#64748b">${fechasChicas(x.i)}</small>`}</td>
     <td>${esc(x.v)}</td>
     <td>${esc(x.e)}${x.otros ? ` <small>(+${x.otros} más)</small>` : ''}</td>
     <td>${fmtDate(x.f)}</td>
     <td class="sub">${x.ua ? fmtDate(x.ua) : '—'}</td>
     <td class="num">${x.na > 0 ? peso(x.na) : '<span class="cero">—</span>'}</td>
-    <td class="num">${x.nd > 0 ? peso(x.nd) : '<span class="cero">—</span>'}</td></tr>`).join('') : '<tr><td colspan="7" class="vacio">No hay cuentas en este grupo con los filtros elegidos.</td></tr>';
+    <td class="num">${x.nd > 0 ? peso(x.nd) : '<span class="cero">—</span>'}${x.nd <= 0 && x.pc ? `<br><small class="cero" title="Compró, pero después de los 90 días que mide esta columna">1ª compra: ${fmtDate(x.pc)}</small>` : ''}</td></tr>`).join('') : '<tr><td colspan="8" class="vacio">No hay cuentas en este grupo con los filtros elegidos.</td></tr>';
   document.getElementById('cuentas-pie').textContent = CHIP === 'cliente_no_volvio'
-    ? 'Ordenadas por lo que compraban antes del taller: las primeras son las que más conviene recuperar. La compra neta mira hasta 90 días antes y desde el taller.'
-    : 'Ordenadas por lo que compraron desde el taller. La compra neta mira hasta 90 días antes y desde el taller.';
+    ? 'Ordenadas por lo que compraban antes del taller: las primeras son las que más conviene recuperar. Las compras de las columnas miran los 90 días antes y los 90 días desde el taller.'
+    : 'Ordenadas por lo que compraron desde el taller. Las columnas de compras miran 90 días antes y 90 días desde el taller; una cuenta cuenta como «compró» si compró en cualquier momento desde el taller (hasta el corte), y si lo hizo pasados los 90 días se indica la fecha de su 1ª compra.';
 }
 
 
@@ -358,7 +370,7 @@ function cuadritoHtml(e, rows, vend) {
   const sinNombreN = rows.filter(r => r.i === null && !r.n).reduce((t, r) => t + r.p, 0);
   const etiqueta = r => (r.pf ? ' <small class="cero">· no es cliente</small>' : '') + (r.i === null ? ' <small class="cero">· sin RUT</small>' : '');
   const cuentasHtml = dato && (cuentas.length || sinNombreN) ? `<details class="tc-det"><summary>Ver cuentas (${cuentas.length})</summary>
-    <div class="tc-lista"><table class="tc-tab tc-nombres"><tbody>${cuentas.map(r => `<tr class="${r.c === 'cliente_no_volvio' ? 'rojo' : ''}"><td>${esc(r.n || 'Sin nombre')}${etiqueta(r)}</td><td>${esc(VENDEDORAS.includes(r.v) ? r.v.split(' ')[0] : '—')}</td><td>${esc(CAT_LABEL[r.c])}</td></tr>`).join('')}</tbody></table></div>
+    <div class="tc-lista"><table class="tc-tab tc-nombres"><tbody>${cuentas.map(r => `<tr class="${r.c === 'cliente_no_volvio' ? 'rojo' : ''}"><td>${esc(r.n || 'Sin nombre')}${etiqueta(r)}${r.i === null ? '' : ` <small class="cero">· ${txtTalleres(r.i)} en el año (${fechasChicas(r.i)})</small>`}</td><td>${esc(VENDEDORAS.includes(r.v) ? r.v.split(' ')[0] : '—')}</td><td>${esc(CAT_LABEL[r.c])}</td></tr>`).join('')}</tbody></table></div>
     ${sinNombreN ? `<div class="tc-nota">+ ${fmtInt(sinNombreN)} asistente${sinNombreN === 1 ? '' : 's'} sin lista de nombres.</div>` : ''}</details>` : '';
   return `<div class="tc-card">
     <div class="tc-top"><div class="tc-name">${esc(e.nombre)}</div>${pill}</div>

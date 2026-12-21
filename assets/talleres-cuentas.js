@@ -7,6 +7,16 @@ const GRUPOS = Object.keys(CAT_LABEL);
 const VENDEDORAS = ['Cindy Monsalves', 'Daisy Ponce', 'Monica Urrutia', 'Francisca Salinas'];
 const estado = { g: 'cliente_no_volvio', v: '', pr: '', t: '', mes: '', texto: '', orden: 'na', dir: -1 };
 let CONV = null;
+// A cuantos talleres de 2026 fue cada cuenta y en que fechas (contando todos, sin importar los filtros)
+let _NT = null;
+const fechasTalleres = i => {
+  if (i === null || i === undefined) return [];
+  if (!_NT) { _NT = new Map(); CONV.filas.forEach(r => { if (r.i !== null) { if (!_NT.has(r.i)) _NT.set(r.i, new Map()); const m = _NT.get(r.i); if (!m.has(r.e) || r.f < m.get(r.e)) m.set(r.e, r.f); } }); }
+  return _NT.has(i) ? [..._NT.get(i).values()].sort() : [];
+};
+const nTalleres = i => fechasTalleres(i).length;
+// fechas en letra chica (dd-mm; el año es 2026); la del ultimo taller va en negrita
+const fechasChicas = i => { const f = fechasTalleres(i); return f.map((d, k) => { const t = d.slice(8) + '-' + d.slice(5, 7); return k === f.length - 1 ? `<b>${t}</b>` : t; }).join(' · '); };
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -33,9 +43,9 @@ function base() {
 }
 
 const ORDEN = {
-  n: (a, b) => nombre(a).localeCompare(nombre(b), 'es'), v: (a, b) => vendedora(a).localeCompare(vendedora(b), 'es'),
+  n: (a, b) => nombre(a).localeCompare(nombre(b), 'es'), nt: (a, b) => nTalleres(a.i) - nTalleres(b.i), v: (a, b) => vendedora(a).localeCompare(vendedora(b), 'es'),
   e: (a, b) => (a.e || '').localeCompare(b.e || '', 'es'), f: (a, b) => a.f.localeCompare(b.f),
-  ua: (a, b) => (a.ua || '').localeCompare(b.ua || ''), na: (a, b) => (a.na || 0) - (b.na || 0), nd: (a, b) => (a.nd || 0) - (b.nd || 0),
+  ua: (a, b) => (a.ua || '').localeCompare(b.ua || ''), pc: (a, b) => (a.pc || '').localeCompare(b.pc || ''), na: (a, b) => (a.na || 0) - (b.na || 0), nd: (a, b) => (a.nd || 0) - (b.nd || 0),
 };
 
 function visibles() {
@@ -44,7 +54,7 @@ function visibles() {
     .sort((a, b) => ORDEN[estado.orden](a, b) * estado.dir || a.f.localeCompare(b.f));
 }
 
-const COLS = [['n', 'Cuenta'], ['v', 'Vendedora'], ['e', 'Taller'], ['f', 'Fecha del taller'], ['ua', 'Última compra antes'], ['na', 'Compras antes (90 días)', 1], ['nd', 'Compras después (90 días)', 1]];
+const COLS = [['n', 'Cuenta'], ['nt', 'Talleres en 2026'], ['v', 'Vendedora'], ['e', 'Taller'], ['f', 'Fecha del taller'], ['ua', 'Última compra antes'], ['pc', '1ª compra después'], ['na', 'Compras antes (90 días)', 1], ['nd', 'Compras después (90 días)', 1]];
 const celda = v => `<td class="num">${v > 0 ? plata(v) : '<span class="cero">—</span>'}</td>`;
 
 function titulo() {
@@ -67,13 +77,15 @@ function pintar() {
   });
   t.tBodies[0].innerHTML = filas.map(x => `<tr class="${x.c === 'cliente_no_volvio' ? 'rojo' : ''}">
     <td>${esc(nombre(x))}${x.pf ? ' <small>· no es cliente</small>' : ''}${x.i === null && x.n ? ' <small>· sin RUT</small>' : ''}</td>
+    <td class="nt" title="Talleres de 2026 a los que asistió esta cuenta (fechas debajo; en negrita, el último)">${x.i === null ? '<span class="cero">—</span>' : `<b>${nTalleres(x.i)}</b><small class="cero">${fechasChicas(x.i)}</small>`}</td>
     <td class="corta">${esc(vendedora(x))}</td>
     <td>${esc(x.e || '')}${x.otros ? ` <small>(+${x.otros} más)</small>` : ''}</td>
     <td class="corta">${fmtDate(x.f)}</td>
-    <td class="corta">${x.ua ? fmtDate(x.ua) : '<span class="cero">—</span>'}</td>${celda(x.na)}${celda(x.nd)}</tr>`).join('')
+    <td class="corta">${x.ua ? fmtDate(x.ua) : '<span class="cero">—</span>'}</td>
+    <td class="corta">${x.pc ? fmtDate(x.pc) + (x.nd <= 0 ? ' <small title="Compró, pero después de los 90 días que miden las columnas de compras">· pasados 90 días</small>' : '') : '<span class="cero">—</span>'}</td>${celda(x.na)}${celda(x.nd)}</tr>`).join('')
     || `<tr><td colspan="${COLS.length}" class="vacio">No hay cuentas en este grupo con estos filtros.</td></tr>`;
   const sNa = filas.reduce((s, x) => s + (x.na || 0), 0), sNd = filas.reduce((s, x) => s + (x.nd || 0), 0);
-  t.tFoot.innerHTML = `<tr><td>Total</td><td colspan="4">${filas.length.toLocaleString('es-CL')} cuenta${filas.length === 1 ? '' : 's'}</td><td class="num">${plata(sNa)}</td><td class="num">${plata(sNd)}</td></tr>`;
+  t.tFoot.innerHTML = `<tr><td>Total</td><td colspan="6">${filas.length.toLocaleString('es-CL')} cuenta${filas.length === 1 ? '' : 's'}</td><td class="num">${plata(sNa)}</td><td class="num">${plata(sNd)}</td></tr>`;
   guardarEnLink();
 }
 
@@ -88,14 +100,14 @@ async function bajarExcel() {
   const filas = visibles();
   const wb = new ExcelJS.Workbook(), ws = wb.addWorksheet('Cuentas', { views: [{ state: 'frozen', ySplit: 1 }] });
   const pesos = '"$"#,##0;-"$"#,##0', fecha = 'dd-mm-yyyy';
-  const cols = [['Cuenta', 46], ['Vendedora', 18], ['Cliente en Bsale', 14], ['Taller', 40], ['Producto', 20], ['Tipo de evento', 14], ['Fecha del taller', 14, fecha], ['Otros talleres', 10],
-    ['Última compra antes', 16, fecha], ['Compras antes (90 días)', 18, pesos], ['Compras después (90 días)', 20, pesos], ['Grupo', 34]];
+  const cols = [['Cuenta', 46], ['Talleres en 2026', 11], ['Fechas de sus talleres', 30], ['Vendedora', 18], ['Cliente en Bsale', 14], ['Taller', 40], ['Producto', 20], ['Tipo de evento', 14], ['Fecha del taller', 14, fecha], ['Otros talleres', 10],
+    ['Última compra antes', 16, fecha], ['1ª compra después', 16, fecha], ['Compras antes (90 días)', 18, pesos], ['Compras después (90 días)', 20, pesos], ['Compras desde el taller hasta el corte', 22, pesos], ['Grupo', 34]];
   ws.columns = cols.map(([header, width, numFmt]) => ({ header, width, style: numFmt ? { numFmt } : {} }));
   const d = iso => (iso ? new Date(iso + 'T12:00:00') : null);
-  filas.forEach(x => ws.addRow([nombre(x), vendedora(x), x.v === 'No está en Bsale' || x.v === 'Sin dato' ? 'No' : 'Sí', x.e || '', x.pr || '', x.t === 'Organizado' ? 'Organizado' : 'Invitados',
-    d(x.f), x.otros || 0, d(x.ua), x.na || 0, x.nd || 0, CAT_LABEL[x.c]]));
+  filas.forEach(x => ws.addRow([nombre(x), x.i === null ? null : nTalleres(x.i), fechasTalleres(x.i).map(fmtDate).join('; '), vendedora(x), x.v === 'No está en Bsale' || x.v === 'Sin dato' ? 'No' : 'Sí', x.e || '', x.pr || '', x.t === 'Organizado' ? 'Organizado' : 'Invitados',
+    d(x.f), x.otros || 0, d(x.ua), d(x.pc), x.na || 0, x.nd || 0, x.nt || 0, CAT_LABEL[x.c]]));
   ws.autoFilter = { from: { row: 1, column: 1 }, to: { row: filas.length + 1, column: cols.length } };
-  const tot = ws.addRow(['Total', `${filas.length} cuentas`, '', '', '', '', '', '', '', filas.reduce((s, x) => s + (x.na || 0), 0), filas.reduce((s, x) => s + (x.nd || 0), 0), '']);
+  const tot = ws.addRow(['Total', '', '', `${filas.length} cuentas`, '', '', '', '', '', '', '', '', filas.reduce((s, x) => s + (x.na || 0), 0), filas.reduce((s, x) => s + (x.nd || 0), 0), filas.reduce((s, x) => s + (x.nt || 0), 0), '']);
   tot.font = { bold: true };
   tot.eachCell({ includeEmpty: true }, c => { c.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FFE8EEF7' } }; c.border = { top: { style: 'medium' } }; });
   ws.getRow(1).eachCell(c => { c.font = { bold: true }; c.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FFD9D9D9' } }; });

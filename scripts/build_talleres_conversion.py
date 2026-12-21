@@ -122,7 +122,8 @@ def evaluar(fecha_ref, compras, corte):
     neto_desp = sum(t for f, t in compras if fecha_ref <= f < fin)
     det = {"ventana_dias": L, "neto_antes": neto_antes, "neto_despues": neto_desp,
            "ultima_compra_antes": max((f for f, _ in antes_hist), default=None),
-           "primera_compra_despues": min((f for f, t in despues if t > 0), default=None)}
+           "primera_compra_despues": min((f for f, t in despues if t > 0), default=None),
+           "neto_hasta_corte": sum(t for f, t in despues)}
     compro_despues = any(t > 0 for f, t in despues)
     if antes_hist:
         if not compro_despues:
@@ -211,6 +212,7 @@ def filas_anonimas(res_ev, sin_rut_ev, corte, V, eventos, filas_lista):
         d = e["det"]
         rows.append({"i": i, "n": nombre or None, **({"pf": 1} if es_persona else {}), "e": e["evento"], "f": e["fecha"].isoformat(), "pr": ev["producto"],
                      "na": round(d.get("neto_antes") or 0), "nd": round(d.get("neto_despues") or 0),
+                     "pc": d["primera_compra_despues"].isoformat() if d.get("primera_compra_despues") else None, "nt": round(d.get("neto_hasta_corte") or 0),
                      "ua": d["ultima_compra_antes"].isoformat() if d.get("ultima_compra_antes") else None,
                      "t": "Organizado" if ev["tipo"].startswith("Organizado") else "Invitados",
                      "v": (vend.get(cid, "Sin asignar") if cid else "No está en Bsale"), "c": e["cat"], "p": e["personas"],
