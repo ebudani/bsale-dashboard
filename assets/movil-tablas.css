@@ -1,0 +1,18 @@
+/* En celular las tablas anchas se muestran como fichas, para no tener que desplazarse hacia la derecha */
+@media (max-width:600px) {
+  table.apilar, table.apilar tbody, table.apilar tfoot { display:block !important; width:100% !important; min-width:0 !important; }
+  table.apilar thead { display:none !important; }
+  table.apilar tr { display:grid !important; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:2px 14px; border:1px solid #e2e8f0; border-radius:10px; padding:8px 10px; margin-bottom:8px; }
+  table.apilar td { display:flex !important; flex-direction:column; align-items:flex-start; gap:0; width:auto !important; min-width:0; border:0 !important; padding:2px 0 !important; text-align:left !important; white-space:normal !important; overflow-wrap:break-word; font-size:12px !important; }
+  table.apilar td::before { content:attr(data-label); color:#64748b; font-weight:400; font-size:10.5px; text-align:left; }
+  table.apilar td:first-child, table.apilar td[colspan] { grid-column:1/-1; font-weight:700; }
+  table.apilar td:first-child { padding-left:6px !important; }
+  table.apilar td:first-child::before, table.apilar td[colspan]::before { content:none; }
+
+  .cal-tab { min-width:0 !important; font-size:10px !important; }
+  .cal-tab th { font-size:7.5px !important; padding:3px 0 !important; letter-spacing:0; }
+  .cal-tab th:first-child, .cal-tab td:first-child { width:34% !important; min-width:0 !important; white-space:normal !important; overflow-wrap:anywhere; padding-right:3px !important; position:static !important; }
+  .cal-tab td { padding-left:0 !important; padding-right:0 !important; }
+  .cal-tab td:first-child { padding-left:3px !important; font-size:9.5px; }
+  .cal-tab td:first-child small { font-size:8.5px; }
+}

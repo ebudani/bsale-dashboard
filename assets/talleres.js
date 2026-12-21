@@ -422,7 +422,7 @@ function cuadritoHtml(e, rows, vend) {
     ${dato ? `<div class="tc-bar">${seg(s.compraron, '#16a34a')}${seg(s.rojo, '#dc2626')}${seg(s.sinCompra, '#94a3b8')}${seg(s.sinRut, '#e2e8f0')}</div>
     <div class="tc-leg"><span><i style="background:#16a34a"></i>Compraron</span><span><i style="background:#dc2626"></i>NO volvieron</span><span><i style="background:#94a3b8"></i>Sin compra aún</span><span><i style="background:#e2e8f0"></i>Sin RUT</span></div>` : '<div style="height:12px"></div>'}
     <div class="tc-box">${num(s.personas, '', 'Asistentes')}${num(s.compraron, 'g', 'Compraron')}${num(s.rojo, 'r', '⚑ No volvieron', todoReciente)}${num(s.sinCompra, '', 'Sin compra aún')}${dato && s.sinRut ? num(s.sinRut, 'x', 'Sin RUT') : ''}</div>
-    ${tabla ? `<table class="tc-tab"><thead><tr><th>Vendedora</th><th>Asist.</th><th>Compraron</th><th>No volvieron</th><th>Sin compra aún</th>${s.sinRut ? '<th>Sin RUT</th>' : ''}</tr></thead><tbody>${tabla}${filaTotal}</tbody></table>` : ''}
+    ${tabla ? `<table class="tc-tab"><thead><tr><th>Vende&shy;dora</th><th>Asist.</th><th>Com&shy;praron</th><th>No vol&shy;vieron</th><th>Sin compra</th>${s.sinRut ? '<th>Sin RUT</th>' : ''}</tr></thead><tbody>${tabla}${filaTotal}</tbody></table>` : ''}
     ${cuentasHtml}
     ${nota ? `<div class="tc-nota">${nota}</div>` : ''}
   </div>`;
