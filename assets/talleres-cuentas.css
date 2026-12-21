@@ -1,0 +1,23 @@
+/* Detalle de cuentas de Talleres (talleres-cuentas.html). La base (encabezado, tarjeta, tabla,
+   boton Volver y candado de PIN) viene de altas.css; el formato sigue a Facturas emitidas. */
+  main { max-width:1500px; }
+  [hidden] { display:none !important; }
+  .barra input { width:320px; }
+  .tabla-fact { overflow:auto; max-height:calc(100vh - 200px); min-height:280px; border:1px solid var(--g200); border-radius:8px; }
+  #t-cta { border-collapse:separate; border-spacing:0; table-layout:fixed; width:100%; }
+  #t-cta th { position:sticky; top:0; z-index:2; cursor:pointer; user-select:none; border-bottom:1px solid var(--g200); white-space:normal; line-height:1.2; }
+  #t-cta th .flecha { display:inline-block; width:10px; color:var(--blue); }
+  #t-cta th.num { text-align:right; }
+  #t-cta td { vertical-align:middle; overflow-wrap:anywhere; }
+  #t-cta td.corta, #t-cta td.num { white-space:nowrap; }
+  #t-cta tbody tr:hover { background:#f8fafc; }
+  #t-cta tr.rojo td:first-child { box-shadow:inset 3px 0 0 #dc2626; }
+  #t-cta tr.rojo td.num { color:var(--red); }
+  #t-cta tfoot td { position:sticky; bottom:0; z-index:1; background:#e8eef7; border-top:2px solid var(--navy); border-bottom:0; font-weight:700; font-size:13.5px; padding-top:9px; padding-bottom:9px; }
+  #t-cta small { color:#64748b; font-weight:400; }
+  #t-cta th.num, #t-cta td.num { padding-right:16px; }
+  .cero { color:#cbd5e1; }
+  #t-cta th[data-k="n"] { width:27%; } #t-cta th[data-k="v"] { width:11%; } #t-cta th[data-k="e"] { width:24%; }
+  #t-cta th[data-k="f"] { width:9%; } #t-cta th[data-k="ua"] { width:9%; } #t-cta th[data-k="na"], #t-cta th[data-k="nd"] { width:10%; }
+  .vacio { text-align:center; color:#64748b; padding:22px; }
+  @media (max-width:760px) { #t-cta { min-width:900px; } .barra input { width:100%; } .tabla-fact { max-height:70vh; } }

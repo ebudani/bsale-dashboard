@@ -190,8 +190,13 @@ function renderConversion(conv) {
   // las tarjetas de arriba cambian el grupo del listado de cuentas
   [['conv-nuevos', 'nuevo_compro'], ['conv-mas', 'cliente_mas'], ['conv-igual', 'cliente_igual'], ['conv-rojo', 'cliente_no_volvio']].forEach(([id, cat]) => {
     const card = document.getElementById(id).closest('.kpi');
-    card.classList.add('conv-click'); card.title = 'Ver las cuentas de este grupo';
-    card.onclick = () => { CHIP = cat; pintarConversion(); document.getElementById('cuentas-chips').scrollIntoView({ behavior: 'smooth', block: 'center' }); };
+    card.classList.add('conv-click'); card.title = 'Ver el detalle de las cuentas de este grupo';
+    // abre talleres-cuentas.html con el grupo y los filtros que estan elegidos (vendedora, producto, tipo y mes)
+    card.onclick = () => {
+      const p = new URLSearchParams({ g: cat });
+      [['cf-vend', 'v'], ['cf-prod', 'pr'], ['cf-tipo', 't'], ['cf-mes', 'mes']].forEach(([id, k]) => { const v = document.getElementById(id).value; if (v) p.set(k, v); });
+      location.href = 'talleres-cuentas.html?' + p.toString();
+    };
   });
   document.getElementById('cf-limpiar').onclick = () => { ['cf-vend', 'cf-prod', 'cf-tipo', 'cf-mes'].forEach(id => { document.getElementById(id).value = ''; }); CHIP = 'cliente_no_volvio'; pintarConversion(); };
   document.getElementById('conv-caption').textContent =

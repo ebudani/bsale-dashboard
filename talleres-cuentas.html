@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AestheticsPro · Talleres: detalle de cuentas</title>
+<script src="https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js"></script>
+<link rel="stylesheet" href="assets/altas.css?v=20261201a">
+<link rel="stylesheet" href="assets/talleres-cuentas.css?v=20261222a">
+</head>
+<body>
+
+<div id="pin-gate">
+  <div class="pin-box">
+    <h1>AestheticsPro <span>· Ventas</span></h1>
+    <p>Ingresá el PIN para continuar</p>
+    <input type="password" id="pin-input" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" placeholder="••••">
+    <button id="pin-submit">Entrar</button>
+    <div id="pin-error">PIN incorrecto</div>
+  </div>
+</div>
+
+<header>
+  <div class="header-left">
+    <h1>AestheticsPro <span>· Talleres: cuentas</span></h1>
+    <button type="button" class="history-shortcut-btn" onclick="goBack('talleres.html')">← Volver</button>
+  </div>
+  <div class="filtros">
+    <small id="actualizado">Cargando…</small>
+    <label>Grupo <select id="f-grupo"></select></label>
+    <label>Vendedora <select id="f-vend"></select></label>
+    <label>Producto <select id="f-prod"></select></label>
+    <label>Tipo <select id="f-tipo"></select></label>
+    <label>Mes <select id="f-mes"></select></label>
+  </div>
+</header>
+<main>
+  <div class="card" id="detalle">
+    <h2 id="titulo">Cuentas</h2>
+    <div class="barra">
+      <input id="f-texto" type="search" placeholder="Buscar cuenta, vendedora o taller…">
+      <span class="sub" id="sub">Compras netas, sin IVA.</span>
+      <button class="btn" id="excel" type="button">⬇ Descargar Excel</button>
+    </div>
+    <div class="tabla-fact">
+      <table id="t-cta"><thead></thead><tbody></tbody><tfoot></tfoot></table>
+    </div>
+    <details class="nota">
+      <summary>Cómo se cuenta</summary>
+      <ul>
+        <li>Cada cuenta aparece una sola vez, con su <b>primer taller</b> entre los que dejan pasar los filtros (si fue a más, se indica en «+N más»).</li>
+        <li><b>Ya era cliente</b>: tenía alguna factura en Bsale antes del taller (los datos parten en enero de 2025). <b>Nuevo</b>: no tenía ninguna.</li>
+        <li><b>Compras antes / después</b>: compra neta de los 90 días anteriores al taller y de los 90 días desde el taller (si todavía no pasaron 90 días, la misma cantidad de días antes y después; con menos de 21 días no se evalúa).</li>
+        <li><b>Compraron más del 10 %</b>: las compras de después superan en más de un 10 % a las de antes. <b>Igual o menos</b>: el resto de los que compraron. <b>NO volvieron</b>: ninguna compra desde el taller.</li>
+        <li><b>Sin compra aún</b> son asistentes que no eran clientes y todavía no compraron (incluye profesionales que no están en Bsale, marcados «no es cliente»). <b>Sin RUT</b>: no se pueden cruzar con las facturas.</li>
+        <li>La vendedora es la del campo «Vendedor» de la ficha del cliente en Bsale. Los datos de talleres vienen del archivo de Talleres consolidados y se actualizan cuando se vuelve a generar.</li>
+      </ul>
+    </details>
+  </div>
+</main>
+<script src="assets/pin-gate.js?v=20261201a"></script>
+<script src="assets/talleres-cuentas.js?v=20261222a"></script>
+</body>
+</html>
