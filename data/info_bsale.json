@@ -1,8 +1,17 @@
 {
-  "updated_at": "2026-12-21T00:16:06.423307+00:00",
-  "accounts_with_sales": 580,
-  "accounts_without_address": 395,
+  "updated_at": "2026-12-22T02:38:20.007552+00:00",
+  "accounts_with_sales": 582,
+  "accounts_without_address": 392,
   "accounts": [
+    {
+      "id": "942",
+      "name": "Nazarena Avila Yañez",
+      "rut": "18652664-3",
+      "contact": "",
+      "phone": "",
+      "billing_address": "general Carol Urzúa 7030,, Las condes, Santiago",
+      "last_sale": "2026-12-21"
+    },
     {
       "id": "903",
       "name": "INVERSIONES Y SERVICIOS MEDICOS JUAN OPAZO SPA",
@@ -535,15 +544,6 @@
       "last_sale": "2026-09-29"
     },
     {
-      "id": "475",
-      "name": "NEWLIFE SPA",
-      "rut": "77107927-k",
-      "contact": "",
-      "phone": "",
-      "billing_address": "BRASIL 9121 51, La Florida, Santiago",
-      "last_sale": "2026-09-28"
-    },
-    {
       "id": "1243",
       "name": "Clinica Gutierrez S.A",
       "rut": "96793590-5",
@@ -578,15 +578,6 @@
       "phone": "998953082",
       "billing_address": "Ongolmo 365, Concepción, Concepción",
       "last_sale": "2026-09-21"
-    },
-    {
-      "id": "1189",
-      "name": "Cirujano Dentista Milena Arancibia Herrera EIRL",
-      "rut": "77098375-4",
-      "contact": "Milena Arancibia",
-      "phone": "962097050",
-      "billing_address": "Caicaivilú 888, peuco 5,  Calama, Calama, Calama",
-      "last_sale": "2026-09-16"
     },
     {
       "id": "1273",
@@ -1171,15 +1162,6 @@
       "contact": "Gisela Fuentes",
       "phone": "940778702",
       "billing_address": "AVENIDA KENNEDY 5735 1 PISO 1, Las Condes, Santiago",
-      "last_sale": "2026-07-21"
-    },
-    {
-      "id": "773",
-      "name": "SOCIEDAD MEDICA DUTVIL SPA",
-      "rut": "77447091-3",
-      "contact": "Romina Villegas",
-      "phone": "",
-      "billing_address": "HACIENDA CHACABUCO D-6 CHACABUCO, Colina, Santiago",
       "last_sale": "2026-07-21"
     },
     {
@@ -2035,15 +2017,6 @@
       "contact": "Daniela Sepulveda",
       "phone": "966217431",
       "billing_address": "Circunvalación norte 578, Curico, Curico",
-      "last_sale": "2026-01-13"
-    },
-    {
-      "id": "942",
-      "name": "Nazarena Francisca Avila Yañez",
-      "rut": "18652664-3",
-      "contact": "",
-      "phone": "",
-      "billing_address": "general Carol Urzúa 7030,, Las condes, Santiago",
       "last_sale": "2026-01-13"
     },
     {
