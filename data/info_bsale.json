@@ -1,8 +1,26 @@
 {
-  "updated_at": "2026-12-22T02:38:20.007552+00:00",
-  "accounts_with_sales": 582,
+  "updated_at": "2026-12-23T01:06:19.577626+00:00",
+  "accounts_with_sales": 583,
   "accounts_without_address": 392,
   "accounts": [
+    {
+      "id": "651",
+      "name": "OSVAL LIMITADA",
+      "rut": "76870654-9",
+      "contact": "Carla Nave",
+      "phone": "",
+      "billing_address": "PADRE MARIANO 181 OF 303, Providencia, Santiago",
+      "last_sale": "2026-12-22"
+    },
+    {
+      "id": "995",
+      "name": "SERVICIOS PROFESIONALES BEAUTY & SOUL LIMITADA",
+      "rut": "77190631-1",
+      "contact": "Sofia Levrini",
+      "phone": "956001235",
+      "billing_address": "Av. Vitacura 5093, oficina 406, Vitacura, Santiago",
+      "last_sale": "2026-12-22"
+    },
     {
       "id": "942",
       "name": "Nazarena Avila Yañez",
@@ -94,15 +112,6 @@
       "last_sale": "2026-12-14"
     },
     {
-      "id": "995",
-      "name": "SERVICIOS PROFESIONALES BEAUTY & SOUL LIMITADA",
-      "rut": "77190631-1",
-      "contact": "Sofia Levrini",
-      "phone": "956001235",
-      "billing_address": "Av. Vitacura 5093, oficina 406, Vitacura, Santiago",
-      "last_sale": "2026-12-11"
-    },
-    {
       "id": "619",
       "name": "DERMATOLOGIA Y ACUPUNTURA LIMITADA",
       "rut": "76783175-7",
@@ -146,15 +155,6 @@
       "phone": "976176531",
       "billing_address": "5 ponientes 1258, Talca, Talca",
       "last_sale": "2026-12-02"
-    },
-    {
-      "id": "651",
-      "name": "OSVAL LIMITADA",
-      "rut": "76870654-9",
-      "contact": "Carla Nave",
-      "phone": "",
-      "billing_address": "PADRE MARIANO 181 OF 303, Providencia, Santiago",
-      "last_sale": "2026-11-30"
     },
     {
       "id": "428",
