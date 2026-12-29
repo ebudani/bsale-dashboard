@@ -1,13 +1,13 @@
 {
-  "updated_at": "2026-12-28T00:37:55.064794Z",
+  "updated_at": "2026-12-29T03:29:58.303678Z",
   "items": [
     {
       "sku": "Long Lasting",
       "code": "LL24A",
       "office_id": 1,
       "office_name": "Casa Matriz",
-      "quantity": 407.0,
-      "quantity_available": 407.0,
+      "quantity": 2939.0,
+      "quantity_available": 2939.0,
       "quantity_reserved": 0.0
     },
     {
@@ -15,8 +15,8 @@
       "code": "910049/02",
       "office_id": 1,
       "office_name": "Casa Matriz",
-      "quantity": 905.0,
-      "quantity_available": 905.0,
+      "quantity": 849.0,
+      "quantity_available": 849.0,
       "quantity_reserved": 0.0
     },
     {
@@ -24,8 +24,8 @@
       "code": "940001/01",
       "office_id": 1,
       "office_name": "Casa Matriz",
-      "quantity": 27.0,
-      "quantity_available": 27.0,
+      "quantity": 26.0,
+      "quantity_available": 26.0,
       "quantity_reserved": 0.0
     },
     {
@@ -33,8 +33,8 @@
       "code": "940012/01",
       "office_id": 1,
       "office_name": "Casa Matriz",
-      "quantity": 37.0,
-      "quantity_available": 37.0,
+      "quantity": 36.0,
+      "quantity_available": 36.0,
       "quantity_reserved": 0.0
     },
     {
@@ -42,8 +42,8 @@
       "code": "940013/01",
       "office_id": 1,
       "office_name": "Casa Matriz",
-      "quantity": 48.0,
-      "quantity_available": 48.0,
+      "quantity": 45.0,
+      "quantity_available": 45.0,
       "quantity_reserved": 0.0
     },
     {
@@ -51,8 +51,8 @@
       "code": "940011/01",
       "office_id": 1,
       "office_name": "Casa Matriz",
-      "quantity": 126.0,
-      "quantity_available": 126.0,
+      "quantity": 116.0,
+      "quantity_available": 116.0,
       "quantity_reserved": 0.0
     },
     {
@@ -78,8 +78,8 @@
       "code": "910043/01",
       "office_id": 1,
       "office_name": "Casa Matriz",
-      "quantity": 185.0,
-      "quantity_available": 185.0,
+      "quantity": 178.0,
+      "quantity_available": 178.0,
       "quantity_reserved": 0.0
     },
     {
@@ -114,8 +114,8 @@
       "code": "HY75J",
       "office_id": 1,
       "office_name": "Casa Matriz",
-      "quantity": 122.0,
-      "quantity_available": 122.0,
+      "quantity": 500.0,
+      "quantity_available": 500.0,
       "quantity_reserved": 0.0
     },
     {
@@ -123,8 +123,8 @@
       "code": "EYES",
       "office_id": 1,
       "office_name": "Casa Matriz",
-      "quantity": 54.0,
-      "quantity_available": 54.0,
+      "quantity": 228.0,
+      "quantity_available": 228.0,
       "quantity_reserved": 0.0
     },
     {

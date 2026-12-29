@@ -1,8 +1,35 @@
 {
-  "updated_at": "2026-12-28T00:40:17.486556+00:00",
-  "accounts_with_sales": 583,
-  "accounts_without_address": 392,
+  "updated_at": "2026-12-29T03:32:54.799675+00:00",
+  "accounts_with_sales": 584,
+  "accounts_without_address": 389,
   "accounts": [
+    {
+      "id": "1065",
+      "name": "DON CRISPIN SPA",
+      "rut": "77531898-8",
+      "contact": "Trinidad Santander",
+      "phone": "",
+      "billing_address": "Miguel claro 195, Providencia, Santiago",
+      "last_sale": "2026-12-28"
+    },
+    {
+      "id": "1206",
+      "name": "Sociedad E Inversiones Mudra Skin Spa",
+      "rut": "78264052-6",
+      "contact": "Yarelli Perez Valentina Pavez",
+      "phone": "941735910",
+      "billing_address": "Av Presidente Kennedy 5735, OF 1601, Las Condes, Santiago",
+      "last_sale": "2026-12-28"
+    },
+    {
+      "id": "777",
+      "name": "SERVICIOS MEDICOS SANTIAGO SPA",
+      "rut": "77847235-k",
+      "contact": "Daniel Morales",
+      "phone": "962192265",
+      "billing_address": "San Pio X 2460, Providencia, Santiago",
+      "last_sale": "2026-12-25"
+    },
     {
       "id": "651",
       "name": "OSVAL LIMITADA",
@@ -418,15 +445,6 @@
       "last_sale": "2026-10-14"
     },
     {
-      "id": "1206",
-      "name": "Sociedad E Inversiones Mudra Skin Spa",
-      "rut": "78264052-6",
-      "contact": "Yarelli Perez Valentina Pavez",
-      "phone": "941735910",
-      "billing_address": "Av Presidente Kennedy 5735, OF 1601, Las Condes, Santiago",
-      "last_sale": "2026-10-14"
-    },
-    {
       "id": "462",
       "name": "SARECH SPA",
       "rut": "76277386-4",
@@ -460,15 +478,6 @@
       "contact": "Rocio Jara",
       "phone": "973448136",
       "billing_address": "José mando de Velasco 221, Los Angeles, Los Angeles",
-      "last_sale": "2026-10-08"
-    },
-    {
-      "id": "910",
-      "name": "CENTRO DE ESTETICA LHARMONIE LIMITADA",
-      "rut": "76170812-0",
-      "contact": "Ignacia Torres",
-      "phone": "968421928",
-      "billing_address": "El director  6000, Las Condes, Santiago",
       "last_sale": "2026-10-08"
     },
     {
@@ -1291,15 +1300,6 @@
       "last_sale": "2026-07-03"
     },
     {
-      "id": "777",
-      "name": "SERVICIOS MEDICOS SANTIAGO SPA",
-      "rut": "77847235-k",
-      "contact": "Daniel Morales",
-      "phone": "962192265",
-      "billing_address": "San Pio X 2460, Providencia, Santiago",
-      "last_sale": "2026-07-02"
-    },
-    {
       "id": "1188",
       "name": "ISAAC IGNACIO MAYNE MARIN SERVICIOS KINESICOS MEDICOS Y DEPORTIVOS LTDA",
       "rut": "76098541-4",
@@ -1354,15 +1354,6 @@
       "last_sale": "2026-06-22"
     },
     {
-      "id": "1093",
-      "name": "GM dental care & esthetics spa",
-      "rut": "77259052-0",
-      "contact": "Gianina Escobar",
-      "phone": "961236417",
-      "billing_address": "Av El Rodeo Poniente 1950, Pudahuel, Santiago",
-      "last_sale": "2026-06-18"
-    },
-    {
       "id": "911",
       "name": "MATIAS GATICA SERVICIOS ODONTOLOGICOS EMPRESA INDIVIDUAL DE RESPONSABI",
       "rut": "76495713-K",
@@ -1406,24 +1397,6 @@
       "phone": "977985900",
       "billing_address": "LAS PELARGONIAS 842 OF 414, Concon, Concón",
       "last_sale": "2026-06-08"
-    },
-    {
-      "id": "451",
-      "name": "HEVA SERVICIOS DE ESTETICA Y SALUD LIMITADA",
-      "rut": "77686507-9",
-      "contact": "Camila Hein",
-      "phone": "954070299",
-      "billing_address": "ESTORIL 120 OF 910 TORRE A PISO 9, Santiago, Santiago",
-      "last_sale": "2026-06-04"
-    },
-    {
-      "id": "1065",
-      "name": "DON CRISPIN SPA",
-      "rut": "77531898-8",
-      "contact": "Trinidad Santander",
-      "phone": "",
-      "billing_address": "Miguel claro 195, Providencia, Santiago",
-      "last_sale": "2026-06-02"
     },
     {
       "id": "1086",
