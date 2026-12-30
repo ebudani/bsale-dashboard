@@ -31,7 +31,7 @@ import openpyxl
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT_FILE = os.path.join(HERE, "..", "data", "talleres_cuentas.json")
 DEFAULT_VENTAS = os.path.join(HERE, "..", "data", "ventas.json")
-SOURCE = ("2026: Talleres consolidados Eugenia 2026 - asistentes (Drive, corte 21-12-2026); 2025 y anteriores: "
+SOURCE = ("2026: Talleres consolidados Eugenia 2026 - asistentes (Drive, corte 30-12-2026); 2025 y anteriores: "
           "Talleres - Conversion eventos y talleres 27-10-2026.xlsx (Drive: Eugenia Aestheticspro - 2026)")
 DESDE_NUEVO = datetime.datetime(2026, 1, 1)   # de aca en adelante manda el archivo de asistentes y gastos
 HOY = datetime.datetime.now().replace(hour=0, minute=0, second=0, microsecond=0)

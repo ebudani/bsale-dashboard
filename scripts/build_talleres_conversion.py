@@ -71,9 +71,13 @@ def _fecha(v):
 def cargar(path_asist):
     wb = openpyxl.load_workbook(path_asist, data_only=True)
     eventos = {}
-    rows = wb["Detalle de eventos"].iter_rows(values_only=True)
-    ix = {str(h).strip(): i for i, h in enumerate(next(rows)) if h}
-    for r in rows:
+    detalle = []
+    for hoja in ("Detalle de eventos", "Eventos como invitados"):
+        if hoja in wb.sheetnames:
+            rows = wb[hoja].iter_rows(values_only=True)
+            ix = {str(h).strip(): i for i, h in enumerate(next(rows)) if h}
+            detalle += list(rows)
+    for r in detalle:
         if r[0]:
             n = r[ix["Cantidad de asistentes (confirmados)"]]
             eventos[str(r[0]).strip()] = {"fecha": _fecha(r[ix["Fecha"]]), "tipo": str(r[ix["Tipo de evento"]]),

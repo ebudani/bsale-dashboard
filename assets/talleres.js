@@ -136,6 +136,7 @@ function productoHtml(p) {
 function asistentesHtml(e) {
   if (e.estado_asistentes === 'no_aplica') return '<span class="cero">No aplica</span>';
   if (e.estado_asistentes === 'pendiente') return '<small>Pendiente</small>';
+  if (e.estado_asistentes === 'sin_datos') return '<small class="cero">Sin datos</small>';
   return e.asistentes > 0 ? `<strong>${fmtInt(e.asistentes)}</strong>` : '<span class="cero" title="Sin lista de asistencia confirmada">—</span>';
 }
 
@@ -401,6 +402,7 @@ function cuadritoHtml(e, rows, vend) {
   let nota = '';
   if (e.estado_asistentes === 'no_aplica') nota = 'Evento de terceros (congreso, stand o viaje): no hay lista de asistentes.';
   else if (e.estado_asistentes === 'pendiente') nota = 'Asistentes pendientes de confirmar.';
+  else if (e.estado_asistentes === 'sin_datos') nota = 'Taller realizado sin ningún listado disponible: no equivale a cero asistentes.';
   else if (!dato && e.sin_registro > 0) nota = `${fmtInt(e.sin_registro)} inscritos, pero sin lista de asistencia: todavía no se puede medir.`;
   else if (!dato) nota = 'Sin asistentes confirmados.';
   else if (e.sin_registro > 0) nota = `Además, ${fmtInt(e.sin_registro)} inscritos sin lista de asistencia.`;

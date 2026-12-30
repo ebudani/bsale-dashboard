@@ -17,8 +17,8 @@ import sys
 import openpyxl
 
 OUT_FILE = os.path.join(os.path.dirname(__file__), "..", "data", "talleres.json")
-SOURCE = "Talleres consolidados Eugenia 2026 - asistentes (Drive, corte 21-12-2026)"
-CORTE = "2026-12-21"
+SOURCE = "Talleres consolidados Eugenia 2026 - asistentes (Drive, corte 30-12-2026)"
+CORTE = "2026-12-30"
 
 
 def slug(texto):
@@ -37,15 +37,19 @@ def cantidad(v):
     if isinstance(v, (int, float)):
         return int(v), "confirmados"
     s = str(v or "").strip().lower()
-    return None, ("no_aplica" if s.startswith("no aplica") else "pendiente")
+    return None, ("no_aplica" if s.startswith("no aplica") else "sin_datos" if s.startswith("sin datos") else "pendiente")
 
 
 def main(path):
-    ws = openpyxl.load_workbook(path, data_only=True)["Detalle de eventos"]
-    rows = ws.iter_rows(values_only=True)
-    ix = {str(h).strip(): i for i, h in enumerate(next(rows)) if h}
-    eventos = []
-    for r in rows:
+    wb = openpyxl.load_workbook(path, data_only=True)
+    eventos, filas = [], []
+    # los eventos como invitados pueden venir en su propia hoja (desde el 30-12-2026)
+    for hoja in ("Detalle de eventos", "Eventos como invitados"):
+        if hoja in wb.sheetnames:
+            rows = wb[hoja].iter_rows(values_only=True)
+            ix = {str(h).strip(): i for i, h in enumerate(next(rows)) if h}
+            filas += [r for r in rows]
+    for r in filas:
         if not r[ix["Evento"]]:
             continue
         f = fecha(r[ix["Fecha"]])
