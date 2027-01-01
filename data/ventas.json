@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-31T01:31:01.840182Z",
+  "updated_at": "2027-01-01T01:48:19.405949Z",
   "users": {
     "7": "Cindy Monsalves",
     "9": "Daisy Ponce",
@@ -8147,6 +8147,24 @@
       "phone": "",
       "region": "RM",
       "comuna": "Lo Barnechea"
+    },
+    "1349": {
+      "name": "Servicios medicos y esteticos spa",
+      "rut": "78318739-6",
+      "firstName": "Antonia",
+      "lastName": "Subiabre",
+      "phone": "989802532",
+      "region": "RM",
+      "comuna": "Santiago"
+    },
+    "1350": {
+      "name": "Dental Roma",
+      "rut": "77220622-4",
+      "firstName": "Francisca",
+      "lastName": "Ortega",
+      "phone": "940488802",
+      "region": "RM",
+      "comuna": "Santiago"
     },
     "2": {
       "name": "Sociedad Clínica Ginestetica SPA",
@@ -50963,6 +50981,41 @@
           }
         }
       }
+    },
+    {
+      "year": 2027,
+      "month": 1,
+      "count_facturas": 0,
+      "count_nc": 0,
+      "neto_facturas": 0,
+      "neto_nc": 0,
+      "total_neto": 0,
+      "by_day": [],
+      "by_vendor": {},
+      "by_vendor_day": {},
+      "by_day_brand": {},
+      "by_vendor_day_brand": {},
+      "by_brand": {
+        "Teoxane": 0,
+        "RRS HA Long Lasting": 0,
+        "FINE": 0
+      },
+      "by_vendor_brand": {},
+      "by_sku": {},
+      "by_vendor_sku": {},
+      "top_clients": [],
+      "top_clients_by_vendor": {},
+      "brand_productivity": {
+        "Teoxane": {
+          "clients": 0,
+          "units": 0
+        },
+        "RRS HA Long Lasting": {
+          "clients": 0,
+          "units": 0
+        }
+      },
+      "brand_productivity_by_vendor": {}
     }
   ],
   "client_activity": {
@@ -54781,6 +54834,8 @@
     "1346": "Cindy Monsalves",
     "1347": "Cindy Monsalves",
     "1348": "Cindy Monsalves",
+    "1349": "Cindy Monsalves",
+    "1350": "Cindy Monsalves",
     "679": "Monica Urrutia",
     "1018": "Cindy Monsalves",
     "1217": "Cindy Monsalves",
